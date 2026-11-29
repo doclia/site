@@ -20,9 +20,10 @@ with sync_playwright() as p:
             pg.click(".menu__toggle"); pg.wait_for_timeout(200)
             print("  ouvert:", pg.evaluate("document.querySelector('.menu').open"), "liens visibles:", pg.evaluate("[...document.querySelectorAll('.menu__panel a')].filter(a=>a.getBoundingClientRect().height>0).map(a=>a.innerText)"))
             pg.screenshot(path=f"{S}/m390_ouvert.png", clip={"x":0,"y":0,"width":390,"height":844})
-            pg.click(".menu__panel a[href='/#tarifs']"); pg.wait_for_timeout(500)
-            top=pg.evaluate("document.getElementById('tarifs').getBoundingClientRect().top")
-            print("  après clic Tarifs: ouvert=", pg.evaluate("document.querySelector('.menu').open"), "titre Tarifs à", round(top),"px du haut")
+            # Lien « Tarifs » retiré de l'en-tête (CMO 29/11 17:03) : l'essai porte sur « Histoire » (#notre-histoire)
+            pg.click(".menu__panel a[href='/#notre-histoire']"); pg.wait_for_timeout(500)
+            top=pg.evaluate("document.getElementById('notre-histoire').getBoundingClientRect().top")
+            print("  après clic Histoire: ouvert=", pg.evaluate("document.querySelector('.menu').open"), "titre Histoire à", round(top),"px du haut")
             # clavier
             pg.goto(B+"/"); pg.keyboard.press("Tab"); pg.keyboard.press("Tab"); pg.keyboard.press("Tab")
             print("  3e tab:", pg.evaluate("document.activeElement.className"))
