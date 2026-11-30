@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Assistance — Doclia</title>
-  <!-- Référencement — méta-description (Site Textes V1.68, CPO 30/11 19:59) -->
+  <!-- Référencement — méta-description (Site Textes V1.70) -->
   <meta name="description" content="Assistance Doclia : nous contacter, assistance à distance, abonnement, paiement, résiliation, rétractation et factures.">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/css/site.css">
@@ -59,21 +59,20 @@
 <main id="contenu" tabindex="-1">
   <section class="page-intro legal">
     <div class="container narrow">
-      <!-- Page Assistance — textes CPO du 30/11/2026 19:59 (Site Textes V1.68), mot pour mot. Les marqueurs « à confirmer » bloquent la publication (controles/marqueurs.py). -->
+      <!-- Page Assistance — textes CPO du 30/11/2026 19:59, corrigés à 20:58 (Site Textes V1.70), mot pour mot. Les marqueurs « à confirmer » bloquent la publication (controles/marqueurs.py). -->
       <h1>Assistance</h1>
       <p class="lead">Une question sur votre compte ou votre abonnement ? Les réponses aux questions les plus fréquentes sont ci-dessous. Si vous ne trouvez pas la vôtre, écrivez-nous.</p>
 
       <h2>1. Nous contacter</h2>
-      <p>Écrivez-nous à <a href="mailto:support@doclia.fr"><strong>support@doclia.fr</strong></a>. Nous répondons sous deux jours ouvrés. <span class="marqueur">[à confirmer : délai, CEO]</span></p>
-      <p>Vous pouvez aussi nous appeler au <a href="tel:+33685166233">06 85 16 62 33</a>. <span class="marqueur">[à confirmer : CEO, ligne utilisée pour l’assistance ?]</span></p>
+      <p>Écrivez-nous à <a href="mailto:support@doclia.fr"><strong>support@doclia.fr</strong></a>. Nous répondons sous 24 heures.</p>
       <p>Indiquez l’adresse e-mail de votre compte Doclia et, si possible, joignez une capture d’écran. Ne nous envoyez jamais votre mot de passe ni le numéro de votre carte bancaire : nous ne les demandons jamais.</p>
       <p>Pour vos données personnelles (accès, rectification, suppression) : <a href="mailto:privacy@doclia.fr"><strong>privacy@doclia.fr</strong></a>.</p>
 
       <h2 id="assistance-a-distance">2. Assistance à distance</h2>
       <p>Si nous vous l’avons proposé, nous pouvons voir votre écran pour vous aider. Saisissez le code de session que nous vous avons donné, puis suivez les instructions. Un petit programme d’ISL Online, notre outil d’assistance, s’ouvre : vous voyez tout ce que nous faisons et vous pouvez arrêter la session à tout moment.</p>
       <p class="callout">Ne saisissez un code que si vous êtes en contact avec nous. Doclia ne vous appelle jamais sans demande de votre part pour prendre la main sur votre ordinateur.</p>
-      <!-- Emplacement du formulaire d’ISL Online : widget chargé au clic, commit à part (consigne du CTO du 30/11 20:03). -->
-      <p>Le formulaire ne s’affiche pas ? <a href="https://islonline.net/users/main/join.html" target="_blank" rel="noopener noreferrer">Ouvrez la page de connexion d’ISL Online</a>.</p>
+      <!-- Tant que le widget n’est pas posé (V1.70) : bouton vers la page de connexion d’ISL Online. Widget chargé au clic : commit à part (consigne du CTO du 30/11 20:03) ; il rétablira la ligne « Le formulaire ne s’affiche pas ? ». -->
+      <p><a class="btn btn--lg" href="https://islonline.net/users/main/join.html" target="_blank" rel="noopener noreferrer">Saisir mon code de session</a></p>
 
       <h2>3. Votre abonnement</h2>
       <h3>Les offres</h3>
@@ -84,22 +83,25 @@
       <h3>Sur votre relevé bancaire</h3>
       <p>Nos prélèvements apparaissent sous le libellé <strong>DOCLIA.FR</strong>. Le premier prélèvement après un essai porte aussi la mention « Essai terminé ».</p>
       <h3>Le renouvellement</h3>
-      <p>L’abonnement dure un an et se renouvelle automatiquement. 45 jours avant l’échéance, nous vous envoyons un e-mail avec la date et le montant du renouvellement. Si vous résiliez avant cette date, rien n’est prélevé et votre accès reste ouvert jusqu’à la fin de l’année payée. <span class="marqueur">[à confirmer : CTO, fin d’accès à l’échéance]</span></p>
+      <p>L’abonnement dure un an et se renouvelle automatiquement. 45 jours avant l’échéance, nous vous écrivons pour vous rappeler la date et le montant du renouvellement, et la date limite pour l’arrêter. Si vous résiliez avant cette date, rien n’est prélevé et votre accès reste ouvert jusqu’à la fin de l’année payée.</p>
+      <p>Pour un élève mineur, l’abonnement ne se renouvelle pas automatiquement : il s’arrête à l’échéance.</p>
       <h3>Résilier</h3>
-      <p>Dans Doclia : <strong>Mon profil › Mon abonnement › Résilier</strong>. Aucune justification n’est demandée. Vous recevez un e-mail de confirmation. <span class="marqueur">[à confirmer : CTO, l’écran de résiliation est à construire avec le paiement (Broadcast 30/11 19:27) ; chemin exact à reporter ici]</span></p>
+      <!-- Formulation d’attente (V1.70), tant que l’écran de résiliation n’existe pas -->
+      <p>Vous pourrez résilier à tout moment depuis votre profil Doclia, en quelques clics et sans justification. Un e-mail vous confirmera la date de fin.</p>
       <h3>Le droit de rétractation (14 jours)</h3>
       <p>Vous pouvez vous rétracter pendant 14 jours après votre souscription, sans justification.</p>
       <p>Pendant l’essai de 30 jours, ces 14 jours sont toujours écoulés avant le premier prélèvement : vous rétracter ne coûte rien.</p>
       <p>Si vous avez payé et demandé à accéder tout de suite au service, nous vous remboursons en gardant seulement le prix des jours déjà utilisés. Si vous n’avez pas demandé l’accès immédiat, votre accès et votre premier paiement commencent le quinzième jour : avant, rien n’est prélevé.</p>
       <p>Pour vous rétracter : le formulaire de rétractation, en annexe de nos conditions de vente, ou un simple e-mail à <a href="mailto:support@doclia.fr">support@doclia.fr</a>. Résilier en ligne pendant ces 14 jours vaut aussi rétractation. Le remboursement est fait sur la carte utilisée, dans les 14 jours. <span class="marqueur">[à confirmer : COS, toute la rubrique]</span></p>
       <h3>Vos factures</h3>
-      <p>À chaque paiement, vous recevez un e-mail avec votre facture, à télécharger en PDF. Besoin d’une copie ? Écrivez-nous. <span class="marqueur">[à confirmer : CTO, lien PDF présent dans l’e-mail de Stripe]</span></p>
+      <!-- Formulation d’attente (V1.70), tant que le lien PDF n’est pas constaté par le CTO -->
+      <p>Après chaque paiement, vous recevez un reçu par e-mail. Pour obtenir votre facture, écrivez-nous.</p>
       <h3>Votre carte bancaire</h3>
       <p>Si votre carte expire ou si un paiement échoue, vous recevez un e-mail avec un lien sécurisé de Stripe, notre prestataire de paiement, pour la mettre à jour. Doclia ne voit jamais le numéro de votre carte. Sans mise à jour, nous réessayons pendant deux semaines, puis l’abonnement est annulé.</p>
-      <h3>Avant 15 ans</h3>
+      <h3>Mineurs de moins de 15 ans</h3>
       <p>Avant 15 ans, un parent doit donner son accord pour que l’élève s’abonne.</p>
 
-      <!-- Page Assistance — liens en bas de page (V1.68 §4) -->
+      <!-- Page Assistance — liens en bas de page (V1.70 §4) -->
       <p><a href="/conditions-de-vente">Conditions de vente</a> · <a href="/confidentialite">Politique de confidentialité</a> · <a href="/mentions-legales">Mentions légales</a></p>
     </div>
   </section>
