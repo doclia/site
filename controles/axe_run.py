@@ -4,7 +4,7 @@ import os
 BASE=os.environ.get("DOCLIA_BASE","http://127.0.0.1:8787")
 from playwright.sync_api import sync_playwright
 AXE=open(sys.argv[1]).read()  # chemin de axe.min.js (npm install axe-core)
-PAGES=["/","/etablissements","/aesh","/merci","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/n-existe-pas","/mentions-legales","/confidentialite","/conditions","/familles","/erreur","/confirmer","/lien-expire"]
+PAGES=["/","/etablissements","/aesh","/merci","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/n-existe-pas","/mentions-legales","/confidentialite","/conditions","/familles","/erreur","/confirmer","/lien-expire", "/support"]
 with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_context(bypass_csp=True, viewport={"width":390,"height":900}).new_page()
     for path in PAGES:

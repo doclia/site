@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch()
     for w in (390,1280):
         ctx=b.new_context(bypass_csp=True, viewport={"width":w,"height":800}); pg=ctx.new_page()
-        for path in ["/","/etablissements","/aesh","/erreur","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/conditions","/familles","/confidentialite","/mentions-legales"]:
+        for path in ["/","/support","/etablissements","/aesh","/erreur","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/conditions","/familles","/confidentialite","/mentions-legales"]:
             pg.goto(B+path)
             pg.add_style_tag(content="*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}")
             o=pg.evaluate("document.documentElement.scrollWidth-document.documentElement.clientWidth")
