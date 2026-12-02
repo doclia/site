@@ -25,12 +25,13 @@
   <div class="container site-header__bar">
     <!-- Texte 1 — En-tête : logo (retour à l'accueil) -->
     <a class="site-header__logo" href="/"><img src="/assets/img/logo.svg" width="890" height="350" alt="Doclia — accueil"></a>
-    <!-- Texte 1 — En-tête : ancres. Les six liens figurent deux fois : liste pour ordinateur, puis menu replié pour mobile. Un changement se fait dans les deux. -->
+    <!-- Texte 1 — En-tête : ancres. Les sept liens figurent deux fois : liste pour ordinateur, puis menu replié pour mobile. Un changement se fait dans les deux. -->
     <nav class="site-nav" aria-label="Navigation principale">
       <ul class="site-nav__list">
         <li><a href="/#presentation">Présentation</a></li>
         <li><a href="/#demonstration">La séance</a></li>
         <li><a href="/#comment-ca-marche">Déroulement</a></li>
+        <li><a href="/#tarifs">Tarifs</a></li>
         <li><a href="/#notre-histoire">Histoire</a></li>
         <li><a href="/familles">Familles</a></li>
         <li><a href="/aesh">AESH</a></li>
@@ -43,6 +44,7 @@
         <li><a href="/#presentation">Présentation</a></li>
         <li><a href="/#demonstration">La séance</a></li>
         <li><a href="/#comment-ca-marche">Déroulement</a></li>
+        <li><a href="/#tarifs">Tarifs</a></li>
         <li><a href="/#notre-histoire">Histoire</a></li>
         <li><a href="/familles">Familles</a></li>
         <li><a href="/aesh">AESH</a></li>
@@ -50,7 +52,7 @@
         </ul>
       </details>
     </nav>
-    <!-- Texte 1 — En-tête : bouton principal (CMO 29/11 17:03 et 30/11 20:12 : mobile « Invitation », ordinateur « Demander une invitation » ; lien « Tarifs » retiré) -->
+    <!-- Texte 1 — En-tête : bouton principal (CMO 29/11 17:03 et 30/11 20:12 : mobile « Invitation », ordinateur « Demander une invitation » ; lien « Tarifs » rétabli, version A du CMO du 02/12 17:46) -->
     <div class="site-header__cta"><a class="btn" href="/#liste-attente"><span class="cta-short">Invitation</span><span class="cta-long">Demander une invitation</span></a></div>
   </div>
 </header>
@@ -144,9 +146,15 @@
 
   <section class="section section--alt" id="familles-prix-et-essai" aria-labelledby="familles-prix-et-essai-titre">
     <div class="container narrow">
-      <!-- Page Familles — gratuit pendant l’ouverture (CMO 29/11 17:03), remplace « Prix et essai » ; id de section gardé -->
-      <h2 id="familles-prix-et-essai-titre">Gratuit pendant l’ouverture</h2>
-      <p>Pendant l’ouverture, Doclia est gratuit pour votre enfant. Des offres payantes viendront ensuite : nous vous préviendrons par courriel avant de limiter l’accès gratuit, et rien ne vous sera jamais demandé sans que vous souscriviez vous-même.</p>
+      <!-- Page Familles — Prix et essai (version A du CMO du 02/12 17:46 ; phrase d’essai publiable selon le COS, 02/12 20:44) -->
+      <h2 id="familles-prix-et-essai-titre">Prix et essai</h2>
+      <p>Essai gratuit : 7 jours sans carte bancaire, ou 30 jours avec carte. Avec carte, l’accès commence tout de suite et le premier paiement a lieu le 30e jour, sauf résiliation avant.</p>
+      <p>Après l’essai :</p>
+      <ul class="prix-familles">
+        <li><strong>48 € par an</strong> (soit 4 € par mois) pour l’élève seul.</li>
+        <li><strong>84 € par an</strong> (soit 7 € par mois) pour l’élève avec son AESH.</li>
+      </ul>
+      <p class="prix-familles__note">TVA non applicable, art. 293 B du CGI.</p>
       <!-- Page Familles — bouton d’inscription après « Prix et essai » (mandat du CMO, 11/11 11:17) -->
       <p class="familles__cta"><a class="btn btn--lg" href="/?profil=parent#liste-attente">Demander une invitation</a></p>
     </div>
@@ -160,7 +168,7 @@
       <div class="faq">
         <details><summary>Mon enfant peut-il utiliser Doclia sans AESH ?</summary><p>Oui, tout à fait. Doclia est avant tout son espace de travail. Il peut y rédiger et modifier ses cours sur ordinateur, les classer, scanner des documents, utiliser la reformulation et gérer son agenda en toute autonomie.</p></details>
         <details><summary>Comment son AESH accède-t-il à son espace ?</summary><p>C’est l’élève qui lui donne accès, grâce à un QR code ou à un code à six chiffres.</p><p>Il choisit la durée de la session : 1, 2, 3 ou 4 heures, ou la journée entière.</p><p>Le nom de l’AESH connecté reste visible. L’élève garde le contrôle et peut mettre fin à la session à tout moment, d’un simple geste.</p></details>
-        <details><summary>L’AESH doit-il payer pour utiliser Doclia ?</summary><p>Non. Doclia est gratuit pour les AESH, et le restera. C’est la famille, ou l’établissement, qui équipe l’élève.</p></details>
+        <details><summary>L’AESH doit-il payer pour utiliser Doclia ?</summary><p>Non. Le compte AESH est gratuit et le restera.</p><p>L’abonnement est celui de l’élève. Pour travailler à deux sur Doclia, la famille choisit l’offre avec AESH à 84 € par an.</p></details>
         <details><summary>Les enseignants peuvent-ils consulter les documents ?</summary><p>Non. Les enseignants n’ont pas accès à l’espace Doclia de l’élève ni à son journal de bord.</p></details>
         <details><summary>Où sont conservées les données ?</summary><p>Les documents de votre enfant sont stockés en France. Ils ne sont jamais vendus ni cédés.</p><p>Le site doclia.fr n’utilise aucun cookie ni traceur publicitaire.</p></details>
         <details><summary>Quand Doclia sera-t-il disponible ?</summary><p>Doclia ouvre progressivement, sur invitation. Demandez la vôtre : nous vous écrivons le jour où votre accès est prêt.</p></details>

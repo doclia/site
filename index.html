@@ -34,12 +34,13 @@
   <div class="container site-header__bar">
     <!-- Texte 1 — En-tête : logo (retour à l'accueil) -->
     <a class="site-header__logo" href="/"><img src="/assets/img/logo.svg" width="890" height="350" alt="Doclia — accueil"></a>
-    <!-- Texte 1 — En-tête : ancres. Les six liens figurent deux fois : liste pour ordinateur, puis menu replié pour mobile. Un changement se fait dans les deux. -->
+    <!-- Texte 1 — En-tête : ancres. Les sept liens figurent deux fois : liste pour ordinateur, puis menu replié pour mobile. Un changement se fait dans les deux. -->
     <nav class="site-nav" aria-label="Navigation principale">
       <ul class="site-nav__list">
         <li><a href="/#presentation">Présentation</a></li>
         <li><a href="/#demonstration">La séance</a></li>
         <li><a href="/#comment-ca-marche">Déroulement</a></li>
+        <li><a href="/#tarifs">Tarifs</a></li>
         <li><a href="/#notre-histoire">Histoire</a></li>
         <li><a href="/familles">Familles</a></li>
         <li><a href="/aesh">AESH</a></li>
@@ -52,6 +53,7 @@
         <li><a href="/#presentation">Présentation</a></li>
         <li><a href="/#demonstration">La séance</a></li>
         <li><a href="/#comment-ca-marche">Déroulement</a></li>
+        <li><a href="/#tarifs">Tarifs</a></li>
         <li><a href="/#notre-histoire">Histoire</a></li>
         <li><a href="/familles">Familles</a></li>
         <li><a href="/aesh">AESH</a></li>
@@ -59,7 +61,7 @@
         </ul>
       </details>
     </nav>
-    <!-- Texte 1 — En-tête : bouton principal (CMO 29/11 17:03 et 30/11 20:12 : mobile « Invitation », ordinateur « Demander une invitation » ; lien « Tarifs » retiré) -->
+    <!-- Texte 1 — En-tête : bouton principal (CMO 29/11 17:03 et 30/11 20:12 : mobile « Invitation », ordinateur « Demander une invitation » ; lien « Tarifs » rétabli, version A du CMO du 02/12 17:46) -->
     <div class="site-header__cta"><a class="btn" href="/#liste-attente"><span class="cta-short">Invitation</span><span class="cta-long">Demander une invitation</span></a></div>
   </div>
 </header>
@@ -245,12 +247,37 @@
   <!-- ==================== 6. TARIFS ==================== -->
   <section class="section section--alt" id="tarifs" aria-labelledby="tarifs-titre">
     <div class="container">
-      <!-- Accueil §6 — gratuit pendant l’ouverture, aucun prix ni durée d’essai (CMO 29/11 17:03 ; décisions du CEO du 29/11 12:42). Ancre #tarifs gardée. -->
-      <h2 id="tarifs-titre">Gratuit pendant l’ouverture</h2>
-      <p>Doclia ouvre progressivement, sur invitation. Pendant l’ouverture, l’accès est gratuit.</p>
-      <p>Des offres payantes viendront ensuite pour les familles et les établissements. Nous vous préviendrons par courriel avant de limiter l’accès gratuit, et rien ne vous sera jamais demandé sans que vous souscriviez vous-même.</p>
-      <p>Pour les AESH, Doclia est gratuit, et le restera.</p>
-      <p><a class="btn btn--lg" href="#liste-attente">Demander une invitation</a></p>
+      <!-- Accueil V2 §6 — titre -->
+      <h2 id="tarifs-titre">Simple, transparent, sans astérisque</h2>
+      <div class="prices">
+        <article class="price">
+          <h3>Élève</h3>
+          <p class="price__amount">48 € par an</p>
+          <p class="price__sub">soit 4 € par mois</p>
+          <p class="price__label">Ce qui est inclus</p>
+          <p>Son espace complet : cours, documents, reformulation, agenda. Du collège aux études supérieures.</p>
+        </article>
+        <article class="price price--main">
+          <h3>Élève + AESH</h3>
+          <p class="price__amount">84 € par an</p>
+          <p class="price__sub">soit 7 € par mois</p>
+          <p class="price__label">Ce qui est inclus</p>
+          <p>Toute l’offre Élève, plus les séances avec son AESH, en classe et à distance, et le journal de bord.</p>
+        </article>
+        <article class="price">
+          <h3>Établissement</h3>
+          <p class="price__amount">À partir de 690&nbsp;€&nbsp;par&nbsp;an</p>
+          <p class="price__label">Ce qui est inclus</p>
+          <p>De 8 à 100 élèves : <a href="/etablissements">voir la page Établissements</a>.</p>
+        </article>
+      </div>
+      <ul class="price-notes">
+        <!-- Textes V1.64 (CMO 26/10 15:09) : la gratuité pour l’AESH, en premier -->
+        <li>Pour l’AESH : gratuit, et ça le restera.</li>
+        <!-- Accueil V2 §6 — deux lignes sous les offres (la mention TVA est à retirer quand la franchise tombe — CFO). Phrase d’essai : version A du CMO du 02/12 17:46, publiable selon le COS (02/12 20:44) -->
+        <li>Essai gratuit : 7 jours sans carte bancaire, ou 30 jours avec carte. Avec carte, l’accès commence tout de suite et le premier paiement a lieu le 30e jour, sauf résiliation avant. Élève de moins de 15 ans : avec l’accord d’un parent.</li>
+        <li>TVA non applicable, article 293 B du CGI : le prix affiché est le prix payé.</li>
+      </ul>
     </div>
   </section>
 
