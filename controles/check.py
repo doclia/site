@@ -4,7 +4,7 @@ BASE=os.environ.get("DOCLIA_BASE","http://127.0.0.1:8787")
 import sys
 from playwright.sync_api import sync_playwright
 OUT=sys.argv[1]  # dossier des captures pleine page
-PAGES=["/","/etablissements","/aesh","/merci","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/n-existe-pas","/mentions-legales","/confidentialite","/conditions","/familles","/erreur","/confirmer","/lien-expire"]
+PAGES=["/","/etablissements","/aesh","/merci","/inscription-confirmee","/reponse-enregistree","/demande-envoyee","/demande-erreur","/n-existe-pas","/mentions-legales","/confidentialite","/conditions","/familles","/erreur","/confirmer","/lien-expire", "/support", "/conditions-de-vente"]
 pb=0
 with sync_playwright() as p:
     b=p.chromium.launch()
