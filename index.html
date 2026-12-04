@@ -10,7 +10,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:title" content="Doclia — Chaque élève a son espace">
-  <meta property="og:description" content="L’espace de travail scolaire de l’élève, et le premier pensé pour le binôme élève–AESH. Ouverture progressive : rejoignez la liste d’attente.">
+  <meta property="og:description" content="Doclia, l’espace de travail scolaire de l’élève et de son AESH. Ouverture progressive, sur invitation : demandez la vôtre.">
   <!-- Référencement — image de partage IMG-8 (fichier images/img-8.jpg, 1200 × 630) -->
   <meta property="og:image" content="https://doclia.fr/images/img-8.jpg">
   <meta property="og:image:width" content="1200">
@@ -61,8 +61,8 @@
         </ul>
       </details>
     </nav>
-    <!-- Texte 1 — En-tête : bouton principal (mobile : « Je m'inscris » ; ordinateur : libellé complet) -->
-    <div class="site-header__cta"><a class="btn" href="/#liste-attente"><span class="cta-short">Je m’inscris</span><span class="cta-long">Rejoindre la liste d’attente</span></a></div>
+    <!-- Texte 1 — En-tête : bouton principal (CMO 29/11 17:03 et 30/11 20:12 : mobile « Invitation », ordinateur « Demander une invitation » ; lien « Tarifs » rétabli, version A du CMO du 02/12 17:46) -->
+    <div class="site-header__cta"><a class="btn" href="/#liste-attente"><span class="cta-short">Invitation</span><span class="cta-long">Demander une invitation</span></a></div>
   </div>
 </header>
 <!-- FIN EN-TÊTE -->
@@ -78,7 +78,7 @@
         <!-- Accueil V2 §1 — Accroche : sous-titre -->
         <p class="lead">Doclia, l’espace de travail scolaire de l’élève et de son AESH. Gratuit pour les AESH.</p>
         <!-- Accueil V2 §1 — Accroche : boutons (principal, puis secondaire vers la séance) -->
-        <p class="hero__actions"><a class="btn btn--lg" href="#liste-attente">Rejoindre la liste d’attente</a> <a class="btn btn--lg btn--contour" href="#demonstration">Voir une séance (2&nbsp;min)</a></p>
+        <p class="hero__actions"><a class="btn btn--lg" href="#liste-attente">Demander une invitation</a> <a class="btn btn--lg btn--contour" href="#demonstration">Voir une séance (2&nbsp;min)</a></p>
         <!-- Accueil V2 §1 — Accroche : sous les boutons -->
         <p class="note">Aucune carte bancaire. Votre adresse n’est jamais vendue ni cédée.</p>
       </div>
@@ -274,8 +274,8 @@
       <ul class="price-notes">
         <!-- Textes V1.64 (CMO 26/10 15:09) : la gratuité pour l’AESH, en premier -->
         <li>Pour l’AESH : gratuit, et ça le restera.</li>
-        <!-- Accueil V2 §6 — deux lignes sous les offres (la mention TVA est à retirer quand la franchise tombe — CFO) -->
-        <li>Essai gratuit et sans engagement à l’ouverture : 7 jours sans carte bancaire, ou 30 jours avec. Élève de moins de 15 ans : avec l’accord d’un parent.</li>
+        <!-- Accueil V2 §6 — deux lignes sous les offres (la mention TVA est à retirer quand la franchise tombe — CFO). Phrase d’essai : version A du CMO du 02/12 17:46, publiable selon le COS (02/12 20:44) -->
+        <li>Essai gratuit : 7 jours sans carte bancaire, ou 30 jours avec carte. Avec carte, l’accès commence tout de suite et le premier paiement a lieu le 30e jour, sauf résiliation avant. Élève de moins de 15 ans : avec l’accord d’un parent.</li>
         <li>TVA non applicable, article 293 B du CGI : le prix affiché est le prix payé.</li>
       </ul>
     </div>
@@ -316,12 +316,12 @@
     </div>
   </section>
 
-  <!-- ==================== 8. LISTE D'ATTENTE ==================== -->
+  <!-- ==================== 8. DEMANDE D’INVITATION (ancre #liste-attente gardée) ==================== -->
   <section class="section section--alt" id="liste-attente" aria-labelledby="liste-attente-titre">
     <div class="container narrow">
       <!-- Accueil V2 §8 — titre et texte -->
-      <h2 id="liste-attente-titre">Recevez votre invitation</h2>
-      <p class="lead">Doclia est en préparation. Inscrivez-vous : vous serez prévenu à l’ouverture et invité à l’essayer, gratuitement. Votre adresse ne sert qu’à cela.</p>
+      <h2 id="liste-attente-titre">Demander une invitation</h2>
+      <p class="lead">Doclia ouvre progressivement. Laissez votre adresse : nous vous écrivons avec votre invitation.</p>
       <!-- Formulaire — branché sur la fonction waitlist (S3, contrat CTO du 19/10 19:44) ; envoi accepté depuis https://doclia.fr et https://doclia-site.vercel.app (WAITLIST_ALLOWED_ORIGINS, bascule S6 du 21/10) -->
       <form class="form" data-provenance method="post" action="https://rmrereijbpixjfzuozxq.supabase.co/functions/v1/waitlist" enctype="application/x-www-form-urlencoded">
         <!-- Texte 10 — Formulaire : ligne en tête (champs obligatoires) -->
@@ -342,7 +342,7 @@
             <label class="choice"><input type="radio" name="profile" value="other"> Autre</label>
           </div>
           <!-- Texte 10 — Formulaire : ligne sous le profil -->
-          <p class="hint"><em>Élève de moins de 15 ans ? Demandez à un parent de vous inscrire.</em></p>
+          <p class="hint"><em>Élève de moins de 15 ans : l’inscription demande l’accord d’un parent, en ligne. Elle ouvre dans les prochains jours ; demandez votre invitation dès maintenant, nous vous écrirons à ce moment-là.</em></p>
         </fieldset>
         <div class="field field--check champ-plusieurs-enfants">
           <!-- Texte 10 — Formulaire : case plusieurs enfants (affichée seulement si « Parent » est choisi) -->
@@ -358,8 +358,10 @@
           <input type="text" name="website" tabindex="-1" autocomplete="off">
         </div>
         <!-- Texte 10 — Formulaire : bouton -->
-        <button class="btn btn--lg" type="submit">Je m’inscris</button>
+        <button class="btn btn--lg" type="submit">Demander mon invitation</button>
       </form>
+      <!-- Seconde voie (CMO 29/11 17:03) -->
+      <p>Vous pouvez aussi écrire à <a href="mailto:invitation@doclia.fr">invitation@doclia.fr</a>.</p>
       <!-- Mention d’information sous le formulaire (COS), inchangée -->
       <p class="legal-note">DOCLIA SASU utilise votre adresse et vos réponses uniquement pour vous prévenir de l’ouverture de Doclia et vous inviter à l’essayer. Elles sont conservées jusqu’à trois mois après l’ouverture à votre profil, puis supprimées ; sans confirmation sous 7 jours, rien n’est conservé. Jamais vendues ni cédées, jamais utilisées à des fins publicitaires. Désinscription en un clic depuis chaque e-mail. Vos droits (accès, rectification, effacement) : <a href="mailto:privacy@doclia.fr">privacy@doclia.fr</a>. Prestataires, transferts et détail : <a href="/confidentialite">politique de confidentialité</a>.</p>
     </div>
@@ -375,7 +377,7 @@
         <details><summary>Mon enfant change d’AESH en cours d’année. Que se passe-t-il ?</summary><p>Rien ne se perd : l’espace appartient à l’élève. Le nouvel AESH le rejoint avec le code que l’élève lui montre.</p></details>
         <details><summary>Qui peut voir les documents de mon enfant ?</summary><p>L’élève et sa famille, et son AESH pendant leurs séances. L’établissement ne lit jamais ses documents ni ses cours.</p></details>
         <details><summary>Faut-il un équipement particulier, ou une école équipée ?</summary><p>Non. Un téléphone avec un appareil photo suffit pour numériser les cours. Doclia fonctionne dans le navigateur, sur ordinateur, tablette ou téléphone : rien à installer. Une famille peut équiper son enfant seule, et l’AESH n’a rien à payer.</p></details>
-        <details><summary>Quand Doclia ouvre-t-il ?</summary><p>Les inscrits de la liste d’attente sont invités en premier, par vagues. Vous recevez un e-mail le jour où votre accès est prêt.</p></details>
+        <details><summary>Quand Doclia ouvre-t-il ?</summary><p>Doclia ouvre progressivement, sur invitation. Demandez la vôtre : vous recevez un courriel le jour où votre accès est prêt.</p></details>
       </div>
     </div>
   </section>
