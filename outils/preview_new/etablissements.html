@@ -1,0 +1,42 @@
+<section class="wrap secondary-hero split">
+  <div class="copy">
+    <p class="audience">{{i:cap}} Établissements, PIAL et académies</p>
+    <h1>Un espace <span class="marked">par élève.{{trait}}</span></h1>
+    <p>Les documents restent dans le classeur de l’élève, même lorsque son AESH change. L’établissement peut organiser l’équipement des binômes sans accéder aux cours.</p>
+    <div class="actions"><a class="btn" href="#contact">Parler de mon projet {{i:arrow}}</a><button type="button" class="text-link" hidden data-print>{{i:print}} Imprimer la présentation</button></div>
+  </div>
+  <div class="art"><img src="/images/img-3.webp" width="1200" height="800" alt="Un élève et son AESH travaillent ensemble à distance sur le même document.">{{avion}}</div>
+</section>
+<section class="section tone"><div class="wrap">
+  <div class="heading center"><p class="overline">Dans votre établissement</p><h2>Comment ça se passe ?</h2></div>
+  <div class="trio">
+    <article><span class="number">1</span><h3>Définir vos besoins</h3><p>Précisons ensemble le nombre d’élèves à accompagner, les appareils disponibles et l’organisation de vos équipes.</p></article>
+    <article><span class="number">2</span><h3>Accueillir les binômes</h3><p>Chacun crée son propre compte. L’élève invite son AESH dans une session grâce à son code.</p></article>
+    <article><span class="number">3</span><h3>Respecter chaque espace</h3><p>Les cours et le journal de bord ne sont pas consultables par l’établissement. <a href="/preview_new/confidentialite">Lire les engagements de Doclia.</a></p></article>
+  </div>
+</div></section>
+<section class="section wrap split" id="contact">
+  <div class="copy">
+    <p class="overline">Votre projet</p><h2>Parlons de votre établissement.</h2>
+    <p>Une question sur les possibilités d’équipement ou sur les tarifs ? Contactez Doclia pour confirmer les conditions adaptées à votre situation.</p>
+    {{contact}}
+  </div>
+  <div class="form-panel">
+    <h3>Être rappelé</h3>
+    <p class="note">Aperçu du formulaire. Utilisez des exemples. Aucun renseignement ne sera transmis.</p>
+    <form action="/preview_new/demande-envoyee" autocomplete="off">
+      <label>Établissement et ville<input required type="text" maxlength="160" placeholder="Nom et commune"></label>
+      <label>Fonction<select required><option value="">Choisir une fonction</option><option>Chef d’établissement</option><option>Adjoint</option><option>Pilote de PIAL</option><option>Enseignant référent</option><option>Autre</option></select></label>
+      <label>Nom<input type="text" maxlength="120" required></label>
+      <label>Courriel professionnel<input type="email" placeholder="exemple@exemple.fr" required></label>
+      <label>Téléphone<input type="tel" required maxlength="24"></label>
+      <label>Créneau préféré<select required><option value="">Choisir un créneau</option><option>Matin</option><option>Après-midi</option><option>Fin de journée</option></select></label>
+      <details class="transcript"><summary>Précisions facultatives {{i:down}}</summary>
+        <label>Nombre d’élèves accompagnés<input type="number" min="1"></label>
+        <label>Message<textarea rows="3" maxlength="900" aria-describedby="discretion"></textarea></label>
+        <p id="discretion">Ne donnez aucune information sur un élève.</p>
+      </details>
+      <button type="submit" class="btn">Voir la confirmation {{i:arrow}}</button>
+    </form>
+  </div>
+</section>
