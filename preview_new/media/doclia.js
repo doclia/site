@@ -15,7 +15,7 @@
   document.addEventListener('click', closeOutside);
   document.addEventListener('focusin', closeOutside);
   menu.querySelector('nav').addEventListener('click', () => { menu.open = false; });
-  window.matchMedia('(min-width:1061px)').addEventListener('change', () => { menu.open = false; });
+  window.matchMedia('(min-width:66.3125em)').addEventListener('change', () => { menu.open = false; });
 
   // Sans script, ces liens sont des ancres et toutes les étapes sont lisibles.
   function tabs(root) {
@@ -25,12 +25,14 @@
     const list = links[0].parentElement;
     list.setAttribute('role', 'tablist');
     list.setAttribute('aria-label', choices ? 'Choisir un profil' : 'Les étapes du cours');
-    const mode = window.matchMedia('(min-width:851px)');
+    const mode = window.matchMedia('(min-width:53.1875em)');
+    const compact = window.matchMedia('(max-width:19em)');
     function direction() {
-      list.setAttribute('aria-orientation', !choices && mode.matches ? 'vertical' : 'horizontal');
+      list.setAttribute('aria-orientation', compact.matches || (!choices && mode.matches) ? 'vertical' : 'horizontal');
     }
     direction();
     mode.addEventListener('change', direction);
+    compact.addEventListener('change', direction);
 
     function show(n) {
       links.forEach((link, i) => {

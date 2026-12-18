@@ -126,6 +126,34 @@ def check_flow(page, touch):
     print("Menu, onglets, zoom, démo, essais et formulaires locaux OK", page.viewport_size["width"])
 
 
+def check_large_text(browser):
+    """La taille de texte préférée peut doubler indépendamment de la largeur."""
+    for width, size in [(320, 24), (390, 24), (390, 32), (820, 32), (1061, 24), (1440, 32)]:
+        page = browser.new_page(viewport={"width": width, "height": 864}, reduced_motion="reduce")
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Page.enable")
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size}})
+        for route in sorted(ROUTES):
+            page.goto(BASE + route)
+            page.evaluate("document.fonts.ready")
+            # Les parents qui masquent le débordement peuvent cacher un titre
+            # sans déclencher le défilement horizontal de la page entière.
+            clipped = page.evaluate("""() => {
+              const nodes = document.querySelectorAll(
+                'nav,h1,h2,h3,a:not(.skip),.marked,.btn,button,input,textarea,p,img,summary'
+              )
+              return Array.from(nodes).filter(el => {
+                const r = el.getBoundingClientRect()
+                return r.width && (r.right > innerWidth + 3 || r.left < -3)
+              }).map(el => el.tagName + '.' + el.className)
+            }""")
+            assert not clipped, (width, size, route, clipped)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
+            assert page.locator(".top").bounding_box()["height"] < 160, (width, size, route)
+        page.context.close()
+    print("Texte à 150 % et 200 % sur toute l’arborescence OK")
+
+
 def check_no_script(browser):
     page = browser.new_page(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 360, "height": 780})
     page.goto(BASE + SCOPE)
@@ -159,5 +187,6 @@ if __name__ == "__main__":
             check_flow(page, touch)
             page.context.close()
         check_no_script(browser)
+        check_large_text(browser)
         browser.close()
     assert not issues, issues
