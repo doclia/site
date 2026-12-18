@@ -1,5 +1,6 @@
 """Vérifie les routes et les parcours de l’aperçu sur le serveur local de contrôles."""
 import os
+import re
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -10,6 +11,21 @@ BASE = os.getenv("DOCLIA_BASE", "http://127.0.0.1:8787").rstrip("/")
 SCOPE = "/preview_new"
 ROUTES = {SCOPE + ("" if p.stem == "index" else "/" + p.stem)
           for p in (SITE / "preview_new").glob("*.html")}
+TUTOIEMENT = re.compile(r"\b(?:tu|toi|te|tes|ta|ton|choisis|repère|essaie|prends|relis)\b|\bt[’']\w+", re.I)
+
+
+def check_copy(page, path):
+    """Inclure les réponses repliées et les onglets qui ne sont pas sélectionnés."""
+    expect(page.locator(".stars,.marks,.i-star,.i-spark")).to_have_count(0)
+    assert not re.search("[★☆✦✧✨⭐]", page.locator("body").text_content()), path
+    selector = "header,footer"
+    if path == SCOPE:
+        selector += ",main > :not(.intro)"
+    elif path != SCOPE + "/eleves":
+        selector += ",main"
+    for section in page.locator(selector).all():
+        match = TUTOIEMENT.search(section.text_content())
+        assert not match, f"Tutoiement hors de l’espace élève sur {path} ({match.group()})"
 
 
 def check_pages(page):
@@ -22,6 +38,7 @@ def check_pages(page):
         assert "noindex" in resp.headers.get("x-robots-tag", ""), path
         assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content"), path
         expect(page.locator("main h1")).to_have_count(1)
+        check_copy(page, path)
         expect(page.locator('link[rel="canonical"],script:not([src]),style,[style],form [name]')).to_have_count(0)
         ids = page.locator("[id]").evaluate_all("(els) => els.map(el => el.id)")
         assert len(set(ids)) == len(ids), f"Identifiant en double sur {path}"
@@ -83,21 +100,41 @@ def check_flow(page, touch):
     expect(page.locator("#retrouver .zoom")).to_be_focused()
     activate(".hero .outline")
     expect(page).to_have_url(root + "/demo")
-    activate('[data-screen="0"] [data-go="1"]')
+    expect(page.locator(".notebook")).to_be_visible()
     field = page.locator("#lecon")
+    expect(field).to_be_editable()
+    initial = field.input_value()
+    assert "Par 5" in initial and initial.endswith("555, 280")
+    activate(".notebook")
+    expect(page.get_by_role("dialog")).to_be_visible()
+    expect(page.locator("dialog img")).to_have_attribute("src", SCOPE + "/media/arithmetique.webp")
+    page.keyboard.press("Tab")
+    expect(page.locator(".zoom-dialog__cadre")).to_be_focused()
+    page.keyboard.press("Escape")
+    # Attendre le rappel de fermeture de zoom.js qui rend le focus au lien.
+    expect(page.locator("dialog img[src]")).to_have_count(0)
+    expect(page.locator(".notebook")).to_be_focused()
     page.keyboard.press("Tab")
     expect(field).to_be_focused()
-    initial = field.input_value()
-    sentence = "Oui, car 21 × 13 = 273. <b>Essai</b>"
-    field.fill(sentence)
-    activate('[data-go="2"]')
-    expect(page.locator("[data-answer]")).to_have_text(sentence)
-    expect(page.locator("[data-answer] b")).to_have_count(0)
-    activate('[data-screen="2"] [data-go="1"]')
-    expect(field).to_have_value(sentence)
+    field.press("Control+End")
+    field.press_sequentially(", 125")
+    expect(field).to_have_value(initial + ", 125")
     activate("[data-reset]")
     expect(field).to_have_value(initial)
-    expect(page.locator("[data-answer]")).to_be_empty()
+    expect(field).to_be_focused()
+    expect(page.locator("#video video")).to_have_attribute("preload", "none")
+    activate('.workshop a[href$="#solo"]')
+    expect(page.locator("#solo")).to_be_visible()
+    page.goto(root + "/tarifs")
+    faq = page.locator("details").filter(has_text="Et si je suis AESH")
+    faq.locator("summary").click()
+    expect(faq.locator("p")).to_contain_text("Votre compte AESH est gratuit")
+    activate('.folds a[href$="/aesh"]')
+    expect(page.locator(".bottom a[href$='#aesh']")).to_have_count(1)
+    activate(".account .btn")
+    expect(page).to_have_url(root + "/essai#aesh")
+    expect(page.locator("#aesh")).to_be_visible()
+    expect(page.locator("#aesh .btn")).to_have_attribute("href", "https://doclia.app/register/aesh")
     page.goto(root + "/essai#avec-aesh")
     expect(page.locator("#avec-aesh")).to_be_visible()
     page.locator("#onglet-avec-aesh").press("ArrowRight")
@@ -158,10 +195,12 @@ def check_no_script(browser):
     page = browser.new_page(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 360, "height": 780})
     page.goto(BASE + SCOPE)
     page.locator(".mobile-nav summary").click()
-    page.locator('.mobile-nav [href$="/demo"]').click()
-    expect(page.locator("[data-screen]:visible")).to_have_count(3)
     expect(page.locator(".tour-panels .panel:visible")).to_have_count(3)
-    expect(page.locator("[data-go]:visible")).to_have_count(0)
+    page.locator('.mobile-nav [href$="/demo"]').click()
+    expect(page.locator(".notebook")).to_be_visible()
+    expect(page.locator("#lecon")).to_be_editable()
+    expect(page.locator("[data-reset]")).to_be_hidden()
+    expect(page.locator("[data-scan]")).to_have_attribute("href", "#video")
     page.goto(BASE + SCOPE + "/essai")
     expect(page.locator(".choice-content .panel:visible")).to_have_count(4)
     page.context.close()

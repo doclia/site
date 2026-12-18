@@ -1,75 +1,36 @@
 <section class="wrap workshop">
   <div class="heading center">
-    <p class="audience">{{i:spark}} Démo interactive · Sans inscription</p>
-    <h1>De la photo <span class="marked">au classeur.{{trait}}</span></h1>
-    <p class="lead">Essaie avec cette feuille de maths. Tu peux modifier le texte et retrouver ta version dans le classeur d’exemple.</p>
+    <p class="audience">{{i:scan}} Démo sans inscription</p>
+    <h1>Compléter un cours <span class="marked">sans le recopier.{{trait}}</span></h1>
+    <p class="lead">Doclia transforme la photo du cahier en texte que l’élève peut compléter au clavier.</p>
   </div>
-  <div class="lab" data-lab>
-    <ol class="progress" aria-label="Étapes de la démonstration">
-      <li><span>1</span>Photo</li><li><span>2</span>Texte</li><li><span>3</span>Classeur</li>
-    </ol>
-    <div class="stage">
-      <section data-screen="0" class="screen" tabindex="-1" aria-labelledby="titre-0">
-        <div class="lesson-photo">
-          <img width="1200" height="900" src="/preview_new/media/arithmetique.webp" alt="Photo d’une feuille quadrillée d’arithmétique. Le premier exercice demande si 273 est divisible par 21.">
-          <span class="focus-box" aria-hidden="true"></span>
-        </div>
-        <div class="copy">
-          <h2 id="titre-0">Ta feuille est prête.</h2>
-          <p>Dans Doclia, tu peux prendre une photo ou importer ton cours. Ici, on a préparé un exemple pour toi.</p>
-          <p>Découvre le texte extrait du premier exercice.</p>
-          <button class="btn interactive" type="button" data-go="1">{{i:scan}} Voir le texte</button>
-        </div>
-      </section>
-      <section data-screen="1" class="screen" tabindex="-1" aria-labelledby="titre-1">
-        <div class="lesson-paper">
-          <label for="lecon">Mathématiques · La divisibilité</label>
-          <textarea id="lecon" spellcheck="false" maxlength="700" rows="7" autocomplete="off" aria-describedby="instruction">273 est-il divisible par 21 ?
-
-273 = 21 × 13 + 0
-Le quotient est 13, le reste est 0.
-
-Ma réponse : </textarea>
-        </div>
-        <div class="copy">
-          <h2 id="titre-1">À toi de compléter.</h2>
-          <p id="instruction">Ajoute ta conclusion dans la zone de texte. Tu peux commencer par « Oui, car… ».</p>
-          <p>Vérifie toujours les nombres et les signes après la conversion.</p>
-          <div class="actions interactive">
-            <button type="button" class="btn" data-go="2">{{i:folder}} Ranger dans Maths</button>
-            <button type="button" class="text-link" data-go="0">{{i:back}} Revoir la photo</button>
-          </div>
-        </div>
-      </section>
-      <section data-screen="2" class="screen" tabindex="-1" aria-labelledby="titre-2">
-        <div class="lesson-paper filed">
-          <strong>{{i:folder}} Mathématiques</strong>
-          <p class="paper-name">La divisibilité</p>
-          <p class="answer" data-answer></p>
-          <noscript><p>Le cours de maths et ta réponse se retrouvent dans le même document.</p></noscript>
-        </div>
-        <div class="copy">
-          <h2 id="titre-2">Ton cours, à sa place.</h2>
-          <p>Dans Doclia, tu retrouveras cette page et tes ajouts en ouvrant ton classeur de maths.</p>
-          <p>Ici, le texte s’efface quand tu quittes la démo.</p>
-          <div class="actions">
-            <a class="btn" href="/preview_new/essai#solo">Essayer Solo {{i:arrow}}</a>
-            <button type="button" class="text-link interactive" data-go="1">Modifier ma page</button>
-          </div>
-        </div>
-      </section>
+  <div class="comparison">
+    <div class="before">
+      <h2>La photo du cahier</h2>
+      <a class="zoom notebook" href="/preview_new/media/arithmetique.webp">
+        <svg viewBox="386 365 476 225" aria-hidden="true">
+          <image href="/preview_new/media/arithmetique.webp" width="1200" height="900"/>
+          <rect x="418" y="417" width="373" height="20" rx="3" transform="rotate(.9 418 417)"/>
+        </svg>
+        <span class="full-photo"><img src="/preview_new/media/arithmetique.webp" alt="Cahier de mathématiques, critères de divisibilité. La règle « Par 5 » est surlignée dans l’extrait." width="1200" height="900">Voir la page entière {{i:zoom}}</span>
+      </a>
     </div>
-    <div class="lab-foot"><span>{{i:lock}} Rien n’est envoyé ni enregistré sur un serveur.</span>
-      <button class="text-link interactive" type="button" data-reset>{{i:restart}} Recommencer</button>
+    {{i:arrow}}
+    <div class="after">
+      <h2><label for="lecon">La même ligne, modifiable</label></h2>
+      <p id="consigne">Essayez d’ajouter <b>125</b> après <b>280</b>.</p>
+      <textarea id="lecon" rows="3" maxlength="700" autocomplete="off" spellcheck="false" aria-describedby="consigne exemple">Par 5 : le nombre se termine par 0 ou 5.
+Ex. : 555, 280</textarea>
+      <button class="text-link" type="button" data-reset hidden>{{i:restart}} Rétablir le texte d’origine</button>
     </div>
   </div>
-  <noscript><p class="callout">Les trois étapes sont affichées. Active JavaScript pour les essayer dans la page.</p></noscript>
-</section>
-<section class="section tone">
-  <div class="wrap">
-    <div class="heading center"><p class="overline">Les écrans de l’application</p><h2>Et dans Doclia ?</h2>
-      <p class="lead">Voici les vraies captures. Sélectionne une image pour l’agrandir.</p></div>
-    {{captures}}
+  <p class="demo-note" id="exemple">{{i:lock}} <span>Extrait préparé pour cette démo. Les modifications restent sur cette page.</span></p>
+  <div class="center">
+    <p class="lead">Dans Doclia, l’élève relit le texte, puis retrouve son cours et ses ajouts dans son classeur de maths.</p>
+    <div class="actions">
+      <a class="btn" href="/preview_new/essai#solo">Essayer Solo {{i:arrow}}</a>
+      <a class="text-link" href="#video" data-scan>{{i:play}} Voir le scan en vidéo</a>
+    </div>
   </div>
 </section>
-<section class="wrap section" id="video">{{film}}</section>
+<section class="section tone" id="video"><div class="wrap">{{film}}</div></section>
