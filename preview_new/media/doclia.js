@@ -77,41 +77,43 @@
   }
   document.querySelectorAll('[data-tour], [data-choices]').forEach(tabs);
 
+  // Le cadre créé par zoom.js doit pouvoir défiler au clavier sur petit écran.
+  document.addEventListener('DOMContentLoaded', () => {
+    const frame = document.querySelector('.zoom-dialog__cadre');
+    if (frame) frame.tabIndex = 0;
+  });
+
   document.querySelectorAll('[data-print]').forEach(button => {
     button.hidden = false;
     button.addEventListener('click', () => window.print());
   });
 
-  const lab = document.querySelector('[data-lab]');
-  if (!lab) return;
-  const screens = lab.querySelectorAll('[data-screen]');
-  const steps = lab.querySelectorAll('.progress li');
-  const field = lab.querySelector('#lecon');
-  const answer = lab.querySelector('[data-answer]');
-
-  function go(n, focus = true) {
-    if (n === 2) answer.textContent = field.value.trim() || 'Page vide. Tu peux revenir la compléter.';
-    screens.forEach((screen, i) => {
-      screen.hidden = i !== n;
-      if (i === n) steps[i].setAttribute('aria-current', 'step');
-      else steps[i].removeAttribute('aria-current');
-      steps[i].classList.toggle('done', i < n);
+  const field = document.getElementById('lecon');
+  if (field) {
+    const reset = document.querySelector('[data-reset]');
+    reset.hidden = false;
+    reset.addEventListener('click', () => {
+      field.value = field.defaultValue;
+      field.focus();
+      field.setSelectionRange(field.value.length, field.value.length);
     });
-    if (focus) {
-      screens[n].focus({preventScroll:true});
-      lab.scrollIntoView({block:'start'});
-    }
+    window.addEventListener('pagehide', () => { field.value = field.defaultValue; });
   }
-  function reset(focus) {
-    field.value = field.defaultValue;
-    answer.textContent = '';
-    go(0, focus);
+
+  // La capture du scanner démarre à 21 s dans le film du binôme.
+  const scan = document.querySelector('[data-scan]');
+  if (scan) {
+    const film = document.querySelector('#video video');
+    scan.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.focus({preventScroll: true});
+      film.scrollIntoView({block: 'center'});
+      film.currentTime = 21;
+      film.play().catch(() => {
+        // Si le navigateur refuse la lecture, les commandes natives restent accessibles.
+        film.focus();
+      });
+    });
   }
-  lab.querySelectorAll('[data-go]').forEach(button => {
-    button.addEventListener('click', () => go(Number(button.dataset.go)));
-  });
-  lab.querySelector('[data-reset]').addEventListener('click', () => reset(true));
-  window.addEventListener('pagehide', () => reset(false));
-  lab.classList.add('ready');
-  reset(false);
 })();

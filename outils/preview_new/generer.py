@@ -12,7 +12,7 @@ NAV = {"eleves": "Élèves", "demo": "Démo", "familles": "Familles", "aesh": "A
 TITLES = {
     "index": "Doclia — Tes cours, à ta façon",
     "eleves": "Élèves et étudiants · Tous tes cours au même endroit",
-    "demo": "Démo interactive · De la photo au classeur",
+    "demo": "Démo interactive · Compléter un cours sans le recopier",
     "familles": "Familles · Accompagner son enfant",
     "fiche-famille": "Fiche famille · Essais, tarifs et autorisation",
     "aesh": "AESH · Travailler avec un élève",
@@ -29,7 +29,7 @@ STATES = ["404", "confirmer", "merci", "inscription-confirmee", "lien-expire", "
 PATHS = {
     "print": "M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1",
     "arrow": "M4 12h16m-7-7 7 7-7 7", "external": "M5 19 19 5M6 5h13v13",
-    "back": "M20 12H4m7-7-7 7 7 7", "down": "m6 9 6 6 6-6",
+    "down": "m6 9 6 6 6-6",
     "close": "m5 5 14 14m0-14L5 19", "menu": "M3 5.5h18M3 12h18M3 18.5h18",
     "play": "M9 7.8v8.4L16 12z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
     "cap": "m1.5 9 10.5-5L22.5 9 12 14zm4 2v5q6.5 6 13 0v-5m3.7-1v6",
@@ -42,11 +42,9 @@ PATHS = {
     "doc": "M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2zM13 2v6h6M9 12h6m-6 4h4",
     "group": "M14 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M3 21v-2q0-4 7-4t7 4v2m0-17a4 4 0 0 1 0 8m2 3q3 1 3 4v1",
     "zoom": "M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6M7 10h6m-3-3v6",
-    "spark": "m10 3 2.3 7 6.7 2-6.7 2.4L10 21l-2.4-6.6L1 12l6.6-2zM19 1v6m-3-3h6m-2 12v5m-2.5-2.5h5",
     "restart": "M3 4v6h6M3.3 10a9 9 0 1 1 1 7", "plus": "M12 5v14M5 12h14",
     "mail": "M4 5h16q2 0 2 2v10q0 2-2 2H4q-2 0-2-2V7q0-2 2-2zM2 6l10 8L22 6",
     "bookmark": "M5 21V5q0-2 2-2h10q2 0 2 2v16l-7-5z",
-    "star": "m12 2 3.1 6.4 7 1-5 5 1.1 7-6.2-3.3-6.2 3.3 1.1-7-5-5 7-1z",
 }
 
 def read(name, folder=SOURCE):
@@ -104,8 +102,9 @@ def render():
         for slug, label in NAV.items():
             current = ' aria-current="page"' if page == slug else ""
             nav.append(f'<a href="{PREFIX}/{slug}"{current}>{label}</a>')
+        profil = {"aesh": "#aesh", "familles": "#parent", "fiche-famille": "#parent"}.get(page, "")
         values = {**shared, "body": body, "nav": "\n      ".join(nav), "slug": page,
-                  "exampleLink": '<a class="text-link" href="/preview_new/demo">Essayer sur un exemple {{i:arrow}}</a>' if page == "index" else "",
+                  "essaiUrl": PREFIX + "/essai" + profil,
                   "title": title if page == "index" else title + " — Doclia",
                   "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH.",
                   "zoom": '<script src="/assets/js/zoom.js" defer></script>'}
