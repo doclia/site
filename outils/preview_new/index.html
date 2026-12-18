@@ -1,0 +1,91 @@
+<section class="intro">
+  <div class="wrap hero">
+    <div class="hero-copy">
+      <p class="audience">{{i:cap}} Du collège aux études supérieures</p>
+      <h1>Tes cours,<br><span class="marked">à ta façon.{{trait}}</span></h1>
+      <p class="lead">Prends ton cours en photo. Doclia le transforme en texte que tu peux modifier, classer par matière et retrouver pour réviser.</p>
+      <div class="actions">
+        <a class="btn" href="/preview_new/essai">Essayer gratuitement {{i:arrow}}</a>
+        <a class="btn outline" href="/preview_new/demo">{{i:play}} Voir la démo</a>
+      </div>
+      <p class="reassure">{{i:shield}} <span>7 jours sans carte ou 30 jours avec carte <span class="dot">·</span> Solo à 48 €/an</span></p>
+    </div>
+    <div class="hero-art">
+      <div class="grid-paper"></div>
+      <div class="shape"></div>
+      <div class="shot">
+        <picture><source type="image/avif" srcset="/images/img-2.avif">
+          <img src="/images/img-2.webp" width="1200" height="800" alt="Un cours sur papier photographié avec un téléphone à côté d’un classeur ouvert." fetchpriority="high">
+        </picture>
+        <span class="scan-line" aria-hidden="true"></span>
+      </div>
+      {{avion}}{{etoiles}}
+      <div class="result-slip" aria-hidden="true">
+        <span class="slip-icon">{{i:doc}}</span>
+        <span><b>Cours de maths</b><span>Texte modifiable</span></span>
+        <span class="seal">{{i:check}}</span>
+      </div>
+      <svg class="marks" aria-hidden="true" viewBox="0 0 64 66" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round">
+        <path d="M37 9 58 2M29 27l19 11M11 41l2 20"/>
+      </svg>
+    </div>
+  </div>
+</section>
+<section class="tool-band" id="fonctionnalites" aria-labelledby="outils">
+  <div class="wrap">
+    <h2 class="sr" id="outils">Ce que tu peux faire avec Doclia</h2>
+    <div class="tools">
+      <a href="/preview_new/eleves#scanner"><span class="object scan"></span><span><b>Scanner</b>De la photo au texte</span>{{i:arrow}}</a>
+      <a href="/preview_new/eleves#classeurs"><span class="object file"></span><span><b>Classer</b>Une place par matière</span>{{i:arrow}}</a>
+      <a href="/preview_new/eleves#reformuler"><span class="object pen"></span><span><b>Reformuler</b>Une consigne plus claire</span>{{i:arrow}}</a>
+      <a href="/preview_new/eleves#agenda"><span class="object date"></span><span><b>S’organiser</b>Devoirs et contrôles</span>{{i:arrow}}</a>
+    </div>
+  </div>
+</section>
+<section class="section wrap" id="demonstration">
+  <div class="center heading">
+    <p class="overline">Dans Doclia</p>
+    <h2>Une photo, <span class="marked">et après ?{{trait}}</span></h2>
+    <p class="lead">Découvre ce qui se passe entre le cours et les révisions.</p>
+  </div>
+  {{captures}}
+</section>
+<section class="tone section" id="avec-mon-aesh">
+  <div class="wrap split">
+    <div class="art"><img src="/images/img-1.webp" width="1156" height="771" loading="lazy" alt="En classe, un élève et son AESH relisent ensemble la page d’un cours.">{{etoiles}}</div>
+    <div class="copy">
+      <p class="overline">Mode AESH</p>
+      <h2>Un même cours,<br>deux écrans.</h2>
+      <p>Tu ouvres une session avec ton AESH. Pendant que tu suis l’explication au tableau, il peut ajouter un exemple dans ton document. Le soir, tu retrouves tout dans ton classeur.</p>
+      <a class="text-link" href="/preview_new/aesh">Découvrir le travail à deux {{i:arrow}}</a>
+    </div>
+  </div>
+</section>
+<section class="wrap section" id="tarifs">
+  <div class="heading center"><p class="overline">Les tarifs</p><h2>Seul ou avec ton AESH ?</h2></div>
+  {{plans}}
+  <p class="center more"><a class="text-link" href="/preview_new/tarifs">Comparer les offres et les essais {{i:arrow}}</a></p>
+</section>
+<section class="tone">
+  <div class="wrap origin">
+    <img src="/images/photo-fondateur.webp" alt="José Girard" width="680" height="850" loading="lazy">
+    <div><p class="overline">L’histoire de Doclia</p>
+      <blockquote>« J’ai construit Doclia pour que ce qui a marché pour lui marche pour chaque élève, et pour chaque AESH. »</blockquote>
+      <p>José Girard, fondateur de Doclia</p>
+      <a class="text-link" href="/preview_new/histoire">Lire son histoire {{i:arrow}}</a>
+    </div>
+  </div>
+</section>
+<section class="section wrap faq" id="questions">
+  <div class="copy"><p class="overline">Questions fréquentes</p><h2>On t’aide à y voir clair.</h2><a class="text-link" href="/preview_new/support">Accéder à l’assistance {{i:arrow}}</a></div>
+  <div class="folds">
+    <details><summary>Je peux utiliser Doclia sans AESH ? {{i:plus}}</summary><p>Oui. L’offre Solo te permet de numériser tes cours, de les modifier, de demander une reformulation et de gérer ton agenda en autonomie.</p></details>
+    <details><summary>Est-ce qu’il faut installer quelque chose ? {{i:plus}}</summary><p>Doclia fonctionne dans le navigateur, sur téléphone, tablette ou ordinateur. Pour photographier une feuille, utilise un appareil avec une caméra.</p></details>
+    <details><summary>Que devient ma photo ? {{i:plus}}</summary><p>Quand tu demandes à Doclia de lire ta photo, elle est envoyée à Anthropic, le prestataire qui en extrait le texte. Il s’engage à ne pas l’utiliser pour entraîner ses modèles. <a href="/preview_new/confidentialite">Voir les conditions de traitement et de conservation.</a></p></details>
+    <details><summary>Et si le texte de ma photo contient une erreur ? {{i:plus}}</summary><p>Tu peux le relire et le corriger. Vérifie en particulier les chiffres, les noms et les formules avant de t’en servir pour réviser.</p></details>
+    <details><summary>Que devient mon cours après l’essai ? {{i:plus}}</summary><p>Avec l’essai de 7 jours sans carte, aucun paiement n’est automatique. Si tu ne souscris pas, tu disposes de 30 jours après l’essai pour lire et exporter tes documents. <a href="/preview_new/support#abonnement">Consulte les conditions d’accès et d’export.</a></p></details>
+    <details><summary>Qui peut accéder à mes documents ? {{i:plus}}</summary><p>Tu ouvres et fermes la session de ton AESH. Si ta famille a autorisé un accès d’urgence, il est limité et visible dans le journal. Ton établissement ne peut pas lire tes cours. <a href="/preview_new/confidentialite">Lire la politique de confidentialité.</a></p></details>
+    <details><summary>J’ai moins de 15 ans. Comment commencer ? {{i:plus}}</summary><p>Commence avec un parent depuis le compte élève. Il recevra un lien pour donner son accord. C’est lui qui souscrit. <a href="/preview_new/familles">Voir le parcours famille.</a></p></details>
+  </div>
+</section>
+{{start}}

@@ -1,0 +1,192 @@
+"""Vérifie les routes et les parcours de l’aperçu sur le serveur local de contrôles."""
+import os
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+SITE = Path(__file__).resolve().parents[1]
+BASE = os.getenv("DOCLIA_BASE", "http://127.0.0.1:8787").rstrip("/")
+SCOPE = "/preview_new"
+ROUTES = {SCOPE + ("" if p.stem == "index" else "/" + p.stem)
+          for p in (SITE / "preview_new").glob("*.html")}
+
+
+def check_pages(page):
+    links = set()
+    anchors = {}
+    plan = set()
+    for path in sorted(ROUTES):
+        resp = page.goto(BASE + path)
+        assert resp.status == 200 and page.url == BASE + path, path
+        assert "noindex" in resp.headers.get("x-robots-tag", ""), path
+        assert "noindex" in page.locator('meta[name="robots"]').get_attribute("content"), path
+        expect(page.locator("main h1")).to_have_count(1)
+        expect(page.locator('link[rel="canonical"],script:not([src]),style,[style],form [name]')).to_have_count(0)
+        ids = page.locator("[id]").evaluate_all("(els) => els.map(el => el.id)")
+        assert len(set(ids)) == len(ids), f"Identifiant en double sur {path}"
+        anchors[path] = set(ids)
+        refs = page.locator("[href],[src],[poster],[action],[srcset]").evaluate_all("""
+          els => els.flatMap(el => ['href','src','poster','action','srcset']
+            .filter(attr => el.hasAttribute(attr)).map(attr => [attr, el.getAttribute(attr)]))
+        """)
+        for attr, ref in refs:
+            dest = urlsplit(urljoin(path, ref))
+            if dest.scheme:
+                assert attr == "href" and dest.scheme in {"https", "tel", "mailto"}, ref
+                continue
+            if dest.path.startswith(("/images/", "/videos/", "/assets/", SCOPE + "/media/")):
+                assert (SITE / dest.path.lstrip("/")).is_file(), ref
+            else:
+                assert dest.path in ROUTES, (path, ref)
+                if dest.fragment:
+                    links.add((dest.path, dest.fragment))
+                if path == SCOPE + "/plan":
+                    plan.add(dest.path)
+    assert plan == ROUTES, f"Pages absentes du plan {ROUTES - plan}"
+    for path, anchor in links:
+        assert anchor in anchors[path], f"Ancre absente {path}#{anchor}"
+    for src in list(SITE.glob("*.html")) + [SITE / "sitemap.xml", SITE / "robots.txt"]:
+        assert SCOPE not in src.read_text(encoding="utf-8"), src.name
+    print(len(ROUTES), "pages, plan, liens, ancres, ressources et non-indexation OK")
+
+
+def check_flow(page, touch):
+    def activate(selector):
+        item = page.locator(selector)
+        item.tap() if touch else item.click()
+
+    root = BASE + SCOPE
+    page.goto(root)
+    if touch:
+        toggle = page.locator(".mobile-nav summary")
+        toggle.press("Enter")
+        expect(page.locator(".mobile-nav nav")).to_be_visible()
+        page.keyboard.press("Tab")
+        expect(page.locator(".mobile-nav a").first).to_be_focused()
+        page.keyboard.press("Escape")
+        expect(toggle).to_be_focused()
+        expect(page.locator(".mobile-nav nav")).to_be_hidden()
+        toggle.tap()
+        activate('.mobile-nav [href$="/eleves"]')
+        expect(page).to_have_url(root + "/eleves")
+        activate(".top .brand")
+    tour = page.locator("[data-tour]")
+    tour.get_by_role("tab").first.press("ArrowRight" if touch else "ArrowDown")
+    expect(tour.locator("#modifier")).to_be_visible()
+    tour.get_by_role("tab").nth(1).press("End")
+    expect(tour.locator("#retrouver")).to_be_visible()
+    activate("#retrouver .zoom")
+    expect(page.get_by_role("dialog")).to_be_visible()
+    page.wait_for_function('document.querySelector("dialog img").naturalWidth > 0')
+    page.keyboard.press("Escape")
+    expect(page.locator("#retrouver .zoom")).to_be_focused()
+    activate(".hero .outline")
+    expect(page).to_have_url(root + "/demo")
+    activate('[data-screen="0"] [data-go="1"]')
+    field = page.locator("#lecon")
+    page.keyboard.press("Tab")
+    expect(field).to_be_focused()
+    initial = field.input_value()
+    sentence = "Oui, car 21 × 13 = 273. <b>Essai</b>"
+    field.fill(sentence)
+    activate('[data-go="2"]')
+    expect(page.locator("[data-answer]")).to_have_text(sentence)
+    expect(page.locator("[data-answer] b")).to_have_count(0)
+    activate('[data-screen="2"] [data-go="1"]')
+    expect(field).to_have_value(sentence)
+    activate("[data-reset]")
+    expect(field).to_have_value(initial)
+    expect(page.locator("[data-answer]")).to_be_empty()
+    page.goto(root + "/essai#avec-aesh")
+    expect(page.locator("#avec-aesh")).to_be_visible()
+    page.locator("#onglet-avec-aesh").press("ArrowRight")
+    expect(page.locator("#parent")).to_be_visible()
+    expect(page).to_have_url(root + "/essai#parent")
+    page.locator("#onglet-parent").press("End")
+    expect(page.locator("#aesh .btn")).to_have_attribute("href", "https://doclia.app/register/aesh")
+    page.locator("#onglet-aesh").press("Home")
+    expect(page.locator("#solo .btn")).to_have_attribute("href", "https://doclia.app/register/eleve")
+    page.goto(root + "/etablissements#contact")
+    form = page.locator("form")
+    for item in form.locator("input[required]").all():
+        item.fill("test@example.invalid" if item.get_attribute("type") == "email" else "exemple")
+    for select in form.locator("select").all():
+        select.select_option(index=1)
+    assert form.evaluate("el => Array.from(new FormData(el)).length") == 0
+    activate('form [type="submit"]')
+    page.wait_for_url("**/demande-envoyee*")
+    assert urlsplit(page.url).query == ""
+    page.goto(root + "/inscription-confirmee")
+    page.get_by_role("checkbox").first.check()
+    activate('form [type="submit"]')
+    page.wait_for_url("**/reponse-enregistree*")
+    assert urlsplit(page.url).query == ""
+    assert page.evaluate("!localStorage.length && !sessionStorage.length && !document.cookie")
+    print("Menu, onglets, zoom, démo, essais et formulaires locaux OK", page.viewport_size["width"])
+
+
+def check_large_text(browser):
+    """La taille de texte préférée peut doubler indépendamment de la largeur."""
+    for width, size in [(320, 24), (390, 24), (390, 32), (820, 32), (1061, 24), (1440, 32)]:
+        page = browser.new_page(viewport={"width": width, "height": 864}, reduced_motion="reduce")
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Page.enable")
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": size, "fixed": size}})
+        for route in sorted(ROUTES):
+            page.goto(BASE + route)
+            page.evaluate("document.fonts.ready")
+            # Les parents qui masquent le débordement peuvent cacher un titre
+            # sans déclencher le défilement horizontal de la page entière.
+            clipped = page.evaluate("""() => {
+              const nodes = document.querySelectorAll(
+                'nav,h1,h2,h3,a:not(.skip),.marked,.btn,button,input,textarea,p,img,summary'
+              )
+              return Array.from(nodes).filter(el => {
+                const r = el.getBoundingClientRect()
+                return r.width && (r.right > innerWidth + 3 || r.left < -3)
+              }).map(el => el.tagName + '.' + el.className)
+            }""")
+            assert not clipped, (width, size, route, clipped)
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
+            assert page.locator(".top").bounding_box()["height"] < 160, (width, size, route)
+        page.context.close()
+    print("Texte à 150 % et 200 % sur toute l’arborescence OK")
+
+
+def check_no_script(browser):
+    page = browser.new_page(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 360, "height": 780})
+    page.goto(BASE + SCOPE)
+    page.locator(".mobile-nav summary").click()
+    page.locator('.mobile-nav [href$="/demo"]').click()
+    expect(page.locator("[data-screen]:visible")).to_have_count(3)
+    expect(page.locator(".tour-panels .panel:visible")).to_have_count(3)
+    expect(page.locator("[data-go]:visible")).to_have_count(0)
+    page.goto(BASE + SCOPE + "/essai")
+    expect(page.locator(".choice-content .panel:visible")).to_have_count(4)
+    page.context.close()
+    print("Lecture sans JavaScript OK")
+
+
+if __name__ == "__main__":
+    if urlsplit(BASE).hostname not in ("127.0.0.1", "localhost"):
+        raise SystemExit("Ces scénarios de formulaires sont réservés au serveur local.")
+    issues = []
+    with sync_playwright() as pw:
+        browser = pw.chromium.launch()
+        for width, touch in ((1440, False), (390, True)):
+            page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=touch,
+                                    reduced_motion="reduce", locale="fr-FR")
+            page.set_default_timeout(6000)
+            page.on("pageerror", lambda exc: issues.append(str(exc)))
+            page.on("request", lambda r: issues.append((r.method, r.url))
+                    if not r.url.startswith(BASE + "/") or r.method != "GET" else None)
+            page.on("response", lambda r: issues.append((r.status, r.url)) if r.status >= 400 else None)
+            if not touch:
+                check_pages(page)
+            check_flow(page, touch)
+            page.context.close()
+        check_no_script(browser)
+        check_large_text(browser)
+        browser.close()
+    assert not issues, issues

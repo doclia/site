@@ -16,6 +16,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def resolve(s):
         p = s.path.split("?")[0]
         if p == "/": return p, ROOT / "index.html", 200
+        if p.rstrip("/") == "/preview_new": return p, ROOT / "preview_new/index.html", 200
         f = ROOT / p.lstrip("/")
         if f.is_file() and not p.endswith(".html"): return p, f, 200
         if (ROOT / (p.lstrip("/") + ".html")).is_file(): return p, ROOT / (p.lstrip("/") + ".html"), 200
