@@ -113,6 +113,7 @@ summary::marker { content:"" }
 .hero .actions { margin-top:30px; gap:14px }
 .reassure { display:flex; gap:7px; font-size:.86rem; line-height:1.55; margin-top:17px; align-items:flex-start; color:#4e687b; letter-spacing:-.007em }
 .reassure .icon { color:var(--sea); margin-top:1px }
+.hero .reassure b,.hero .reassure span span { display:inline-block }
 .dot { margin-inline:3px }
 .hero-art { position:relative; isolation:isolate; aspect-ratio:1.26 }
 .grid-paper { position:absolute; z-index:-2; inset:-21% -22% -21% -16%; background-image:linear-gradient(to right,#71bbb928 1px, transparent 1px),linear-gradient(to bottom,#71bbb928 1px, transparent 1px); background-size:28px 28px; transform:rotate(-7deg); mask-image:radial-gradient(ellipse,#000 35%,transparent 72%) }
@@ -353,7 +354,7 @@ body:has(dialog[open]) { overflow:hidden }
   .hero .btn { font-size:.85rem; padding-inline:10px }
   .account .btn { overflow-wrap:normal }
   .hero .actions { gap:8px }
-  .hero .reassure { text-wrap:balance; max-width:245px; margin-inline:auto }
+  .hero .reassure { text-wrap:balance; margin-inline:auto }
   .hero .reassure .icon { display:none }
   .plan { padding:25px 19px }
   .foot-grid { gap:16px }
@@ -428,6 +429,15 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .split.film { grid-template-columns:1fr; grid-template-areas:"copy" "media" "chapters"; gap:24px; max-width:650px }
 }
 .film video { border-radius:18px;width:100%; background:var(--ink);box-shadow:var(--shadow) }
+.film-links { grid-area:chapters }
+.film-links .text-link { margin-top:12px }
+.film-marie noscript { grid-area:media }
+.film-marie video { margin-inline:auto; max-width:128svh; aspect-ratio:16/9 }
+.film-marie video.portrait { max-width:40.5svh; aspect-ratio:9/16 }
+.film-marie video::cue { color:white; background:#102840 }
+@media (orientation:portrait) {
+  .film-marie noscript video { max-width:40.5svh; aspect-ratio:9/16; background:var(--mint) }
+}
 .transcript { margin-top:24px; font-size:.95rem }
 .transcript summary { color:var(--deep); font-weight:650; display:flex; align-items:center; gap:10px; min-height:48px }
 .transcript[open] .icon { transform:rotate(180deg) }

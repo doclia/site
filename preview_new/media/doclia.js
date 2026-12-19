@@ -75,11 +75,42 @@
   }
   document.querySelectorAll('[data-tour]').forEach(tabs);
 
-  // Le cadre créé par zoom.js doit pouvoir défiler au clavier sur petit écran.
-  document.addEventListener('DOMContentLoaded', () => {
-    const frame = document.querySelector('.zoom-dialog__cadre');
-    if (frame) frame.tabIndex = 0;
-  });
+  // La capture n’existe dans la fenêtre que pendant son agrandissement.
+  // Sans dialogue natif, le lien ouvre directement le fichier.
+  if (typeof HTMLDialogElement === 'function') {
+    document.querySelectorAll('a.zoom').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        const dialog = document.createElement('dialog');
+        dialog.className = 'zoom-dialog';
+        if (link.dataset.zoom) dialog.classList.add('zoom-dialog--' + link.dataset.zoom);
+        const close = document.createElement('button');
+        close.type = 'button';
+        close.className = 'zoom-dialog__fermer';
+        close.textContent = 'Fermer';
+        const frame = document.createElement('div');
+        frame.className = 'zoom-dialog__cadre';
+        frame.tabIndex = 0;
+        const image = new Image();
+        image.alt = link.querySelector('img')?.alt || 'Capture agrandie';
+        image.src = link.getAttribute('href');
+        dialog.setAttribute('aria-label', image.alt);
+        frame.append(image);
+        dialog.append(close, frame);
+        dialog.addEventListener('click', e => {
+          if (e.target !== image) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+          dialog.remove();
+          link.focus({preventScroll: true});
+        });
+        document.body.append(dialog);
+        dialog.showModal();
+        close.focus();
+      });
+    });
+  }
 
   document.querySelectorAll('[data-print]').forEach(button => {
     button.hidden = false;
@@ -101,6 +132,18 @@
   // Sans script, chaque chapitre reste un lien vers le passage du film.
   const film = document.getElementById('lecteur');
   if (film) {
+    // Garder le même cadrage pendant la lecture, même si le téléphone pivote.
+    if (film.dataset.film) {
+      const portrait = window.matchMedia('(orientation: portrait)').matches;
+      const path = film.dataset.film + (portrait ? '-portrait' : '-paysage');
+      film.classList.toggle('portrait', portrait);
+      film.poster = path + '.webp';
+      film.src = path + '.mp4';
+      film.hidden = false;
+      document.querySelectorAll('.chapters [data-cue]').forEach(link => {
+        link.href = path + '.mp4#t=' + link.dataset.cue;
+      });
+    }
     document.querySelectorAll('[data-cue]').forEach(link => {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
