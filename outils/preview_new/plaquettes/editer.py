@@ -110,7 +110,7 @@ def editer():
         page = navigateur.new_page(locale="fr-FR")
         page.emulate_media(media="print")
         for slug, fiche in catalogue.items():
-            pdf = MEDIA / f"doclia-{slug}.pdf"
+            pdf = MEDIA / fiche["fichier"]
             if slug != "ergotherapeutes":
                 imprimer(page, composer(slug, fiche["public"], textes[slug]), pdf)
             with pymupdf.open(pdf) as doc:

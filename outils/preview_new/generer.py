@@ -79,7 +79,8 @@ def brochure_values():
     for slug, item in catalogue.items():
         label = escape(item["public"])
         text = texts[slug]
-        pdf = OUT / "media" / f"doclia-{slug}.pdf"
+        # Le serveur peut privilégier le nom réel dans Content-Disposition.
+        pdf = OUT / "media" / item["fichier"]
         image = pdf.with_name(f"plaquette-{slug}.jpg")
         # Le fichier, son poids affiché et son aperçu changent ensemble.
         version = sha256(pdf.read_bytes() + image.read_bytes()).hexdigest()[:12]

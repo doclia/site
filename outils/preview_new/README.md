@@ -34,7 +34,8 @@ Pour une relecture visuelle, contrôler aussi le format d’impression A4 de `/f
 
 - `plaquettes/catalogue.json` fixe l’ordre, les titres des cartes, les résumés et les noms proposés au téléchargement. Le poids en ko et la version des liens proviennent des fichiers présents dans `preview_new/media/`.
 - `plaquettes/textes.json` contient les extraits et la rédaction de quatre fiches. Le gabarit d’impression, les tarifs communs et les liens sont dans `plaquettes/fiche.html`, `plaquettes/impression.css` et `plaquettes/editer.py`. Vérifier les essais et les prix avec la page Tarifs à chaque modification.
-- Pour les ergothérapeutes, le fichier fourni `Doclia_Ergotherapeutes_A4.pdf` est conservé tel quel sous `preview_new/media/doclia-ergotherapeutes.pdf`. L’outil le lit uniquement pour les contrôles et la vignette. En cas de remplacement, actualiser aussi son extrait. Le PDF de la vitrine à la racine reste indépendant.
+- Pour les ergothérapeutes, le fichier fourni `Doclia_Ergotherapeutes_A4.pdf` est conservé tel quel dans `preview_new/media/`. L’outil le lit uniquement pour les contrôles et la vignette. En cas de remplacement, actualiser aussi son extrait. Le PDF de la vitrine à la racine reste indépendant.
+- Le nom sur le serveur et l’attribut `download` doivent être identiques. Certains navigateurs privilégient le nom que Vercel donne dans l’en-tête `Content-Disposition`.
 
 La génération habituelle des pages reste en bibliothèque standard. Pour refaire les quatre PDF et les cinq vignettes, installer aussi `pdftocairo` (Poppler) et exécuter dans un environnement Python dédié, depuis la racine du dépôt.
 

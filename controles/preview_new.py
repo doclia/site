@@ -105,7 +105,9 @@ def check_brochures(page, touch):
         expect(article).to_be_in_viewport()
         link = article.locator("[download]")
         path = link.get_attribute("href")
-        assert urlsplit(path).path == f"{SCOPE}/media/doclia-{slug}.pdf"
+        filename = link.get_attribute("download")
+        assert filename.lower() == f"doclia_{slug}_a4.pdf"
+        assert urlsplit(path).path == f"{SCOPE}/media/{filename}"
         pdf = (SITE / urlsplit(path).path.lstrip("/")).read_bytes()
         assert pdf.startswith(b"%PDF-")
         expect(article.locator(".brochure-meta")).to_contain_text(f"{round(len(pdf) / 1000)} ko")
@@ -126,7 +128,7 @@ def check_brochures(page, touch):
         with page.expect_download() as downloaded:
             link.tap() if touch else link.press("Enter")
         file = downloaded.value
-        assert file.suggested_filename == link.get_attribute("download")
+        assert file.suggested_filename == filename
         assert file.path().read_bytes() == pdf
     print("Cinq aperçus et téléchargements PDF vérifiés", page.viewport_size["width"])
 
