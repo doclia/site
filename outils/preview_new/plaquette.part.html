@@ -1,0 +1,30 @@
+<article class="brochure" id="{{id}}" aria-labelledby="titre-{{id}}">
+  <div class="brochure-copy">
+    <h2 id="titre-{{id}}">{{public}}</h2>
+    <p>{{resume}}</p>
+    <p class="brochure-meta">PDF · 1 page A4 · {{ko}} ko</p>
+    <a class="btn small" href="{{pdf}}" download="{{fichier}}">{{i:download}} <span>Télécharger<span class="sr"> le PDF {{public}}</span></span></a>
+  </div>
+  <a class="paper" href="{{pdf}}">
+    <img src="{{vignette}}" alt="" width="396" height="560" loading="lazy">
+    <span>{{i:zoom}} Aperçu<span class="sr"> de la fiche {{public}}</span></span>
+  </a>
+  <template>
+    <dialog class="brochure-reader" aria-labelledby="apercu-{{id}}">
+      <div class="reader-head">
+        <p>{{public}}</p>
+        <button type="button" aria-label="Fermer" autofocus><span>Fermer</span> {{i:close}}</button>
+      </div>
+      <div class="reader-copy">
+        <h2 id="apercu-{{id}}">{{titre}} <span>{{suite}}</span></h2>
+        <p><strong>{{accroche}}</strong></p>
+        <p>{{intro}}</p>
+        <div class="reader-example">{{exemple}}</div>
+        <div class="actions">
+          <a class="btn small" href="{{pdf}}" download="{{fichier}}">{{i:download}} <span>Télécharger le PDF<span class="sr"> {{public}}</span></span></a>
+          <a class="text-link" href="{{pdf}}">Lire la fiche complète {{i:arrow}}</a>
+        </div>
+      </div>
+    </dialog>
+  </template>
+</article>

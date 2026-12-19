@@ -29,7 +29,7 @@ class H(http.server.SimpleHTTPRequestHandler):
             s.end_headers(); return
         p, f, code = s.resolve()
         body = f.read_bytes()
-        ctype = {".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".vtt":"text/vtt; charset=utf-8",".txt":"text/plain; charset=utf-8",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg"}.get(f.suffix,"application/octet-stream")
+        ctype = {".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".vtt":"text/vtt; charset=utf-8",".txt":"text/plain; charset=utf-8",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg",".pdf":"application/pdf"}.get(f.suffix,"application/octet-stream")
         # Le lecteur doit pouvoir atteindre un chapitre avant la fin du téléchargement.
         interval = re.fullmatch(r"bytes=(\d+)-(\d*)", s.headers.get("Range", "")) if f.suffix == ".mp4" else None
         if interval:

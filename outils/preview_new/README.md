@@ -28,6 +28,25 @@ python3 -I controles/preview_new.py
 
 Pour une relecture visuelle, contrôler aussi le format d’impression A4 de `/fiche-famille` et `/etablissements` sous le préfixe de l’aperçu.
 
+## Plaquettes à télécharger
+
+`/preview_new/plaquettes` donne accès à cinq fiches A4. Les ancres `#eleves`, `#familles`, `#aesh`, `#ergotherapeutes` et `#etablissements` conduisent à la fiche correspondante. Chaque bouton de téléchargement pointe directement vers le fichier. L’aperçu affiche un extrait en texte redimensionnable, sans requête PDF. En l’absence de JavaScript, le lien ouvre le PDF.
+
+- `plaquettes/catalogue.json` fixe l’ordre, les titres des cartes, les résumés et les noms proposés au téléchargement. Le poids en ko et la version des liens proviennent des fichiers présents dans `preview_new/media/`.
+- `plaquettes/textes.json` contient les extraits et la rédaction de quatre fiches. Le gabarit d’impression, les tarifs communs et les liens sont dans `plaquettes/fiche.html`, `plaquettes/impression.css` et `plaquettes/editer.py`. Vérifier les essais et les prix avec la page Tarifs à chaque modification.
+- Pour les ergothérapeutes, le fichier fourni `Doclia_Ergotherapeutes_A4.pdf` est conservé tel quel sous `preview_new/media/doclia-ergotherapeutes.pdf`. L’outil le lit uniquement pour les contrôles et la vignette. En cas de remplacement, actualiser aussi son extrait. Le PDF de la vitrine à la racine reste indépendant.
+
+La génération habituelle des pages reste en bibliothèque standard. Pour refaire les quatre PDF et les cinq vignettes, installer aussi `pdftocairo` (Poppler) et exécuter dans un environnement Python dédié, depuis la racine du dépôt.
+
+```sh
+python3 -m pip install playwright reportlab "fonttools[woff]" "pymupdf>=1.26"
+python3 -m playwright install chromium
+python3 outils/preview_new/plaquettes/editer.py
+python3 outils/preview_new/generer.py
+```
+
+Les PDF sont balisés et utilisent la police Inter et les dessins du site. Vérifier la lisibilité de chaque A4, ses liens, son QR code et la correspondance entre l’extrait et la fiche. Les QR codes des quatre fiches générées conduisent aux adresses pérennes de l’application ou du contact Établissements.
+
 ## Périmètre
 
 - La balise robots de chaque page et les en-têtes HTTP des deux règles de `vercel.json` indiquent `noindex, nofollow, noarchive`. Le site actuel et le fichier sitemap ne renvoient pas à l’aperçu. Toute personne disposant de l’adresse peut le consulter.

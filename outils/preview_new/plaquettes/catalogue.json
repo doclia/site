@@ -1,0 +1,27 @@
+{
+  "eleves": {
+    "public": "Élèves et étudiants",
+    "fichier": "Doclia_Eleves_A4.pdf",
+    "resume": "Photographier une feuille, écrire ses réponses et retrouver le cours dans le bon classeur."
+  },
+  "familles": {
+    "public": "Familles",
+    "fichier": "Doclia_Familles_A4.pdf",
+    "resume": "Essayer avec son enfant, choisir une formule et comprendre l’accord parental avant 15 ans."
+  },
+  "aesh": {
+    "public": "AESH",
+    "fichier": "Doclia_AESH_A4.pdf",
+    "resume": "Découvrir Doclia avec Marie, puis rejoindre un élève pour écrire à deux sur la même page."
+  },
+  "ergotherapeutes": {
+    "public": "Ergothérapeutes",
+    "fichier": "Doclia_Ergotherapeutes_A4.pdf",
+    "resume": "Observer, sur un exercice de français, ce que l’élève peut faire seul et les gestes qui le fatiguent."
+  },
+  "etablissements": {
+    "public": "Établissements",
+    "fichier": "Doclia_Etablissements_A4.pdf",
+    "resume": "Équiper plusieurs binômes et assurer la continuité des cours quand l’élève change d’AESH."
+  }
+}
