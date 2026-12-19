@@ -97,8 +97,15 @@ summary { list-style:none }
 summary::marker { content:"" }
 
 /* La page de cahier et l’illustration d’origine du téléphone */
+.aesh-banner { display:block; background:var(--mint); color:var(--ink); font-size:.94rem }
+.aesh-banner .wrap,.banner-action { display:flex; align-items:center; justify-content:center }
+.aesh-banner .wrap { padding-block:11px; gap:4px 20px; flex-wrap:wrap; text-align:center; min-height:48px }
+.banner-action { gap:6px; color:var(--deep); font-weight:690 }
+.banner-action .icon { width:1.15em; height:1.15em }
+.aesh-banner:is(:hover,:focus-visible) .banner-action { text-decoration:underline; text-underline-offset:.2em }
+.aesh-banner:focus-visible { outline-offset:-4px }
 .intro { overflow:clip }
-.hero { display:grid; grid-template-columns: .96fr 1.04fr; align-items:center; gap:3.3%; padding-block:clamp(56px,5.5vw,86px) clamp(70px,6.65vw,104px) }
+.hero { display:grid; grid-template-columns: .96fr 1.04fr; align-items:center; gap:3.3%; padding-block:clamp(44px,4.1vw,68px) clamp(56px,5.6vw,88px) }
 .audience { display:inline-flex; align-items:center; gap:9px; font-size:.915rem; background:var(--mint); border-radius:100px; padding:7px 15px; margin-bottom:23px }
 .audience .icon { width:21px; height:21px }
 .hero h1 { font-size:clamp(4.5rem,6.65vw,6.55rem); line-height:1.02; letter-spacing:-.041em; font-weight:800; margin-left:-.035em }
@@ -115,13 +122,12 @@ summary::marker { content:"" }
 .shot img { height:100%; width:100%; object-fit:cover; transform:rotate(4deg) scale(1.08) }
 .scan-line { position:absolute; left:41%; width:24%; top:42%; height:3px; background:#0dc0aa; box-shadow:0 0 9px 3px #4bd8c79e; border-radius:8px; transform:rotate(1deg); opacity:0 }
 .plane { position:absolute; pointer-events:none; color:var(--blue); right:-1%; top:-6%; width:26%; height:auto; transform:rotate(-7deg) }
-.result-slip { position:absolute; bottom:2%; left:1%; display:flex; align-items:center; gap:13px; font-size:clamp(.78rem,1.05vw,1rem); color:#557084; box-shadow:0 14px 33px #15496d21,0 3px 7px #1737520a; background:white; border:1px solid #eee; border-radius:19px; padding:1em 1.15em; line-height:1.4; transform:rotate(-4deg) }
+.hero-art .result-slip { position:absolute; bottom:2%; left:1%; display:flex; align-items:center; gap:13px; font-size:clamp(.78rem,1.05vw,1rem); color:#557084; box-shadow:0 14px 33px #15496d21,0 3px 7px #1737520a; background:white; border:1px solid #eee; border-radius:19px; padding:1em 1.15em; line-height:1.4; transform:rotate(-4deg) }
 .result-slip b { display:block; font-size:1.08em; letter-spacing:-.02em; margin-bottom:2px }
-.result-slip span span { font-size:.9em }
-.slip-icon,.seal { display:grid; place-items:center; background:#d8f6ed; color:var(--sea); border-radius:13px; height:3.15em; width:3.15em }
-.slip-icon .icon { width:1.8em; height:1.8em }
-.seal { background:var(--sea); color:white; width:1.6em;height:1.6em; border-radius:50%; margin-left:.5em }
-.seal .icon { width:1.1em; height:1.1em; stroke-width:3 }
+.result-slip span span { font-size:.91em; color:var(--deep); text-decoration:underline; text-underline-offset:.2em }
+.hero-art .result-slip img { width:2.6em; border-radius:5px; border:1px solid var(--line) }
+.hero-art .result-slip .icon { position:static; color:var(--deep); background:var(--mint); width:2.25em; height:2.25em; padding:.45em; box-shadow:none; border:none }
+.hero-art .result-slip:is(:hover,:focus-visible) { transform:rotate(0) translateY(-4px) }
 
 /* Quatre objets peints réunis dans une seule ressource locale */
 .object { display:block; flex:none; width:80px; aspect-ratio:1; background:url("/preview_new/media/outils.webp") 0 0/200% 200% no-repeat }
@@ -173,6 +179,7 @@ body:has(dialog[open]) { overflow:hidden }
 .copy>.btn { margin-top:27px }
 .art { position:relative }
 .art>img { border-radius:36px; width:100% }
+.plan-trials { margin:0 auto 30px; text-wrap:pretty }
 .plans { display:grid; grid-template-columns:1fr 1fr; gap:26px; max-width:930px; margin:auto }
 .plan { border-radius:30px; border:1px solid #cedee2; padding:clamp(26px,3vw,44px); display:flex; flex-direction:column; background:#fff }
 .featured { background:var(--wash); border:2px solid #67bfad; padding:calc(clamp(26px,3vw,44px) - 1px) }
@@ -211,7 +218,7 @@ body:has(dialog[open]) { overflow:hidden }
 .foot-grid h2 { margin:8px 0 11px; font-size:1rem; letter-spacing:-.02em }
 .foot-grid a:not(.brand,.reseau),.legal-nav a { padding-block:5px }
 .foot-brand p { margin:10px 0 }
-.networks { display:flex; margin-left:-10px }
+.networks { display:flex; flex-wrap:wrap; margin-left:-10px }
 .reseau { display:grid; place-items:center; width:46px; height:48px; color:var(--blue) }
 .reseau svg { width:22px; height:22px }
 .bottom a:hover { color:var(--deep); text-decoration:underline; text-underline-offset:4px }
@@ -288,7 +295,9 @@ body:has(dialog[open]) { overflow:hidden }
   .account .login { display:none }
   .account .btn { font-size:.9rem; padding:10px 16px; gap:7px }
   .mobile-nav nav { right:0; border-top:0; border-radius:0 0 20px 20px }
-  .hero { display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:38px; padding-bottom:47px }
+  .aesh-banner { font-size:.85rem; line-height:1.35 }
+  .aesh-banner .wrap { padding-block:9px }
+  .hero { display:flex; flex-direction:column; align-items:center; text-align:center; padding-top:28px; padding-bottom:47px }
   .hero-copy { max-width:min(100%,33.125rem) }
   .hero h1 { font-size:clamp(min(3.38rem,16vw),13.8vw,4.75rem); line-height:1.035 }
   .audience { font-size:.825rem; margin-bottom:18px; padding:6px 13px; gap:8px }
@@ -298,8 +307,7 @@ body:has(dialog[open]) { overflow:hidden }
   .hero .btn { font-size:.94rem; min-height:52px; padding-inline:18px }
   .hero .reassure { max-width:none; font-size:.825rem; justify-content:center; margin-top:13px }
   .hero-art { width:95%; max-width:28.75rem; margin:38px auto 0; aspect-ratio:1.32; text-align:left }
-  .result-slip { font-size:clamp(.65rem,2.7vw,.85rem); padding:.85em 1em; gap:9px; border-radius:13px; bottom:0; left:-2% }
-  .slip-icon { border-radius:10px }
+  .hero-art .result-slip { font-size:clamp(.76rem,2.95vw,.9rem); padding:.7em .85em; gap:9px; border-radius:13px; bottom:0; left:-2% }
   .plane { right:-4%; top:-9% }
   .tools { gap:25px 3%; padding-block:29px }
   .tools a,.tools a:nth-child(odd),.tools a:nth-child(even) { padding:0; gap:11px; font-size:.85rem; line-height:1.42 }
@@ -364,7 +372,7 @@ body:has(dialog[open]) { overflow:hidden }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior:smooth }
   .hero .scan-line { animation:line 1.2s ease-out .25s 2 }
-  .result-slip { animation:result .68s .54s backwards }
+  .hero-art .result-slip { animation:result .68s .54s backwards }
   .hero .plane { animation:plane .8s .13s backwards }
   .hero-copy { animation:arrive .52s cubic-bezier(.22,.58,.35,1) }
 }
@@ -400,7 +408,17 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
 .gallery { gap:34px }
 .gallery .zoom { background:#f0f5f8; aspect-ratio:1.55 }
 .gallery .zoom img { width:100%;height:100%;object-fit:contain; object-position:top center }
-.film { grid-template-columns:.8fr 1.2fr; gap:6% }
+.film { grid-template-columns:.8fr 1.2fr; gap:22px 6%; grid-template-areas:"copy media" "chapters media" }
+.film .copy { grid-area:copy }
+.film video { grid-area:media }
+.chapters { grid-area:chapters; display:grid }
+.chapters a { display:flex; gap:12px; min-height:46px; padding-block:8px; align-items:center; border-top:1px solid #c6e4dd; font-size:.96rem; font-weight:600; color:var(--ink) }
+.chapters a:is(:hover,:focus-visible) { color:var(--deep); text-decoration:underline; text-underline-offset:4px }
+.chapters a span { color:var(--deep); font-variant-numeric:tabular-nums }
+.chapters .icon { margin-left:auto; color:var(--deep) }
+@media (max-width:60em) {
+  .split.film { grid-template-columns:1fr; grid-template-areas:"copy" "media" "chapters"; gap:24px; max-width:650px }
+}
 .film video { border-radius:18px;width:100%; background:var(--ink);box-shadow:var(--shadow) }
 .transcript { margin-top:24px; font-size:.95rem }
 .transcript summary { color:var(--deep); font-weight:650; display:flex; align-items:center; gap:10px; min-height:48px }
@@ -415,22 +433,16 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
 .contact__voies { margin:24px 0 0; padding:0; list-style:none }
 .contact__voies li { margin-top:14px }
 .note { font-size:.94rem;color:#486278 }
-.form-panel,.choice-content .panel { border-radius:30px; background:var(--wash); padding:clamp(24px,3.8vw,52px) }
+.form-panel { border-radius:30px; background:var(--wash); padding:clamp(24px,3.8vw,52px) }
 .form-panel .note { margin-block:14px 26px }
 .form-panel label { font-size:.95rem; color:var(--ink);display:block; margin-top:16px; font-weight:625 }
 .form-panel :is(input,textarea,select) { width:100%; display:block; min-height:50px; border:1px solid #869ea9; border-radius:10px; padding:10px 12px; margin-top:6px; background:white; font-size:1rem; font-weight:450 }
 .form-panel .transcript { margin:14px 0 24px }
 .form-panel button { width:100% }
 .chooser,.workshop { padding-bottom:var(--space) }
-.choices { max-width:870px; margin:auto }
-.choice-tabs { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-bottom:18px }
-.choice-tabs a { padding:16px 8px; justify-content:center; font-size:1rem; border-radius:14px; text-align:center }
-.choice-content .panel { scroll-margin-top:100px; animation:arrive .2s ease-out; display:flow-root }
-.choice-content .panel+.panel:not([role]) { margin-top:16px }
-.choice-content h2 { font-size:clamp(1.7rem,2.4vw,2.1rem); margin-bottom:20px }
-.choice-content .object { float:right; margin:0 0 15px 32px;width:115px }
-.choice-content p+p { margin-top:12px }
-.choice-content .btn { margin-top:26px }
+.signup h2 { font-size:clamp(1.55rem,2.1vw,1.94rem); text-wrap:pretty }
+.signup p:not(.plan-kicker) { margin-top:16px }
+.signup p:last-of-type { margin-bottom:28px }
 .more { font-size:.96rem }
 .legal { width:min(812px,100% - var(--gutter)*2); margin:0 auto;padding-block:var(--space); line-height:1.72 }
 .legal h1 { font-size:clamp(2.2rem,4.2vw,3.55rem); margin-bottom:26px; text-align:left }
@@ -463,11 +475,7 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .story-grid>div { display:flex;align-items:center; gap:20px }
   .story-grid img { width:34%; max-width:150px }
   .story-grid img+p { margin-top:0 }
-  .choice-tabs { grid-template-columns:1fr 1fr; gap:8px }
-  .choice-tabs a { font-size:.92rem; min-height:48px; padding:12px 6px }
-  .choice-content .panel { scroll-margin-top:118px }
-  .choice-content .object { width:66px; margin:0 0 14px 10px }
-  .choice-content .btn,.form-panel .btn { font-size:.94rem; padding-inline:16px }
+  .form-panel .btn { font-size:.94rem; padding-inline:16px }
   .quick a { padding-inline:15px; font-size:.94rem }
   .p-eleves .split>.copy,.p-eleves .split .copy { order:-1 }
   .legal table { display:block; overflow-x:auto }
@@ -547,19 +555,18 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .account .brand-word { display:none }
   .account .btn { font-size:.78rem; padding:9px 12px }
   .mobile-nav a { padding-block:7px }
-  .tools,.foot-grid,.choice-tabs,.tour-links { grid-template-columns:1fr }
+  .tools,.foot-grid,.tour-links { grid-template-columns:1fr }
   .tools a,.tour-links .step { flex-direction:row; text-align:left }
   .tools .object { width:20% }
-  .result-slip { font-size:min(.65rem,4vw) }
+  .hero-art .result-slip { font-size:min(.65rem,4vw) }
   .hero h1 { font-size:16vw }
   .hero .lead { text-wrap:pretty }
   .hero .reassure { max-width:none }
   .marked { white-space:normal }
   .workshop h1,.chooser h1,.tall h1,.secondary-hero h1,.story h1,.legal h1,h1 { font-size:min(1.7rem,12vw) }
-  .copy h2,.heading h2,.choice-content h2,.guide h2,.compare h2,.splash h2 { font-size:min(1.5rem,10vw) }
-  .choice-content .object { float:none; margin:0 0 15px }
-  .splash,.plan,.form-panel,.choice-content .panel { padding:24px 16px }
-  .btn,.form-panel .btn,.choice-content .btn { max-width:100%; padding-inline:12px; border-radius:20px }
+  .copy h2,.heading h2,.guide h2,.compare h2,.splash h2 { font-size:min(1.5rem,10vw) }
+  .splash,.plan,.form-panel { padding:24px 16px }
+  .btn,.form-panel .btn { max-width:100%; padding-inline:12px; border-radius:20px }
   .btn .i-arrow,.plan .btn .icon { display:none }
   .foot-grid .foot-brand { flex-wrap:wrap }
 }

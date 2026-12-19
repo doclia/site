@@ -1,38 +1,23 @@
 <section class="wrap chooser">
   <div class="heading center">
-    <p class="audience">Essayer Doclia</p>
-    <h1>Comment <span class="marked">commencer ?{{trait}}</span></h1>
-    <p class="lead">Choisissez votre profil pour voir les étapes de l’inscription.</p>
+    <h1>Essayer <span class="marked">Doclia.{{trait}}</span></h1>
   </div>
-  <div class="choices" data-choices>
-    <div class="choice-tabs">
-      <a class="step" href="#solo">Solo</a>
-      <a class="step" href="#avec-aesh">Avec mon AESH</a>
-      <a class="step" href="#parent">Je suis parent</a>
-      <a class="step" href="#aesh">Je suis AESH</a>
-    </div>
-    <div class="choice-content">
-      <div class="panel" id="solo"><span class="object scan"></span><h2>7 jours sans carte avec Solo</h2>
-        <p>Sur le formulaire élève, choisissez <b>Solo</b>, puis <b>Essai gratuit de 7 jours</b> à la place des 30 jours avec carte. Aucun prélèvement à la fin de la semaine.</p>
-        <p>L’abonnement coûte ensuite <b>48 € par an</b>. Avant 15 ans, c’est un parent qui souscrit.</p>
-        <a class="btn" href="https://doclia.app/register/eleve">Ouvrir l’inscription élève {{i:external}}</a>
-      </div>
-      <div class="panel" id="avec-aesh"><span class="object file"></span><h2>Compte élève avec le Mode AESH</h2>
-        <p>Dans le formulaire élève, choisissez <b>Avec mon AESH</b>, puis <b>Essai gratuit de 7 jours</b> pour essayer sans carte. Si l’élève a reçu une invitation de son AESH, utilisez le lien fourni.</p>
-        <p>Après l’essai, le Mode AESH coûte <b>84 € par an</b> pour l’élève. Avant 15 ans, c’est un parent qui souscrit. Le compte de l’AESH reste gratuit.</p>
-        <a class="btn" href="https://doclia.app/register/eleve">Ouvrir l’inscription élève {{i:external}}</a>
-      </div>
-      <div class="panel" id="parent"><span class="object date"></span><h2>Commencer avec mon enfant</h2>
-        <p>Créez ensemble le <b>compte élève</b>. Pour un essai sans carte, sélectionnez 7 jours. Avant 15 ans, vous donnez votre accord par courriel et gérez la souscription.</p>
-        <p>Vous avez déjà reçu le courriel ? <a href="/preview_new/familles#courriel">Voir les indications pour les parents.</a></p>
-        <a class="btn" href="https://doclia.app/register/eleve">Commencer l’inscription {{i:external}}</a>
-      </div>
-      <div class="panel" id="aesh"><span class="object pen"></span><h2>Créer mon espace AESH</h2>
-        <p>Votre compte est <b>gratuit et le restera</b>. Après l’inscription, vous pouvez explorer la démo depuis votre accueil AESH, même sans élève.</p>
-        <p>Le Mode AESH est souscrit par l’élève ou sa famille.</p>
-        <a class="btn" href="https://doclia.app/register/aesh">Ouvrir l’inscription AESH {{i:external}}</a>
-      </div>
-    </div>
+  <div class="plans signup">
+    <section class="plan featured" id="solo">
+      <p class="plan-kicker">{{i:cap}} Élève ou parent</p>
+      <h2>30 jours avec carte</h2>
+      <p id="avec-aesh">Puis 48 €/an en Solo ou 84 €/an en Mode AESH, sauf résiliation avant la fin de l’essai.</p>
+      <p><b>7 jours sans carte</b> sont aussi proposés à l’inscription, sans prélèvement.</p>
+      <a class="btn" href="{{eleveUrl}}">Inscription élève {{i:external}}</a>
+    </section>
+    <section class="plan" id="aesh">
+      <p class="plan-kicker">{{i:group}} Vous êtes AESH</p>
+      <h2>Gratuit, et ça le restera</h2>
+      <p>Une fois votre compte créé, sélectionnez « Essayer avec Marie » sur votre accueil AESH.</p>
+      <p>Marie est une élève fictive de première. Vous pouvez essayer Doclia sans inviter d’élève.</p>
+      <a class="btn outline" href="{{aeshUrl}}">Inscription AESH {{i:external}}</a>
+    </section>
   </div>
-  <div class="center more"><a class="text-link" href="/preview_new/tarifs">Comparer les essais de 7 et 30 jours {{i:arrow}}</a></div>
+  <p class="center more" id="parent">Avant 15 ans, un parent donne son accord et souscrit pour son enfant.<br><a href="/preview_new/familles#courriel">Vous avez reçu un courriel de Doclia ?</a></p>
+  <div class="center"><a class="text-link" href="/preview_new/tarifs">Comparer les offres {{i:arrow}}</a></div>
 </section>

@@ -19,16 +19,15 @@
 
   // Sans script, ces liens sont des ancres et toutes les étapes sont lisibles.
   function tabs(root) {
-    const choices = root.hasAttribute('data-choices');
     const links = Array.from(root.querySelectorAll('a.step'));
     const panels = links.map(link => document.getElementById(link.hash.slice(1)));
     const list = links[0].parentElement;
     list.setAttribute('role', 'tablist');
-    list.setAttribute('aria-label', choices ? 'Choisir un profil' : 'Les étapes du cours');
+    list.setAttribute('aria-label', 'Les étapes du cours');
     const mode = window.matchMedia('(min-width:53.1875em)');
     const compact = window.matchMedia('(max-width:19em)');
     function direction() {
-      list.setAttribute('aria-orientation', compact.matches || (!choices && mode.matches) ? 'vertical' : 'horizontal');
+      list.setAttribute('aria-orientation', compact.matches || mode.matches ? 'vertical' : 'horizontal');
     }
     direction();
     mode.addEventListener('change', direction);
@@ -44,7 +43,6 @@
     function select(n) {
       show(n);
       links[n].focus({preventScroll: true});
-      if (choices) history.replaceState(null, '', links[n].hash);
     }
     links.forEach((link, i) => {
       link.id = 'onglet-' + panels[i].id;
@@ -75,7 +73,7 @@
     show(Math.max(0, byHash()));
     window.addEventListener('hashchange', () => { if (byHash() >= 0) show(byHash()); });
   }
-  document.querySelectorAll('[data-tour], [data-choices]').forEach(tabs);
+  document.querySelectorAll('[data-tour]').forEach(tabs);
 
   // Le cadre créé par zoom.js doit pouvoir défiler au clavier sur petit écran.
   document.addEventListener('DOMContentLoaded', () => {
@@ -100,19 +98,20 @@
     window.addEventListener('pagehide', () => { field.value = field.defaultValue; });
   }
 
-  // La capture du scanner démarre à 21 s dans le film du binôme.
-  const scan = document.querySelector('[data-scan]');
-  if (scan) {
-    const film = document.querySelector('#video video');
-    scan.addEventListener('click', event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      event.preventDefault();
-      film.focus({preventScroll: true});
-      film.scrollIntoView({block: 'center'});
-      film.currentTime = 21;
-      film.play().catch(() => {
-        // Si le navigateur refuse la lecture, les commandes natives restent accessibles.
-        film.focus();
+  // Sans script, chaque chapitre reste un lien vers le passage du film.
+  const film = document.getElementById('lecteur');
+  if (film) {
+    document.querySelectorAll('[data-cue]').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        film.focus({preventScroll: true});
+        film.scrollIntoView({block: 'center'});
+        film.currentTime = Number(link.dataset.cue);
+        film.play().catch(() => {
+          // En cas de refus de lecture, laisser les commandes natives accessibles.
+          film.focus();
+        });
       });
     });
   }

@@ -7,6 +7,11 @@ SOURCE = Path(__file__).resolve().parent
 SITE = SOURCE.parents[1]
 OUT = SITE / "preview_new"
 PREFIX = "/preview_new"
+INSCRIPTION = "https://doclia.app/register"
+# La formule est encore choisie dans l’application. Les invitations gardent
+# leur propre lien. Aucun paramètre de facturation ni code construit ici.
+ELEVE = INSCRIPTION + "/eleve"
+AESH = INSCRIPTION + "/aesh"
 NAV = {"eleves": "Élèves", "demo": "Démo", "familles": "Familles", "aesh": "AESH",
        "etablissements": "Établissements", "tarifs": "Tarifs"}
 TITLES = {
@@ -102,9 +107,13 @@ def render():
         for slug, label in NAV.items():
             current = ' aria-current="page"' if page == slug else ""
             nav.append(f'<a href="{PREFIX}/{slug}"{current}>{label}</a>')
-        profil = {"aesh": "#aesh", "familles": "#parent", "fiche-famille": "#parent"}.get(page, "")
+        essai = INSCRIPTION
+        if page == "aesh":
+            essai = AESH
+        elif page in ("index", "eleves", "demo", "familles", "fiche-famille", "tarifs"):
+            essai = ELEVE
         values = {**shared, "body": body, "nav": "\n      ".join(nav), "slug": page,
-                  "essaiUrl": PREFIX + "/essai" + profil,
+                  "essaiUrl": essai, "eleveUrl": ELEVE, "aeshUrl": AESH,
                   "title": title if page == "index" else title + " — Doclia",
                   "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH.",
                   "zoom": '<script src="/assets/js/zoom.js" defer></script>'}
@@ -136,15 +145,16 @@ def state(page):
         "404": ("Page introuvable", "Ce lien ne mène à aucune page de Doclia.", "", "Retour à l’accueil"),
         "demande-envoyee": ("Voici la confirmation de rappel.", "Cette demande est un exemple. Aucune coordonnée n’a été transmise et aucun rappel n’est prévu.", "/etablissements", "Retour aux établissements"),
         "demande-erreur": ("La demande n’a pas abouti.", "Vérifiez les champs ou choisissez de nous écrire directement.", "/etablissements#contact", "Revenir au formulaire"),
-        "lien-expire": ("Ce lien a expiré.", "Doclia est désormais ouvert. Vous pouvez commencer directement depuis la page d’inscription.", "/essai", "Découvrir les essais"),
-        "erreur": ("L’inscription n’a pas abouti.", "Réessayez depuis la page d’inscription. Vous pouvez aussi contacter notre équipe.", "/essai", "Recommencer"),
+        "lien-expire": ("Ce lien a expiré.", "Vous pouvez créer un compte élève ou AESH depuis la page d’inscription.", INSCRIPTION, "Ouvrir l’inscription {{i:external}}"),
+        "erreur": ("L’inscription n’a pas abouti.", "Réessayez depuis la page d’inscription. Vous pouvez aussi contacter notre équipe.", INSCRIPTION, "Recommencer {{i:external}}"),
         "merci": ("Vérifiez votre messagerie.", "Pour confirmer une adresse, ouvrez le lien du courriel reçu. Pensez à vérifier le dossier des indésirables.", "/confirmer", "Voir l’étape de confirmation"),
         "confirmer": ("Confirmer mon inscription", "Aucun lien de confirmation réel n’est traité dans cette démonstration.", "/inscription-confirmee", "Voir la confirmation"),
         "reponse-enregistree": ("Merci pour votre retour !", "Dans cette préversion, aucune réponse n’est envoyée ou enregistrée.", "", "Revenir à l’accueil"),
     }
     title, lead, url, cta = labels[page]
+    href = url if url == INSCRIPTION else PREFIX + url
     return (f'<section class="wrap state"><span class="overline">Doclia · Aperçu</span><h1>{title}</h1>'
-            f'<p class="lead">{lead}</p><div class="actions"><a class="btn" href="{PREFIX}{url}">{cta}</a>'
+            f'<p class="lead">{lead}</p><div class="actions"><a class="btn" href="{href}">{cta}</a>'
             f'<a class="text-link" href="{PREFIX}/support">Assistance</a></div></section>')
 
 if __name__ == "__main__":
