@@ -1,0 +1,10 @@
+.archive-note {
+  padding: .8rem 1.2rem;
+  color: #163858;
+  background: #fff3c9;
+  text-align: center;
+  font-size: 1rem;
+}
+.archive-note a { color: inherit; text-decoration: underline; font-weight: 700 }
+.form[inert] { opacity: .8 }
+@media print { .archive-note { border: 1px solid currentColor } }

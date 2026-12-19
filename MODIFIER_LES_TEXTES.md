@@ -1,11 +1,9 @@
-# Modifier un texte du site, sans développeur
+# Modifier les textes de doclia.fr
 
-1. **Où est le texte** : une page = un fichier HTML à la racine (`index.html` = page principale, `etablissements.html`, `aesh.html`, `merci.html`, `inscription-confirmee.html`, `reponse-enregistree.html`, `404.html`, `mentions-legales.html`, `confidentialite.html`, `erreur.html`, `confirmer.html`, `lien-expire.html`). L'en-tête et le pied de page sont recopiés dans chaque fichier : un changement s’y fait dans les douze. Dans l'en-tête, les sept liens de navigation figurent deux fois (liste pour ordinateur, menu replié pour mobile) : changer les deux.
-2. **Repérer le bloc** : chaque texte est précédé d'un commentaire `<!-- Texte 4.1 — … -->` qui porte le numéro de section de `docs/Doclia_Site_Textes_V1.md`. Chercher ce numéro avec Ctrl+F.
-3. **Modifier sur github.com** : ouvrir le fichier, cliquer sur le crayon (« Edit this file »), changer uniquement le texte entre les balises, sans toucher aux `<…>`.
-4. **Enregistrer** : « Commit changes… », choisir **« Create a new branch… and start a pull request »**, puis « Propose changes » et « Create pull request ».
-5. **Voir l'aperçu** : dans la demande de fusion, Vercel publie en une minute un lien « Preview » : le site modifié, non indexé.
-6. **Publier** : si l'aperçu convient, « Merge pull request ». La fusion sur `main` publie le site.
-7. **Ensuite** : le CMO reporte le texte modifié dans `Doclia_Site_Textes_V1.md` (le site fait foi, pas l'inverse).
-8. **Typographie** : apostrophe typographique ’ (et non la touche ' du clavier) ; espace fine insécable (invisible, U+202F) avant `:` `;` `?` `!` et à l'intérieur de « ». Sur github.com, le plus simple est de copier le signe et l'espace qui le précède depuis un texte existant du fichier. Le contrôle du dépôt signale toute espace ordinaire ou apostrophe droite oubliée ; le DEV-Site corrige à la livraison suivante.
-9. Un doute, une balise cassée : ne pas fusionner, le signaler au relais `docs/Doclia_Site_Relais.md`.
+1. Repérer la page dans [outils/vitrine](outils/vitrine). Pour l’accueil, ouvrir `index.html`. Pour les liens du menu et du pied de page, ouvrir `base.html` et vérifier les libellés de `NAV` dans `generer.py`. Les fichiers `*.part.html` sont des blocs communs.
+2. Modifier le texte dans la source en conservant les balises, les champs entre doubles accolades et les identifiants des liens. Les fichiers HTML à la racine et le plan XML sont générés. La prochaine génération écrasera toute modification faite directement dans ces fichiers.
+3. Garder l’apostrophe typographique et l’espace fine insécable avant la ponctuation double. Tutoyer les élèves dans leur espace et vouvoyer les adultes. Citer les 7 jours sans carte avant les 30 jours avec carte.
+4. Exécuter `python3 outils/vitrine/generer.py` depuis la racine. Inclure les pages générées et les sources dans la même demande de fusion. Suivre les [contrôles](controles/LISEZMOI.md), puis relire l’aperçu Vercel sur ordinateur et téléphone.
+5. Le CEO valide la publication. La fusion dans `main` déclenche le déploiement. Garder `archive__01/` comme témoin de l’ancienne version.
+
+Les consignes propres aux plaquettes, aux lecteurs, aux liens historiques et à la mesure d’audience figurent dans [le guide de la vitrine](outils/vitrine/README.md).
