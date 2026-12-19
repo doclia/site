@@ -11,7 +11,9 @@
       <p class="lead">Prends ton cours en photo. Doclia le transforme en texte que tu peux modifier, classer par matière et retrouver pour réviser.</p>
       <div class="actions">
         <a class="btn" href="{{eleveUrl}}">Essayer gratuitement {{i:external}}</a>
-        <a class="btn outline" href="/preview_new/demo">{{i:play}} Voir la démo</a>
+        <a class="btn outline" data-presentation href="/preview_new/demo#video">
+          {{i:play}} <span>Voir la présentation<small>Vidéo · 2 min 39 s</small></span>
+        </a>
       </div>
       {{essais-solo}}
     </div>
@@ -45,10 +47,17 @@
   </div>
 </section>
 <section class="section wrap" id="demonstration">
-  <div class="center heading">
-    <p class="overline">Dans Doclia</p>
-    <h2>Une photo, <span class="marked">et après ?{{trait}}</span></h2>
-    <p class="lead">De la photo prise en classe au cours prêt à réviser.</p>
+  <div class="split film film-scan">
+    <div class="copy">
+      <p class="overline">Le scan · 15 secondes</p>
+      <h2>Une photo, <span class="marked">et après ?{{trait}}</span></h2>
+      <p id="film-description">Sur la feuille, un mot est barré. Dans Doclia, l’élève peut corriger son cours sur Victor Hugo et le retrouver dans son classeur de français.</p>
+    </div>
+    <div class="film-player">
+      {{lecteur}}
+      <button type="button" class="btn scan-play" aria-controls="lecteur" hidden>{{i:play}} <span>Voir le scan en 15 secondes</span></button>
+    </div>
+    <div class="film-links">{{transcription}}</div>
   </div>
   {{captures}}
 </section>
@@ -91,3 +100,4 @@
   </div>
 </section>
 {{start}}
+{{presentation}}

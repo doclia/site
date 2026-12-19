@@ -1,17 +1,9 @@
 <div class="split film">
   <div class="copy">
-    <p class="overline">Le Mode AESH en vidéo · 2 min 37 s</p>
-    <h2>Un cours, deux écrans.</h2>
-    <p id="film-description">À gauche, l’élève ouvre une session et transforme sa photo en texte. À droite, son AESH l’aide à compléter le cours, puis note le travail réalisé dans le journal de bord.</p>
+    <h2>Découvrir Doclia en 2 min 39 s</h2>
+    <p id="film-description">De la feuille de cours au classeur de français, suivez le parcours d’un document. L’élève peut le modifier en même temps que son AESH et le retrouver sur son téléphone.</p>
+    <a class="btn" href="{{essaiUrl}}">Découvrir {{i:external}}</a>
   </div>
-  <video id="lecteur" width="1920" height="1080" controls preload="none" playsinline poster="/videos/doclia-parcours-binome-v1-affiche.webp" aria-label="Démonstration du Mode AESH" aria-describedby="film-description">
-    <source src="/videos/doclia-parcours-binome-v1-1080p.mp4" type="video/mp4">
-    <a href="/videos/doclia-parcours-binome-v1-1080p.mp4">Ouvrir la vidéo de démonstration</a>
-  </video>
-  <nav class="chapters" aria-label="Chapitres de la vidéo">
-    <a href="/videos/doclia-parcours-binome-v1-1080p.mp4#t=21" data-cue="21"><span>0:21</span> Numériser une page {{i:play}}</a>
-    <a href="/videos/doclia-parcours-binome-v1-1080p.mp4#t=73" data-cue="73"><span>1:13</span> Écrire à deux {{i:play}}</a>
-    <a href="/videos/doclia-parcours-binome-v1-1080p.mp4#t=99" data-cue="99"><span>1:39</span> Reformuler une consigne {{i:play}}</a>
-    <a href="/videos/doclia-parcours-binome-v1-1080p.mp4#t=126" data-cue="126"><span>2:06</span> Remplir le journal de bord {{i:play}}</a>
-  </nav>
+  <div class="film-player">{{lecteur}}</div>
+  {{liens-film}}
 </div>

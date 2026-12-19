@@ -85,6 +85,63 @@ def check_pages(page):
     print(len(ROUTES), "pages, plan, liens, ancres, ressources et non-indexation OK")
 
 
+def check_film(page, name, cues=(), script=True):
+    """Le texte arrondi ne doit pas servir de position dans le MP4."""
+    orientation = "portrait" if page.viewport_size["width"] <= page.viewport_size["height"] else "paysage"
+    path = SCOPE + "/media/" + name
+    clip = BASE + path + "-" + orientation
+    version = "?v=20261219" if name == "avec-marie" else ""
+    video = page.locator("#lecteur")
+    expect(page.locator("video")).to_have_count(1)
+    expect(video).to_be_visible()
+    expect(video).to_have_attribute("preload", "none")
+    expect(video).to_have_js_property("autoplay", False)
+    expect(video).to_have_js_property("paused", True)
+    expect(video).to_have_js_property("playsInline", True)
+    if script:
+        expect(video).to_have_js_property("src", clip + ".mp4" + version)
+        expect(video).to_have_js_property("poster", clip + ".webp" + version)
+    else:
+        expect(video).to_have_js_property("controls", True)
+        expect(page.locator(".film-player img")).to_have_js_property("currentSrc", clip + ".webp" + version)
+        source = video.locator("source[media]" if orientation == "portrait" else "source:not([media])")
+        expect(source).to_have_js_property("src", clip + ".mp4" + version)
+    track = video.locator('track[kind="captions"][srclang="fr"]')
+    expect(track).to_have_attribute("src", path + ".fr.vtt" + version)
+    transcript = page.get_by_role("link", name="Lire la transcription")
+    expect(transcript).to_have_attribute("href", path + ".fr.txt" + version)
+    expect(transcript).to_be_visible()
+    chapters = page.locator(".chapters a:visible")
+    expect(chapters).to_have_count(len(cues))
+    for chapter, (cue, time) in zip(chapters.all(), cues):
+        expect(chapter).to_have_attribute("data-cue", cue)
+        expect(chapter).to_have_js_property("href", clip + ".mp4" + version + "#t=" + cue)
+        expect(chapter.locator("span")).to_have_text(time)
+
+
+MARIE = [("0", "0:00"), ("6", "0:06"), ("10.88", "0:11"), ("15.52", "0:16")]
+DECOUVRIR = [("59.8", "1:00"), ("89.6", "1:30"), ("107.32", "1:47"), ("120.24", "2:00")]
+
+
+def check_video_targets(browser):
+    """Les éléments décoratifs ne doivent pas bloquer le clic avec le texte agrandi."""
+    for width, height in ((568, 320), (1061, 740)):
+        page = browser.new_page(viewport={"width": width, "height": height}, reduced_motion="reduce")
+        cdp = page.context.new_cdp_session(page)
+        cdp.send("Page.enable")
+        cdp.send("Page.setFontSizes", {"fontSizes": {"standard": 32, "fixed": 32}})
+        page.goto(BASE + SCOPE)
+        page.evaluate("document.fonts.ready")
+        page.locator(".hero [data-presentation]").click(trial=True, timeout=5000)
+        button = page.locator(".scan-play")
+        button.click(trial=True, timeout=5000)
+        assert button.evaluate("""button => {
+          const b = button.getBoundingClientRect(), p = button.parentElement.getBoundingClientRect();
+          return b.top >= p.top && b.bottom <= p.bottom && b.left >= p.left && b.right <= p.right;
+        }"""), width
+        page.context.close()
+
+
 def check_flow(page, touch):
     def activate(selector):
         item = page.locator(selector)
@@ -110,6 +167,31 @@ def check_flow(page, touch):
     expect(page.locator(".hero .reassure")).to_have_text(LIGNE_SOLO)
     trials = re.compile("7 jours sans carte.*30 jours avec carte.*sauf résiliation")
     expect(page.locator(".plan-trials")).to_contain_text(trials)
+    check_film(page, "le-scan")
+    expect(page.get_by_role("button", name="Voir le scan en 15 secondes")).to_be_visible()
+    presentation = page.locator(".hero [data-presentation]")
+    expect(presentation).to_have_attribute("href", SCOPE + "/demo#video")
+    expect(presentation).to_have_accessible_name("Voir la présentation Vidéo · 2 min 39 s")
+    expect(presentation).to_be_in_viewport(ratio=1)
+    assert not page.evaluate("performance.getEntriesByType('resource').some(r => r.name.includes('/media/decouvrir'))")
+    presentation.tap() if touch else presentation.press("Enter")
+    dialog = page.get_by_role("dialog", name="Découvrir Doclia")
+    expect(dialog).to_be_visible()
+    orientation = "portrait" if touch else "paysage"
+    expect(dialog.locator("video")).to_have_js_property("src", root + "/media/decouvrir-" + orientation + ".mp4")
+    expect(dialog.locator("video")).to_have_js_property("controls", True)
+    expect(dialog.locator("track")).to_have_attribute("src", SCOPE + "/media/decouvrir.fr.vtt")
+    expect(dialog.locator(".btn")).to_have_attribute("href", CHOIX)
+    expect(dialog.locator('a[href$="decouvrir.fr.txt"]')).to_be_visible()
+    expect(page.locator("#lecteur")).to_have_js_property("paused", True)
+    if page.evaluate("""() => !!document.querySelector('video').canPlayType('video/mp4; codecs="avc1.640028,mp4a.40.2"')"""):
+        page.wait_for_function("() => document.querySelector('dialog video').currentTime > 0")
+    if touch:
+        dialog.get_by_role("button", name="Fermer").tap()
+    else:
+        page.keyboard.press("Escape")
+    expect(dialog).to_have_count(0)
+    expect(presentation).to_be_focused()
     expect(page.locator(".aesh-banner")).to_contain_text("Essayez avec Marie")
     activate(".aesh-banner")
     expect(page).to_have_url(root + "/aesh")
@@ -124,22 +206,8 @@ def check_flow(page, touch):
     expect(page.locator("#marie .btn")).to_have_attribute("href", AESH)
     expect(page.locator(".top .btn")).to_have_attribute("href", CHOIX)
     expect(page.locator("#session")).to_contain_text(re.compile("QR code.*six chiffres"))
-    film = page.locator("#lecteur")
-    orientation = "portrait" if page.evaluate("matchMedia('(orientation: portrait)').matches") else "paysage"
-    clip = SCOPE + "/media/avec-marie-" + orientation
-    expect(film).to_have_js_property("src", BASE + clip + ".mp4")
-    expect(film).to_have_js_property("poster", BASE + clip + ".webp")
-    expect(film).to_have_attribute("preload", "none")
-    expect(film).to_have_js_property("paused", True)
-    expect(film.locator('track[kind="captions"][srclang="fr"]')).to_have_attribute("src", SCOPE + "/media/avec-marie.fr.vtt")
-    expect(page.locator('a[href$="avec-marie.fr.txt"]')).to_be_visible()
-    chapters = page.locator(".chapters a[data-cue]")
-    expect(chapters).to_have_count(4)
-    for chapter, cue in zip(chapters.all(), ("0", "6", "10.88", "15.52")):
-        expect(chapter).to_have_attribute("data-cue", cue)
-        expect(chapter).to_have_js_property("href", BASE + clip + ".mp4#t=" + cue)
-        seconds = round(float(cue))
-        expect(chapter.locator("span")).to_have_text(f"0:{seconds:02}")
+    check_film(page, "avec-marie", MARIE)
+    expect(page.locator('#marie [href="#video"]')).to_have_attribute("data-cue", "0")
     # Retarder la miniature du classeur pour tester le clic sur connexion lente.
     pending = []
     page.route("**/images/capture-4-1.webp", lambda route: pending.append(route), times=1)
@@ -167,7 +235,7 @@ def check_flow(page, touch):
     pending[0].continue_()
     thumbnail.locator("img").evaluate("img => img.decode()")
     assert thumbnail.evaluate("a => [a.offsetWidth, a.offsetHeight]") == size
-    activate(".hero .outline")
+    activate('.tour-picker a[href="/preview_new/demo"]')
     expect(page).to_have_url(root + "/demo")
     expect(page.locator(".notebook")).to_be_visible()
     field = page.locator("#lecon")
@@ -191,15 +259,14 @@ def check_flow(page, touch):
     activate("[data-reset]")
     expect(field).to_have_value(initial)
     expect(field).to_be_focused()
-    expect(page.locator("#video video")).to_have_attribute("preload", "none")
+    check_film(page, "decouvrir", DECOUVRIR)
     expect(page.locator(".workshop .btn")).to_have_attribute("href", ELEVE)
-    expect(page.locator(".workshop [data-cue]")).to_have_attribute("data-cue", "21")
-    chapters = page.locator(".chapters a")
-    expect(chapters).to_have_count(4)
-    for chapter in chapters.all():
-        cue = int(chapter.get_attribute("data-cue"))
-        assert chapter.get_attribute("href").endswith(f"#t={cue}")
-        expect(chapter.locator("span")).to_have_text(f"{cue // 60}:{cue % 60:02}")
+    expect(page.locator(".workshop [data-cue]")).to_have_attribute("data-cue", "59.8")
+    expect(page.locator("#video h2")).to_have_text("Découvrir Doclia en 2 min 39 s")
+    expect(page.locator("#lecteur")).to_have_accessible_name("Découvrir Doclia, l’espace de travail de l’élève")
+    cta = page.locator("#video").get_by_role("link", name="Découvrir", exact=True)
+    expect(cta).to_be_visible()
+    expect(cta).to_have_attribute("href", CHOIX)
     page.goto(root + "/eleves")
     expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
     page.goto(root + "/tarifs")
@@ -279,6 +346,11 @@ def check_large_text(browser):
 def check_no_script(browser):
     page = browser.new_page(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 360, "height": 780})
     page.goto(BASE + SCOPE)
+    check_film(page, "le-scan", script=False)
+    page.locator(".hero [data-presentation]").click()
+    expect(page).to_have_url(BASE + SCOPE + "/demo#video")
+    expect(page.locator("#video h2")).to_be_in_viewport()
+    page.goto(BASE + SCOPE)
     page.locator(".mobile-nav summary").click()
     expect(page.locator(".tour-panels .panel:visible")).to_have_count(3)
     page.locator('.mobile-nav [href$="/demo"]').click()
@@ -286,20 +358,21 @@ def check_no_script(browser):
     expect(page.locator("#lecon")).to_be_editable()
     expect(page.locator("[data-reset]")).to_be_hidden()
     expect(page.locator(".workshop [data-cue]")).to_have_attribute("href", "#video")
-    expect(page.locator('.chapters a[href*=".mp4#t="]')).to_have_count(4)
+    check_film(page, "decouvrir", DECOUVRIR, script=False)
     page.goto(BASE + SCOPE + "/aesh")
-    expect(page.locator("#video video:visible")).to_have_count(1)
-    expect(page.locator("#video noscript source")).to_have_count(2)
-    expect(page.locator("#video noscript video")).to_have_attribute("poster", SCOPE + "/media/avec-marie-paysage.webp")
     expect(page.locator('#marie [href="#video"]')).to_be_visible()
-    expect(page.locator('.chapters a[href*="avec-marie-paysage.mp4#t="]')).to_have_count(4)
+    check_film(page, "avec-marie", MARIE, script=False)
     page.goto(BASE + SCOPE + "/etablissements")
     expect(page.locator('#contact a[href^="tel:"]')).to_be_visible()
     expect(page.locator('#contact a[href^="mailto:"]')).to_be_visible()
     page.goto(BASE + SCOPE + "/essai")
     expect(page.locator(".signup .btn:visible")).to_have_count(2)
+    page.set_viewport_size({"width": 1280, "height": 800})
+    for path, name, cues in (("", "le-scan", ()), ("/aesh", "avec-marie", MARIE), ("/demo", "decouvrir", DECOUVRIR)):
+        page.goto(BASE + SCOPE + path)
+        check_film(page, name, cues, script=False)
     page.context.close()
-    print("Lecture sans JavaScript OK")
+    print("Lecture sans JavaScript, films et chapitres en portrait et paysage OK")
 
 
 if __name__ == "__main__":
@@ -321,6 +394,7 @@ if __name__ == "__main__":
             check_flow(page, touch)
             page.context.close()
         check_no_script(browser)
+        check_video_targets(browser)
         check_large_text(browser)
         browser.close()
     assert not issues, issues
