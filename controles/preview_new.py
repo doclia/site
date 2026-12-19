@@ -99,6 +99,12 @@ def check_flow(page, touch):
     expect(page).to_have_url(root + "/aesh")
     expect(page.locator("#marie")).to_contain_text("élève fictive de première")
     expect(page.locator("#marie")).to_contain_text("sans code ni invitation")
+    portrait = page.locator("#marie picture img")
+    expect(portrait).to_have_accessible_name("Portrait illustré de Marie.")
+    expect(portrait).to_be_in_viewport(ratio=0.98)
+    portrait.evaluate("img => img.decode()")
+    image = "marie-480.webp" if page.viewport_size["width"] <= 740 else "marie.webp"
+    expect(portrait).to_have_js_property("currentSrc", root + "/media/" + image)
     expect(page.locator("#marie .btn")).to_have_attribute("href", AESH)
     expect(page.locator(".top .btn")).to_have_attribute("href", AESH)
     expect(page.locator("#session")).to_contain_text(re.compile("QR code.*six chiffres"))
