@@ -1,6 +1,12 @@
 {
   "cleanUrls": true,
   "trailingSlash": false,
+  "redirects": [
+    { "source": "/preview_new", "destination": "/", "permanent": true },
+    { "source": "/preview_new/:path+", "destination": "/:path+", "permanent": true },
+    { "source": "/docs/doclia-presentation-etablissement.pdf", "destination": "/media/Doclia_Etablissements_A4.pdf", "permanent": true },
+    { "source": "/docs/doclia-presentation-aesh.pdf", "destination": "/media/Doclia_AESH_A4.pdf", "permanent": true }
+  ],
   "headers": [
     {
       "source": "/(.*)",
@@ -20,11 +26,11 @@
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex" }]
     },
     {
-      "source": "/preview_new",
+      "source": "/archive__01",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {
-      "source": "/preview_new/(.*)",
+      "source": "/archive__01/(.*)",
       "headers": [{ "key": "X-Robots-Tag", "value": "noindex, nofollow, noarchive" }]
     },
     {

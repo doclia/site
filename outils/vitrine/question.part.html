@@ -1,0 +1,25 @@
+<section class="wrap state" id="question">
+  <h1>C’est confirmé.</h1>
+  <p class="lead">Une question facultative pour nous aider.</p>
+  <form class="survey" method="post" action="https://rmrereijbpixjfzuozxq.supabase.co/functions/v1/waitlist?action=needs" enctype="application/x-www-form-urlencoded">
+        <fieldset class="field" aria-describedby="question-aide">
+          <legend>En classe, qu’est-ce qui est le plus difficile ?</legend>
+          <p class="hint" id="question-aide">Plusieurs réponses possibles. Vous êtes AESH ? Répondez pour les élèves que vous accompagnez.</p>
+          <div class="choices choices--colonne">
+              <label class="choice"><input type="checkbox" name="besoin" value="ecrire"> Écrire</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="lire"> Lire</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="consignes"> Comprendre les consignes</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="organisation"> S’organiser (cartable, devoirs)</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="concentration"> Rester concentré</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="voir_entendre"> Voir ou entendre</label>
+              <label class="choice"><input type="checkbox" name="besoin" value="autre"> Autre</label>
+          </div>
+        </fieldset>
+        <div class="trap" hidden aria-hidden="true">
+          <input type="text" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button class="btn btn--lg" type="submit">Envoyer ma réponse</button>
+        <p class="legal-note">Réponse anonyme, sans lien avec votre adresse ni avec votre inscription. Elle nous aide à choisir ce que nous améliorons en premier.</p>
+      </form>
+  <div class="actions"><a class="text-link" href="{{essaiUrl}}">Essayer Doclia {{i:external}}</a></div>
+</section>

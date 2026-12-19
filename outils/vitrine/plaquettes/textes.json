@@ -1,0 +1,92 @@
+{
+  "eleves": {
+    "image": "img-2",
+    "titre": "De la feuille",
+    "suite": "au classeur",
+    "accroche": "Avec Doclia, tu peux répondre sur ta feuille de cours sans tout recopier.",
+    "intro": "Photographie la page avec ton téléphone. Tu peux ensuite la compléter au clavier sur tablette ou sur ordinateur.",
+    "exemple": [
+      ["Sur la feuille de français", "« Mets le verbe au présent. Les feuilles (tomber) en automne. »"],
+      ["Dans ton document", "Tu remplaces le verbe entre parenthèses. « Les feuilles tombent en automne. »"]
+    ],
+    "rubrique": "À essayer sur ton prochain exercice",
+    "etapes": [
+      ["Passe de la photo au texte", "Photographie la feuille ou importe une image. Demande à Doclia d’en extraire le texte. Relis-le en le comparant à la feuille et corrige les erreurs éventuelles."],
+      ["Écris ta réponse", "Complète la phrase ou écris sous la question. Si une consigne est difficile à comprendre, demande une reformulation. Vérifie le sens avec l’original avant de répondre."],
+      ["Retrouve ton travail demain", "Donne un titre au document, par exemple « Le présent », et range-le dans le classeur de français. Note le devoir dans ton agenda pour penser à le terminer."]
+    ],
+    "info": "Avec Solo, tu travailles en autonomie. Le Mode AESH permet aussi d’écrire à deux en direct. Avant 15 ans, un parent donne son accord par courriel, souscrit et règle l’abonnement.",
+    "action": "Essayer avec une première feuille",
+    "url": "https://doclia.app/register/eleve"
+  },
+  "familles": {
+    "image": "img-4",
+    "titre": "Un premier essai",
+    "suite": "avec votre enfant",
+    "accroche": "Une seule feuille de cours suffit pour voir si Doclia lui est utile.",
+    "intro": "Votre enfant peut compléter une fiche au clavier, la ranger par matière et reprendre son travail sur téléphone, tablette ou ordinateur.",
+    "exemple": [
+      ["Ce soir", "Proposez-lui de photographier une feuille, de relire le texte et d’y ajouter une phrase."],
+      ["Demain", "Laissez votre enfant retrouver la phrase dans son classeur. À quel moment a-t-il eu besoin de vous ?"]
+    ],
+    "rubrique": "Comment commencer en famille ?",
+    "etapes": [
+      ["Ouvrez un compte élève", "Inscrivez votre enfant avec son profil élève. Avant 15 ans, un parent reçoit un lien personnel par courriel pour donner son accord. C’est lui qui souscrit et règle l’abonnement."],
+      ["Choisissez selon ses besoins", "Pour travailler seul, choisissez Solo. Si votre enfant souhaite écrire en direct avec son AESH sur le même document, choisissez le Mode AESH. L’accès de l’AESH est gratuit."],
+      ["Gardez le courriel de confirmation", "Si vous avez souscrit pour votre enfant, le lien « Gérer l’abonnement » vous permet de retrouver votre abonnement ou de le résilier."]
+    ],
+    "info": "Les documents sont conservés en France. Votre enfant choisit quand ouvrir et fermer la session avec son AESH.",
+    "action": "Commencer avec mon enfant",
+    "url": "https://doclia.app/register/eleve"
+  },
+  "aesh": {
+    "image": "img-1",
+    "titre": "Essayez Doclia",
+    "suite": "avec Marie",
+    "accroche": "Votre compte AESH est gratuit et le restera.",
+    "intro": "Marie est une élève fictive de première. Depuis votre accueil AESH, cliquez sur « Essayer avec Marie ». La session s’ouvre sans code ni invitation.",
+    "exemple": [
+      ["Avec Marie", "Ouvrez un cours, ajoutez une note ou reformulez une consigne. Vos essais sont effacés en fin de session."],
+      ["Avec un élève en classe", "Scannez le QR code que vous montre l’élève ou saisissez les six chiffres affichés sur son écran."]
+    ],
+    "rubrique": "Pendant une séance avec un élève",
+    "etapes": [
+      ["Ouvrez le même cours", "Chacun voit le document sur son écran. Pendant que l’élève suit les explications, vous pouvez prendre des notes. Il retrouve le cours dans son classeur."],
+      ["Aidez l’élève à démarrer", "Si la consigne est dense, demandez une reformulation. Comparez ensemble les deux versions, puis laissez l’élève rédiger sa réponse."],
+      ["Préparez le relais", "Notez dans le journal de bord ce qui a été fait et ce qui reste à reprendre. En cas de changement d’AESH, la fiche de passation facilite le relais."]
+    ],
+    "info": "L’élève peut fermer la session à tout moment. Pour présenter Doclia aux parents, vous pouvez leur remettre la fiche Familles.",
+    "action": "Créer mon compte AESH gratuit",
+    "url": "https://doclia.app/register/aesh"
+  },
+  "ergotherapeutes": {
+    "image": "img-1",
+    "titre": "Compléter ses cours",
+    "suite": "sans tout recopier",
+    "accroche": "Doclia est l’espace de travail scolaire de l’élève et de son AESH.",
+    "intro": "Quand écrire à la main est lent, fatigant ou impossible, l’élève peut photographier son cours. Doclia en fait un document modifiable qu’il peut compléter au clavier.",
+    "exemple": [
+      ["En cours de français", "L’élève photographie une fiche de grammaire. Il souligne les verbes à l’écran, puis saisit ses réponses sans recopier les phrases."],
+      ["À observer avec l’élève", "Peut-il retrouver sa fiche et la compléter seul ? Quels gestes le fatiguent encore ? À quel moment a-t-il besoin d’aide ?"]
+    ]
+  },
+  "etablissements": {
+    "image": "img-3",
+    "titre": "Changer d’AESH,",
+    "suite": "garder ses cours",
+    "accroche": "Les documents restent dans le classeur de l’élève, même quand son AESH change.",
+    "intro": "Un établissement, un PIAL ou une académie peut organiser l’équipement de plusieurs binômes tout en préservant l’espace de chaque élève.",
+    "exemple": [
+      ["Avant le changement", "L’élève complète son exercice avec son AESH. Le document est rangé dans son classeur de français."],
+      ["À la séance suivante", "L’élève invite son nouvel AESH. Ensemble, ils reprennent l’exercice là où l’élève s’était arrêté."]
+    ],
+    "rubrique": "Comment s’organise l’accompagnement ?",
+    "etapes": [
+      ["Un compte par personne", "L’élève et l’AESH disposent chacun de leur compte. Pour démarrer une séance, l’AESH scanne le QR code de l’élève ou saisit le code à six chiffres."],
+      ["Un cours partagé en direct", "L’élève et son AESH travaillent sur la même page, chacun sur son écran. Le journal de bord et la fiche de passation aident à préparer le relais."],
+      ["Un espace qui reste celui de l’élève", "L’élève peut fermer la session à tout moment. L’établissement ne peut lire ni les cours ni les documents de l’élève. Les documents sont conservés en France."]
+    ],
+    "action": "Parler de mon établissement",
+    "url": "https://doclia.fr/etablissements#contact"
+  }
+}

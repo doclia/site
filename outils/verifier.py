@@ -11,11 +11,10 @@ Usage : python3 outils/verifier.py   (code de sortie 1 en cas d'écart)
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = ["index.html", "etablissements.html", "aesh.html", "merci.html", "inscription-confirmee.html", "reponse-enregistree.html", "demande-envoyee.html", "demande-erreur.html",
-         "404.html", "mentions-legales.html", "confidentialite.html", "conditions.html", "familles.html", "erreur.html", "confirmer.html", "lien-expire.html", "support.html", "conditions-de-vente.html"]
+PAGES = sorted(p.name for p in ROOT.glob("*.html"))
 BLOCS = {
-    "en-tête": re.compile(r'<a class="skip-link".*?<!-- FIN EN-TÊTE -->', re.S),
-    "pied de page": re.compile(r'<!-- PIED DE PAGE.*?<!-- FIN PIED DE PAGE -->', re.S),
+    "en-tête": re.compile(r'<a class="skip".*?</header>', re.S),
+    "pied de page": re.compile(r'<footer class="bottom".*?</footer>', re.S),
 }
 erreurs = []
 reference = {}
@@ -28,8 +27,9 @@ for nom in PAGES:
         m = rx.search(html)
         if not m:
             erreurs.append(f"{nom} : {bloc} introuvable"); continue
-        reference.setdefault(bloc, (nom, m.group(0)))
-        if m.group(0) != reference[bloc][1]:
+        fragment = m.group(0).replace(' aria-current="page"', '')
+        reference.setdefault(bloc, (nom, fragment))
+        if fragment != reference[bloc][1]:
             erreurs.append(f"{nom} : {bloc} différent de {reference[bloc][0]}")
     # Typographie française (CMO 18/10 19:37) : espace fine insécable U+202F avant : ; ? ! et dans « », jamais une espace ordinaire ;
     # apostrophe typographique (CEO 18/10 16:59). Texte visible et attributs alt/content/aria-label/title seulement.
@@ -54,8 +54,10 @@ for nom in PAGES:
     if '<main id="contenu"' not in html: erreurs.append(f"{nom} : <main id=\"contenu\"> absent")
     for tag in re.findall(r"<(?:script|img|link|source|iframe|video|audio)\b[^>]*>", html, re.I):
         for url in re.findall(r'(?:src|href)="([^"]+)"', tag):
+            if tag.startswith('<link rel="canonical"') and url.startswith("https://doclia.fr/"):
+                continue
             if re.match(r"(https?:)?//", url): erreurs.append(f"{nom} : ressource externe {url}")
-for css in ROOT.glob("assets/css/*.css"):
+for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css")]:
     for url in re.findall(r"url\(([^)]+)\)", css.read_text(encoding="utf-8")):
         if re.match(r"['\"]?(https?:)?//", url): erreurs.append(f"{css.name} : ressource externe {url}")
     if "@import" in css.read_text(encoding="utf-8"): erreurs.append(f"{css.name} : @import")

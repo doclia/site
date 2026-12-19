@@ -7,7 +7,7 @@ with sync_playwright() as p:
     b=p.chromium.launch(); pg=b.new_page(viewport={"width":1280,"height":800})
     for path in ["/","/aesh","/etablissements"]:
         pg.goto(B+path)
-        n=pg.evaluate("""()=>{const els=[...document.querySelectorAll('a[href],button,input:not([type=hidden]),summary,video[controls],select,textarea')].filter(e=>e.tabIndex>=0 && !e.closest('[aria-hidden=true]')&&e.getClientRects().length);
+        n=pg.evaluate("""()=>{const els=[...document.querySelectorAll('a[href],button,input:not([type=hidden]),summary,video[controls],select,textarea,[tabindex]')].filter(e=>e.tabIndex>=0 && !e.closest('[aria-hidden=true]')&&e.getClientRects().length && e.checkVisibility());
            els.forEach((e,i)=>e.dataset.k=i); return els.length}""")
         order=[];stray=[];noring=[]
         for i in range(n+6):

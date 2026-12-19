@@ -1,27 +1,40 @@
-# Contrôles du site — à lancer avant chaque commit
+# Vérifications de la vitrine
 
-Ces scripts ne sont pas servis : `.vercelignore` exclut le dossier `controles/` du déploiement. Ils ont été écrits par DEV-Site n° 1 et versés ici le 11/11/2026, avec l'accord du CTO (Relais du site, 11/11 17:29).
+Lancer les commandes depuis la racine du dépôt. Les répertoires `controles`, `outils` et `captures` sont exclus du déploiement. Les scénarios Playwright utilisent Chromium. Installer Playwright avec `python3 -m pip install playwright`, puis `python3 -m playwright install chromium`. Installer axe-core hors du dépôt avec `npm install axe-core`.
 
-## Installer
+## Préparer le serveur local
 
-- Python 3 et Playwright pour Python, avec Chromium (`pip install playwright`, puis `playwright install chromium` si le navigateur manque).
-- Pour axe-core, dans un dossier hors du dépôt : `npm install axe-core`, puis donner le chemin de `node_modules/axe-core/axe.min.js`.
-- L'adresse testée est `http://127.0.0.1:8787` par défaut. La variable `DOCLIA_BASE` la change.
+```sh
+python3 outils/vitrine/generer.py --check
+python3 outils/verifier.py
+python3 controles/marqueurs.py
+python3 -I controles/serve.py . 8787 doclia.fr
+```
 
-## Ordre et commandes (depuis la racine du dépôt)
+Le nom `doclia.fr` simule les en-têtes de production sur le serveur local. Sans cet argument, le serveur simule un hôte de prévisualisation non indexable. Le script Vercel local est vide. En cas de changement de port, adapter `DOCLIA_BASE` dans le second terminal.
 
-| Script | Commande | Ce qu'il prouve |
-|---|---|---|
-| `serve.py` | `python3 -I controles/serve.py . 8787` (en arrière-plan) | Le site servi comme sur Vercel : adresses sans `.html`, page 404, en-têtes et CSP lus dans `vercel.json`. **Contrôle bloquant : il doit répondre 200.** |
-| `../outils/verifier.py` | `python3 outils/verifier.py` | 16 pages, en-tête et pied identiques, aucun code en ligne, aucune ressource externe, aucune entité HTML cassée. |
-| `marqueurs.py` | `python3 controles/marqueurs.py` | Aucun marqueur bloquant dans les pages servies. |
-| `check.py` | `python3 controles/check.py <dossier>` | À 390, 820 et 1440 px : console vide (CSP comprise), aucune requête externe, aucun échec, débordement nul, police chargée. Une capture pleine page par page. « PROBLÈMES: 3 » est normal : ce sont les trois largeurs de `/n-existe-pas`, qui répond 404 exprès. |
-| `axe_run.py` | `python3 controles/axe_run.py <axe.min.js>` | axe-core (WCAG 2.0 à 2.2, A et AA, bonnes pratiques) sur les 16 pages : 0 violation attendue. |
-| `spacing.py` | `python3 controles/spacing.py` | Espacement du texte agrandi (WCAG 1.4.12) : aucun débordement, aucun texte rogné. |
-| `clavier.py` | `python3 controles/clavier.py` | Touche Tab sur l'accueil, `/aesh` et `/etablissements` : ordre croissant, éléments atteints, anneau de focus. Écarts connus : le lecteur vidéo n'a pas d'anneau propre, et `/etablissements` compte des champs cachés tant que le formulaire de rappel est fermé. |
-| `menu.py` | `python3 controles/menu.py <dossier>` | En-tête et menu de 320 à 1440 px, menu au clavier (Entrée, Échap) et sans JavaScript. |
-| `empreinte_legales.py` | `python3 controles/empreinte_legales.py <chemin>/docs/Doclia_Pages_Legales_Application.md` | Le texte de `/conditions` et de `/confidentialite` est identique à la source du COS (hors date) ; sinon, il affiche le premier écart. |
+## Tester la version générée
 
-## Captures
+```sh
+export DOCLIA_BASE=http://127.0.0.1:8787
+python3 -I controles/vitrine.py
+python3 -I controles/publication.py
+python3 -I controles/check.py /tmp/doclia-pages
+python3 -I controles/menu.py /tmp/doclia-menu
+python3 -I controles/clavier.py
+python3 -I controles/spacing.py
+python3 -I controles/axe_run.py /chemin/vers/axe.min.js
+python3 -I controles/empreinte_legales.py /chemin/vers/Doclia_Pages_Legales_Application.md "$DOCLIA_BASE"
+```
 
-Elles se rangent dans `captures/<sujet>/`, à 390 et à 1440 px.
+- `vitrine.py` vérifie les pages et le plan XML, les ressources, les textes clés, les ancres, les formulaires sans envoi, les téléchargements, les films, le clavier et les parcours tactiles. Utiliser uniquement le serveur local. Pour les vérifications de lecture, choisir aussi un navigateur qui lit H.264 et AAC.
+- `publication.py` examine les redirections permanentes, les paramètres, les archives en lecture seule et la vraie réponse 404. On peut le relancer après publication avec `DOCLIA_BASE=https://doclia.fr`.
+- `check.py` capture les pages à 390, 820 et 1 440 px. Relire le rendu de l’accueil, des films, du menu et des pages modifiées. `menu.py` inclut les seuils de changement de navigation et le cas sans JavaScript.
+- `clavier.py` relève les éléments atteints et les indicateurs de focus. `spacing.py` augmente l’espacement du texte. `axe_run.py` exécute les règles automatiques à 390 et 1 440 px. Compléter par un essai manuel au clavier.
+- `empreinte_legales.py` compare le texte visible des CGU et de la politique aux textes de référence, date exclue. Avec la version 0.15, il insère les six mentions validées sur Marie et le SMS.
+
+## Mesure et déploiement
+
+Récupérer depuis `https://doclia.fr/_vercel/insights/script.js` le script officiel du site dans un fichier de test. Lancer `node controles/mesure.cjs /chemin/vers/script.js` pour contrôler les données de visite et de provenance hors réseau. Ce test n’envoie rien et ne lit pas le tableau de bord Vercel.
+
+Après déploiement, vérifier les URL canoniques, les pages et les fichiers réellement servis, le code HTTP et les en-têtes de l’archive. Vérifier la lecture des films dans les deux orientations, avec et sans script. Contrôler le lien permanent et la zone du bouton du film avant, pendant et après la dernière image. Vérifier la provenance des visites réelles dans Web Analytics lorsque le tableau de bord est accessible.

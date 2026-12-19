@@ -1,0 +1,10 @@
+<section class="wrap state">
+  <h1>Confirmer mon inscription</h1>
+  <p class="lead">Un dernier clic pour confirmer votre demande d’invitation à Doclia.</p>
+  <form class="actions" method="post" action="https://rmrereijbpixjfzuozxq.supabase.co/functions/v1/waitlist?action=confirm" enctype="application/x-www-form-urlencoded">
+        <input type="hidden" name="t" id="jeton" value="">
+        <button class="btn btn--lg" type="submit">Je confirme mon inscription</button>
+      </form>
+  <noscript><p class="note">Pour confirmer, activez JavaScript dans votre navigateur, puis rouvrez le lien reçu par e-mail.</p></noscript>
+  <a class="text-link" href="{{essaiUrl}}">Accéder directement à l’inscription {{i:external}}</a>
+</section>
