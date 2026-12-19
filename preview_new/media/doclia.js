@@ -78,6 +78,27 @@
   // La capture n’existe dans la fenêtre que pendant son agrandissement.
   // Sans dialogue natif, le lien ouvre directement le fichier.
   if (typeof HTMLDialogElement === 'function') {
+    // L’extrait reste lisible sur téléphone, sans charger le PDF à l’avance.
+    document.querySelectorAll('.brochure .paper').forEach(link => {
+      link.setAttribute('aria-haspopup', 'dialog');
+      link.addEventListener('click', event => {
+        if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        const template = link.closest('.brochure').querySelector('template');
+        const dialog = template.content.querySelector('dialog').cloneNode(true);
+        event.preventDefault();
+        dialog.querySelector('button').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click', e => {
+          if (e.target === dialog) dialog.close();
+        });
+        dialog.addEventListener('close', () => {
+          dialog.remove();
+          link.focus({preventScroll: true});
+        });
+        document.body.append(dialog);
+        dialog.showModal();
+      });
+    });
+
     document.querySelectorAll('a.zoom').forEach(link => {
       link.addEventListener('click', event => {
         if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;

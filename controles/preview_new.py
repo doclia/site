@@ -54,6 +54,7 @@ def check_pages(page):
         expect(page.locator('img:not([src]), img[src=""]')).to_have_count(0)
         expect(page.locator(".top .btn")).to_have_attribute("href", CHOIX)
         expect(page.locator(f'footer a[href="{CHOIX}"]')).to_have_count(1)
+        expect(page.locator('footer a[href="/preview_new/plaquettes"]')).to_have_count(1)
         expect(page.locator('footer a[href="https://www.tiktok.com/@doclia.fr"]')).to_have_count(1)
         expect(page.locator('.btn[href^="/preview_new/essai"]')).to_have_count(0)
         expect(page.locator('link[rel="canonical"],script:not([src]),style,[style],form [name]')).to_have_count(0)
@@ -83,6 +84,51 @@ def check_pages(page):
     for src in list(SITE.glob("*.html")) + [SITE / "sitemap.xml", SITE / "robots.txt"]:
         assert SCOPE not in src.read_text(encoding="utf-8"), src.name
     print(len(ROUTES), "pages, plan, liens, ancres, ressources et non-indexation OK")
+
+
+def check_brochures(page, touch):
+    """Un extrait lisible sans lecteur PDF et le même fichier depuis les deux boutons."""
+    root = BASE + SCOPE
+    page.goto(root)
+    if touch:
+        page.locator(".mobile-nav summary").tap()
+        page.locator('.mobile-nav [href$="/plaquettes"]').tap()
+    else:
+        page.locator('#questions [href$="/plaquettes"]').click()
+    expect(page).to_have_url(root + "/plaquettes")
+    audiences = ["eleves", "familles", "aesh", "ergotherapeutes", "etablissements"]
+    assert page.locator(".brochure").evaluate_all("els => els.map(el => el.id)") == audiences
+    for slug in audiences:
+        article = page.locator("#" + slug)
+        shortcut = page.locator(f'.brochure-links a[href="#{slug}"]')
+        shortcut.tap() if touch else shortcut.press("Enter")
+        expect(article).to_be_in_viewport()
+        link = article.locator("[download]")
+        path = link.get_attribute("href")
+        assert urlsplit(path).path == f"{SCOPE}/media/doclia-{slug}.pdf"
+        pdf = (SITE / urlsplit(path).path.lstrip("/")).read_bytes()
+        assert pdf.startswith(b"%PDF-")
+        expect(article.locator(".brochure-meta")).to_contain_text(f"{round(len(pdf) / 1000)} ko")
+        preview = article.locator(".paper")
+        expect(preview).to_have_attribute("href", path)
+        preview.tap() if touch else preview.press("Enter")
+        dialog = page.get_by_role("dialog")
+        expect(dialog).to_be_visible()
+        expect(dialog.locator(".reader-example section")).to_have_count(2)
+        expect(dialog.locator("[download]")).to_have_attribute("href", path)
+        expect(dialog.locator(".text-link")).to_have_attribute("href", path)
+        if touch:
+            dialog.get_by_role("button", name="Fermer").tap()
+        else:
+            page.keyboard.press("Escape")
+        expect(dialog).to_have_count(0)
+        expect(preview).to_be_focused()
+        with page.expect_download() as downloaded:
+            link.tap() if touch else link.press("Enter")
+        file = downloaded.value
+        assert file.suggested_filename == link.get_attribute("download")
+        assert file.path().read_bytes() == pdf
+    print("Cinq aperçus et téléchargements PDF vérifiés", page.viewport_size["width"])
 
 
 def check_film(page, name, cues=(), script=True):
@@ -405,6 +451,10 @@ def check_no_script(browser):
     expect(page.locator('#contact a[href^="mailto:"]')).to_be_visible()
     page.goto(BASE + SCOPE + "/essai")
     expect(page.locator(".signup .btn:visible")).to_have_count(2)
+    page.goto(BASE + SCOPE + "/plaquettes")
+    expect(page.locator(".brochure [download]")).to_have_count(5)
+    for article in page.locator(".brochure").all():
+        expect(article.locator(".paper")).to_have_attribute("href", article.locator("[download]").get_attribute("href"))
     page.set_viewport_size({"width": 1280, "height": 800})
     for path, name, cues in (("", "le-scan", ()), ("/aesh", "avec-marie", MARIE), ("/demo", "decouvrir", DECOUVRIR)):
         page.goto(BASE + SCOPE + path)
@@ -430,6 +480,7 @@ if __name__ == "__main__":
             if not touch:
                 check_pages(page)
             check_flow(page, touch)
+            check_brochures(page, touch)
             page.context.close()
         check_no_script(browser)
         check_video_targets(browser)

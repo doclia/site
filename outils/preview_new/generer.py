@@ -1,7 +1,9 @@
 """Produit les pages statiques de /preview_new. Python 3, bibliothèque standard."""
 import argparse
+import json
 import re
 from hashlib import sha256
+from html import escape
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
@@ -35,6 +37,7 @@ TITLES = {
     "fiche-famille": "Fiche famille · Essais, tarifs et autorisation",
     "aesh": "AESH · Travailler avec un élève",
     "etablissements": "Établissements, PIAL et académies",
+    "plaquettes": "Plaquettes PDF à télécharger",
     "tarifs": "Tarifs · Solo et Mode AESH",
     "essai": "Essayer Doclia",
     "histoire": "Notre histoire",
@@ -45,6 +48,7 @@ ORIGINALS = ["support", "mentions-legales", "confidentialite", "conditions", "co
 STATES = ["404", "confirmer", "merci", "inscription-confirmee", "lien-expire", "erreur",
           "reponse-enregistree"]
 PATHS = {
+    "download": "M12 3v12m-5-5 5 5 5-5M4 15v4q0 2 2 2h12q2 0 2-2v-4",
     "print": "M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1",
     "arrow": "M4 12h16m-7-7 7 7-7 7", "external": "M5 19 19 5M6 5h13v13",
     "phone": "M22 17v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z",
@@ -67,6 +71,33 @@ PATHS = {
 
 def read(name, folder=SOURCE):
     return (folder / name).read_text(encoding="utf-8").strip()
+
+def brochure_values():
+    catalogue = json.loads(read("plaquettes/catalogue.json"))
+    texts = json.loads(read("plaquettes/textes.json"))
+    cards, shortcuts = [], []
+    for slug, item in catalogue.items():
+        label = escape(item["public"])
+        text = texts[slug]
+        pdf = OUT / "media" / f"doclia-{slug}.pdf"
+        image = pdf.with_name(f"plaquette-{slug}.jpg")
+        # Le fichier, son poids affiché et son aperçu changent ensemble.
+        version = sha256(pdf.read_bytes() + image.read_bytes()).hexdigest()[:12]
+        card = {
+            "id": slug, "public": label, "resume": escape(item["resume"]),
+            "fichier": escape(item["fichier"]), "ko": str(round(pdf.stat().st_size / 1000)),
+            "pdf": f"{PREFIX}/media/{pdf.name}?v={version}",
+            "vignette": f"{PREFIX}/media/{image.name}?v={version}",
+            "titre": escape(text["titre"]), "suite": escape(text["suite"]),
+            "accroche": escape(text["accroche"]), "intro": escape(text["intro"]),
+            "exemple": "\n".join(f"<section><h3>{escape(t)}</h3><p>{escape(p)}</p></section>"
+                                 for t, p in text["exemple"]),
+        }
+        shortcuts.append(f'<a href="#{slug}">{label}</a>')
+        cards.append(compose(read("plaquette.part.html"), card))
+    return {"raccourcis": "\n    ".join(shortcuts), "plaquettes": "\n".join(cards),
+            "description": "Télécharger les fiches Doclia pour les élèves, familles, AESH, "
+                           "ergothérapeutes et établissements. Une page A4 par public, en PDF."}
 
 def film_values(page):
     name, title, version, cues = FILMS[page]
@@ -162,12 +193,14 @@ def render():
             current = ' aria-current="page"' if page == slug else ""
             nav.append(f'<a href="{PREFIX}/{slug}"{current}>{label}</a>')
         values = {**shared, "body": body, "nav": "\n      ".join(nav), "slug": page,
-                  "versionLecteur": "?v=" + version if page in FILMS else "",
+                  "versionLecteur": "?v=" + version if page in FILMS or page == "plaquettes" else "",
                   "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
                   "title": title if page == "index" else title + " — Doclia",
                   "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH."}
         if page in FILMS:
             values.update(film_values(page))
+        if page == "plaquettes":
+            values.update(brochure_values())
         if page == "index":
             # La présentation de l’accueil réutilise les médias de la démo.
             values["presentation"] = compose(shared["presentation"], {**values, **film_values("demo")})
