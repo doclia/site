@@ -14,6 +14,8 @@ ELEVE = "https://doclia.app/register/eleve"
 AESH = "https://doclia.app/register/aesh"
 ROUTES = {SCOPE + ("" if p.stem == "index" else "/" + p.stem)
           for p in (SITE / "preview_new").glob("*.html")}
+ESSAIS = ("7 jours sans carte", "30 jours avec carte")
+LIGNE_SOLO = "7 jours sans carte, ou 30 jours avec carte · Solo 48 €/an"
 TUTOIEMENT = re.compile(r"\b(?:tu|toi|te|tes|ta|ton|choisis|repère|essaie|prends|relis)\b|\bt[’']\w+", re.I)
 
 
@@ -21,6 +23,13 @@ def check_copy(page, path):
     """Inclure les réponses repliées et les onglets qui ne sont pas sélectionnés."""
     expect(page.locator(".stars,.marks,.i-star,.i-spark")).to_have_count(0)
     assert not re.search("[★☆✦✧✨⭐]", page.locator("body").text_content()), path
+    # Examiner aussi les questions repliées et la fiche imprimable.
+    if path.removeprefix(SCOPE) in ("", "/eleves", "/familles", "/fiche-famille", "/essai", "/tarifs"):
+        text = " ".join(page.locator("main").text_content().split())
+        offers = re.findall(r"\b(?:7|30) jours (?:avec|sans) carte", text)
+        assert offers and offers == list(ESSAIS) * (len(offers) // 2), (path, offers)
+        if path != SCOPE + "/tarifs":
+            assert "présélection" not in text, path
     selector = "header,footer"
     if path == SCOPE:
         selector += ",main > :not(.intro)"
@@ -98,7 +107,7 @@ def check_flow(page, touch):
         activate(".top .brand")
     expect(page.locator(".hero .btn").first).to_have_text("Essayer gratuitement")
     expect(page.locator(".hero .btn").first).to_have_attribute("href", ELEVE)
-    expect(page.locator(".hero .reassure")).to_have_text("7 jours sans carte, ou 30 jours avec carte · Solo 48 €/an")
+    expect(page.locator(".hero .reassure")).to_have_text(LIGNE_SOLO)
     trials = re.compile("7 jours sans carte.*30 jours avec carte.*sauf résiliation")
     expect(page.locator(".plan-trials")).to_contain_text(trials)
     expect(page.locator(".aesh-banner")).to_contain_text("Essayez avec Marie")
@@ -191,7 +200,12 @@ def check_flow(page, touch):
         cue = int(chapter.get_attribute("data-cue"))
         assert chapter.get_attribute("href").endswith(f"#t={cue}")
         expect(chapter.locator("span")).to_have_text(f"{cue // 60}:{cue % 60:02}")
+    page.goto(root + "/eleves")
+    expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
     page.goto(root + "/tarifs")
+    expect(page.locator("#essais summary").first).to_have_text(ESSAIS[0])
+    expect(page.locator("#essais summary").nth(1)).to_have_text(ESSAIS[1])
+    expect(page.locator("#essais details").nth(1)).to_contain_text("présélectionnée à l’inscription")
     expect(page.locator(".plan-trials")).to_contain_text(trials)
     expect(page.locator(f'.plan .btn[href="{ELEVE}"]')).to_have_count(2)
     faq = page.locator("details").filter(has_text="Et si je suis AESH")
@@ -208,23 +222,30 @@ def check_flow(page, touch):
     page.goto(root + "/familles")
     expect(page.locator("main .btn").first).to_have_attribute("href", ELEVE)
     expect(page.locator("#courriel a[href$='/register/parent']")).to_have_count(1)
-    page.goto(root + "/etablissements#contact")
-    form = page.locator("form")
-    for item in form.locator("input[required]").all():
-        item.fill("test@example.invalid" if item.get_attribute("type") == "email" else "exemple")
-    for select in form.locator("select").all():
-        select.select_option(index=1)
-    assert form.evaluate("el => Array.from(new FormData(el)).length") == 0
-    activate('form [type="submit"]')
-    page.wait_for_url("**/demande-envoyee*")
-    assert urlsplit(page.url).query == ""
+    family = page.locator("#commencer article").nth(1).locator("p")
+    expect(family).to_contain_text(trials)
+    choice = family.inner_text()
+    activate('a[href$="/fiche-famille"]')
+    expect(page.locator(".guide li").nth(1)).to_contain_text(choice)
+    page.goto(root + "/etablissements")
+    expect(page.locator("form,input,select,textarea")).to_have_count(0)
+    expect(page.locator("[data-print]")).to_be_visible()
+    activate('.secondary-hero a[href="#contact"]')
+    expect(page).to_have_url(root + "/etablissements#contact")
+    phone = page.locator('#contact a[href="tel:+33685166233"]')
+    email = page.locator('#contact a[href="mailto:contact@doclia.fr"]')
+    expect(phone).to_contain_text("06 85 16 62 33")
+    expect(email).to_contain_text("contact@doclia.fr")
+    for link in (phone, email):
+        expect(link).to_be_in_viewport(ratio=1)
+        assert link.bounding_box()["height"] >= 44
     page.goto(root + "/inscription-confirmee")
     page.get_by_role("checkbox").first.check()
     activate('form [type="submit"]')
     page.wait_for_url("**/reponse-enregistree*")
     assert urlsplit(page.url).query == ""
     assert page.evaluate("!localStorage.length && !sessionStorage.length && !document.cookie")
-    print("Menu, onglets, zoom, démo, essais et formulaires locaux OK", page.viewport_size["width"])
+    print("Menu, onglets, zoom, démo, essais, contact et questionnaire local OK", page.viewport_size["width"])
 
 
 def check_large_text(browser):
@@ -272,6 +293,9 @@ def check_no_script(browser):
     expect(page.locator("#video noscript video")).to_have_attribute("poster", SCOPE + "/media/avec-marie-paysage.webp")
     expect(page.locator('#marie [href="#video"]')).to_be_visible()
     expect(page.locator('.chapters a[href*="avec-marie-paysage.mp4#t="]')).to_have_count(4)
+    page.goto(BASE + SCOPE + "/etablissements")
+    expect(page.locator('#contact a[href^="tel:"]')).to_be_visible()
+    expect(page.locator('#contact a[href^="mailto:"]')).to_be_visible()
     page.goto(BASE + SCOPE + "/essai")
     expect(page.locator(".signup .btn:visible")).to_have_count(2)
     page.context.close()

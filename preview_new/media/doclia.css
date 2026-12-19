@@ -113,7 +113,7 @@ summary::marker { content:"" }
 .hero .actions { margin-top:30px; gap:14px }
 .reassure { display:flex; gap:7px; font-size:.86rem; line-height:1.55; margin-top:17px; align-items:flex-start; color:#4e687b; letter-spacing:-.007em }
 .reassure .icon { color:var(--sea); margin-top:1px }
-.hero .reassure b,.hero .reassure span span { display:inline-block }
+.reassure b,.reassure span span { display:inline-block; max-width:100% }
 .dot { margin-inline:3px }
 .hero-art { position:relative; isolation:isolate; aspect-ratio:1.26 }
 .grid-paper { position:absolute; z-index:-2; inset:-21% -22% -21% -16%; background-image:linear-gradient(to right,#71bbb928 1px, transparent 1px),linear-gradient(to bottom,#71bbb928 1px, transparent 1px); background-size:28px 28px; transform:rotate(-7deg); mask-image:radial-gradient(ellipse,#000 35%,transparent 72%) }
@@ -439,29 +439,26 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
 @media (orientation:portrait) {
   .film-marie noscript video { max-width:40.5svh; aspect-ratio:9/16; background:var(--mint) }
 }
-.transcript { margin-top:24px; font-size:.95rem }
-.transcript summary { color:var(--deep); font-weight:650; display:flex; align-items:center; gap:10px; min-height:48px }
-.transcript[open] .icon { transform:rotate(180deg) }
-.transcript p { margin-top:10px }
 .story-grid { display:grid;grid-template-columns:30% 1fr; gap:7%; max-width:1020px; margin:0 auto; align-items:center }
 .story-grid img { max-width:100%;border-radius:8% 30% 9% 12%; box-shadow:8px 8px 0 var(--aqua) }
 .story-grid img+p { margin:22px 0 0 6px; font-size:.96rem }
 .story-grid blockquote { font-size:clamp(1.15rem,1.6vw,1.45rem); line-height:1.65; letter-spacing:-.02em }
 .story__lead { font-size:1.4em; line-height:1.28; font-weight:730; margin-bottom:24px; color:var(--ink); letter-spacing:-.035em }
-.p-etablissements #contact { align-items:start }
-.contact__voies { margin:24px 0 0; padding:0; list-style:none }
-.contact__voies li { margin-top:14px }
+/* Le numéro et le courriel sont aussi les liens de contact sur téléphone. */
 .note { font-size:.94rem;color:#486278 }
-.form-panel { border-radius:30px; background:var(--wash); padding:clamp(24px,3.8vw,52px) }
-.form-panel .note { margin-block:14px 26px }
-.form-panel label { font-size:.95rem; color:var(--ink);display:block; margin-top:16px; font-weight:625 }
-.form-panel :is(input,textarea,select) { width:100%; display:block; min-height:50px; border:1px solid #869ea9; border-radius:10px; padding:10px 12px; margin-top:6px; background:white; font-size:1rem; font-weight:450 }
-.form-panel .transcript { margin:14px 0 24px }
-.form-panel button { width:100% }
+.contact-panel { background:var(--wash); border-radius:28px; padding:10px clamp(20px,3vw,40px) 25px }
+.contact__voies { margin:0; padding:0; list-style:none }
+.contact__voies li+li { border-top:1px solid #cce3de }
+.contact__voies a { display:flex; align-items:center; gap:16px; padding:18px 0; color:var(--deep); text-decoration:none; font-size:.96rem; font-weight:600 }
+.contact__voies .icon { width:46px; height:46px; padding:11px; background:white; border-radius:50% }
+.contact__voies strong { display:block; font-size:clamp(1.13rem,1.71vw,1.5rem); letter-spacing:-.02em; text-decoration:underline; text-decoration-thickness:1px; text-underline-offset:.2em }
+.contact__voies a:is(:hover,:focus-visible) strong { color:var(--deep); text-decoration-thickness:2px }
+.contact-panel .note { margin-top:8px; line-height:1.55 }
 .chooser,.workshop { padding-bottom:var(--space) }
 .signup h2 { font-size:clamp(1.55rem,2.1vw,1.94rem); text-wrap:pretty }
 .signup p:not(.plan-kicker) { margin-top:16px }
 .signup p:last-of-type { margin-bottom:28px }
+.signup b { display:inline-block; max-width:100% }
 .more { font-size:.96rem }
 .legal { width:min(812px,100% - var(--gutter)*2); margin:0 auto;padding-block:var(--space); line-height:1.72 }
 .legal h1 { font-size:clamp(2.2rem,4.2vw,3.55rem); margin-bottom:26px; text-align:left }
@@ -500,7 +497,6 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .story-grid>div { display:flex;align-items:center; gap:20px }
   .story-grid img { width:34%; max-width:150px }
   .story-grid img+p { margin-top:0 }
-  .form-panel .btn { font-size:.94rem; padding-inline:16px }
   .quick a { padding-inline:15px; font-size:.94rem }
   .p-eleves .split>.copy,.p-eleves .split .copy { order:-1 }
   .legal table { display:block; overflow-x:auto }
@@ -593,8 +589,9 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .marked { white-space:normal }
   .workshop h1,.chooser h1,.tall h1,.secondary-hero h1,.story h1,.legal h1,h1 { font-size:min(1.7rem,12vw) }
   .copy h2,.heading h2,.guide h2,.compare h2,.splash h2 { font-size:min(1.5rem,10vw) }
-  .splash,.plan,.form-panel { padding:24px 16px }
-  .btn,.form-panel .btn { max-width:100%; padding-inline:12px; border-radius:20px }
+  .splash,.plan { padding:24px 16px }
+  .contact__voies .icon { display:none }
+  .btn { max-width:100%; padding-inline:12px; border-radius:20px }
   .btn .i-arrow,.plan .btn .icon { display:none }
   .foot-grid .foot-brand { flex-wrap:wrap }
 }
@@ -620,7 +617,7 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .top .bar { min-height:0; justify-content:space-between; padding-bottom:12pt }
   .bar:after { content:"doclia.fr"; color:var(--ink); font-size:13pt; font-weight:650 }
   .top .brand { width:94pt; min-height:0 }
-  .top :is(nav,.account,details),.bottom,.actions,.form-panel,.underline,.plane,.skip { display:none }
+  .top :is(nav,.account,details),.bottom,.actions,.underline,.plane,.skip { display:none }
   .family-sheet,.p-etablissements :is(.section,.secondary-hero) { padding:18pt 0 0 }
   .heading { margin:0 auto 15pt }
   .audience,.secondary-hero .copy>.audience { padding:0; margin-bottom:8pt; font-size:11pt }
@@ -634,6 +631,7 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .guide { margin:18pt auto 0 }
   .guide ol { margin:10pt 0 14pt }
   .guide li+li { margin-top:9pt }
+  .p-etablissements .tone { margin-top:23pt; padding:16pt 13pt; border-radius:15pt }
   .p-etablissements .trio { grid-template-columns:repeat(3,1fr); gap:16pt }
   .p-etablissements .trio article:not(:first-child) { padding:0; border:0 }
   .p-etablissements .trio h3 { font-size:13pt; margin:10pt 0 6pt }
@@ -641,6 +639,11 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .p-etablissements #contact { display:block }
   .p-etablissements #contact .copy { max-width:none }
   .p-etablissements .overline { margin-bottom:6pt }
-  .contact__voies { margin:10pt 0 0 }
-  .contact__voies li { margin:4pt 0 }
+  .contact-panel { background:none; padding:0 }
+  .contact__voies { margin-top:9pt; display:flex; gap:24pt }
+  .contact__voies li+li { border:0 }
+  .contact__voies a { padding:0; font-size:11pt }
+  .contact__voies .icon { display:none }
+  .contact__voies strong { font-size:12pt; text-decoration:none }
+  .contact-panel .note { margin-top:6pt; font-size:10pt }
 }

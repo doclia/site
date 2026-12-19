@@ -30,11 +30,11 @@ TITLES = {
 ORIGINALS = ["support", "mentions-legales", "confidentialite", "conditions", "conditions-de-vente"]
 # Le texte des pages contractuelles reste celui du site de référence.
 STATES = ["404", "confirmer", "merci", "inscription-confirmee", "lien-expire", "erreur",
-          "reponse-enregistree", "demande-envoyee", "demande-erreur"]
+          "reponse-enregistree"]
 PATHS = {
     "print": "M6 9V3h12v6M6 18H3V9h18v9h-3M6 14h12v7H6zM17 11.5h1",
     "arrow": "M4 12h16m-7-7 7 7-7 7", "external": "M5 19 19 5M6 5h13v13",
-    "down": "m6 9 6 6 6-6",
+    "phone": "M22 17v3a2 2 0 0 1-2.2 2A20 20 0 0 1 2 4.2 2 2 0 0 1 4 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 10a16 16 0 0 0 6 6l1.3-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2z",
     "close": "m5 5 14 14m0-14L5 19", "menu": "M3 5.5h18M3 12h18M3 18.5h18",
     "play": "M9 7.8v8.4L16 12z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0",
     "cap": "m1.5 9 10.5-5L22.5 9 12 14zm4 2v5q6.5 6 13 0v-5m3.7-1v6",
@@ -86,11 +86,15 @@ def render():
     social = "".join(re.findall(r'<a class="reseau".*?</a>', read("index.html", SITE)))
     if not social:
         raise ValueError("Liens sociaux manquants")
+    # Les coordonnées de la page publique restent la source de référence.
+    contact = extract("etablissements", r'<ul class="contact__voies">(.*?)</ul>')
+    phone, = re.findall(r'<a href="(tel:[^"]+)">([^<]+)</a>', contact)
+    email, = re.findall(r'<a href="(mailto:[^"]+)">([^<]+)</a>', contact)
     shared = {
         "social": social,
         "story": extract("index", r'<figure class="story">.*?<blockquote>(.*?)</blockquote>'),
-        # Garder le téléphone et le courriel. La présentation de l’aperçu s’imprime localement.
-        "contact": re.sub(r'<li><a href="/docs/.*?</li>', '', extract("etablissements", r'(<ul class="contact__voies">.*?</ul>)'), flags=re.S),
+        "telUrl": phone[0], "telephone": phone[1],
+        "mailUrl": email[0], "courriel": email[1],
     }
     for part in SOURCE.glob("*.part.html"):
         shared[part.name.split(".")[0]] = read(part.name)
@@ -135,8 +139,6 @@ def state(page):
         return read("question.part.html")
     labels = {
         "404": ("Page introuvable", "Ce lien ne mène à aucune page de Doclia.", "", "Retour à l’accueil"),
-        "demande-envoyee": ("Voici la confirmation de rappel.", "Cette demande est un exemple. Aucune coordonnée n’a été transmise et aucun rappel n’est prévu.", "/etablissements", "Retour aux établissements"),
-        "demande-erreur": ("La demande n’a pas abouti.", "Vérifiez les champs ou choisissez de nous écrire directement.", "/etablissements#contact", "Revenir au formulaire"),
         "lien-expire": ("Ce lien a expiré.", "Vous pouvez créer un compte élève ou AESH depuis la page d’inscription.", INSCRIPTION, "Ouvrir l’inscription {{i:external}}"),
         "erreur": ("L’inscription n’a pas abouti.", "Réessayez depuis la page d’inscription. Vous pouvez aussi contacter notre équipe.", INSCRIPTION, "Recommencer {{i:external}}"),
         "merci": ("Vérifiez votre messagerie.", "Pour confirmer une adresse, ouvrez le lien du courriel reçu. Pensez à vérifier le dossier des indésirables.", "/confirmer", "Voir l’étape de confirmation"),

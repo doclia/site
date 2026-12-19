@@ -15,28 +15,16 @@
     <article><span class="number">3</span><h3>Respecter chaque espace</h3><p>Les cours et le journal de bord ne sont pas consultables par l’établissement. <a href="/preview_new/confidentialite">Lire les engagements de Doclia.</a></p></article>
   </div>
 </div></section>
-<section class="section wrap split" id="contact">
+<section class="section wrap split" id="contact" aria-labelledby="titre-contact">
   <div class="copy">
-    <p class="overline">Votre projet</p><h2>Parlons de votre établissement.</h2>
-    <p>Une question sur les possibilités d’équipement ou sur les tarifs ? Contactez Doclia pour confirmer les conditions adaptées à votre situation.</p>
-    {{contact}}
+    <p class="overline">Votre projet</p><h2 id="titre-contact">Parlons de votre établissement.</h2>
+    <p>Vous souhaitez équiper plusieurs élèves ? Contactez Doclia par téléphone ou par courriel pour discuter de vos besoins et des tarifs.</p>
   </div>
-  <div class="form-panel">
-    <h3>Être rappelé</h3>
-    <p class="note">Aperçu du formulaire. Utilisez des exemples. Aucun renseignement ne sera transmis.</p>
-    <form action="/preview_new/demande-envoyee" autocomplete="off">
-      <label>Établissement et ville<input required type="text" maxlength="160" placeholder="Nom et commune"></label>
-      <label>Fonction<select required><option value="">Choisir une fonction</option><option>Chef d’établissement</option><option>Adjoint</option><option>Pilote de PIAL</option><option>Enseignant référent</option><option>Autre</option></select></label>
-      <label>Nom<input type="text" maxlength="120" required></label>
-      <label>Courriel professionnel<input type="email" placeholder="exemple@exemple.fr" required></label>
-      <label>Téléphone<input type="tel" required maxlength="24"></label>
-      <label>Créneau préféré<select required><option value="">Choisir un créneau</option><option>Matin</option><option>Après-midi</option><option>Fin de journée</option></select></label>
-      <details class="transcript"><summary>Précisions facultatives {{i:down}}</summary>
-        <label>Nombre d’élèves accompagnés<input type="number" min="1"></label>
-        <label>Message<textarea rows="3" maxlength="900" aria-describedby="discretion"></textarea></label>
-        <p id="discretion">Ne donnez aucune information sur un élève.</p>
-      </details>
-      <button type="submit" class="btn">Voir la confirmation {{i:arrow}}</button>
-    </form>
+  <div class="contact-panel">
+    <ul class="contact__voies">
+      <li><a href="{{telUrl}}">{{i:phone}} <span>Nous appeler<strong>{{telephone}}</strong></span></a></li>
+      <li><a href="{{mailUrl}}">{{i:mail}} <span>Nous écrire<strong>{{courriel}}</strong></span></a></li>
+    </ul>
+    <p class="note">Merci de ne communiquer aucune information personnelle sur les élèves.</p>
   </div>
 </section>
