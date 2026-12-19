@@ -136,8 +136,12 @@
     film.parentElement.classList.add(source.media ? 'portrait' : 'paysage');
     film.poster = source.dataset.poster;
     film.src = source.getAttribute('src');
+    const link = film.parentElement.querySelector('.doclia-inscription');
+    if (link) prepareRegistration(film, link);
   }
 
+  const template = document.querySelector('template.lecteur-source');
+  if (template) template.replaceWith(template.content);
   const film = document.getElementById('lecteur');
   const presentation = document.querySelector('[data-presentation]');
   if (presentation && typeof HTMLDialogElement === 'function') {
@@ -212,5 +216,30 @@
         if (!keepPaused) film.play().catch(() => film.focus());
       });
     });
+  }
+
+  // Le carton final est intégré à l’image. Ce lien appartient à la page
+  // et fonctionne aussi dans le lecteur ouvert depuis l’accueil.
+  function prepareRegistration(video, link) {
+    if (!video.dataset.film.endsWith('/decouvrir')) return;
+    let frame;
+    function sync() {
+      cancelAnimationFrame(frame);
+      const ready = video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA &&
+        !video.error && !video.seeking && Math.abs(video.duration - 158.56) < 0.1;
+      const active = ready && video.currentTime >= 150.8;
+      if (!active && document.activeElement === link) video.focus({preventScroll: true});
+      if (link.hidden === active) link.hidden = !active;
+      // timeupdate peut espacer deux notifications de plusieurs images.
+      if (ready && !active && !video.paused && video.currentTime >= 149.8) {
+        frame = requestAnimationFrame(sync);
+      }
+    }
+    for (const name of ['loadedmetadata', 'loadeddata', 'resize', 'timeupdate', 'play',
+                        'playing', 'pause', 'seeking', 'seeked', 'ended', 'emptied', 'error']) {
+      video.addEventListener(name, sync);
+    }
+    link.addEventListener('click', () => video.pause());
+    sync();
   }
 })();

@@ -11,8 +11,8 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/icons/favicon-192.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/preview_new/media/doclia.css">
-  <script src="/preview_new/media/doclia.js" defer></script>
+  <link rel="stylesheet" href="/preview_new/media/doclia.css?v=3d520c8b9ac6">
+  <script src="/preview_new/media/doclia.js?v=3d520c8b9ac6" defer></script>
 </head>
 <body class="p-index">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -115,17 +115,22 @@
       <p id="film-description">Sur la feuille, un mot est barré. Dans Doclia, l’élève peut corriger son cours sur Victor Hugo et le retrouver dans son classeur de français.</p>
     </div>
     <div class="film-player">
-      <noscript>
+      <template class="lecteur-source"><video id="lecteur" data-film="/preview_new/media/le-scan" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Le scan, de la feuille au classeur de français" aria-describedby="film-description">
+  <source media="(orientation: portrait)" src="/preview_new/media/le-scan-portrait.mp4" data-poster="/preview_new/media/le-scan-portrait.webp" type="video/mp4">
+<source src="/preview_new/media/le-scan-paysage.mp4" data-poster="/preview_new/media/le-scan-paysage.webp" type="video/mp4">
+<track src="/preview_new/media/le-scan.fr.vtt" kind="captions" srclang="fr" label="Français">
+</video></template>
+<noscript>
   <picture>
     <source media="(orientation: portrait)" srcset="/preview_new/media/le-scan-portrait.webp">
     <img src="/preview_new/media/le-scan-paysage.webp" alt="">
   </picture>
-</noscript>
-<video id="lecteur" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Le scan, de la feuille au classeur de français" aria-describedby="film-description">
+  <video id="lecteur" data-film="/preview_new/media/le-scan" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Le scan, de la feuille au classeur de français" aria-describedby="film-description">
   <source media="(orientation: portrait)" src="/preview_new/media/le-scan-portrait.mp4" data-poster="/preview_new/media/le-scan-portrait.webp" type="video/mp4">
 <source src="/preview_new/media/le-scan-paysage.mp4" data-poster="/preview_new/media/le-scan-paysage.webp" type="video/mp4">
 <track src="/preview_new/media/le-scan.fr.vtt" kind="captions" srclang="fr" label="Français">
 </video>
+</noscript>
       <button type="button" class="btn scan-play" aria-controls="lecteur" hidden><svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.8v8.4L16 12z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg> <span>Voir le scan en 15 secondes</span></button>
     </div>
     <div class="film-links"><a class="text-link" href="/preview_new/media/le-scan.fr.txt"><svg class="icon i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2zM13 2v6h6M9 12h6m-6 4h4"/></svg> Lire la transcription</a></div>
@@ -222,12 +227,13 @@
       <h2 id="titre-presentation">Découvrir Doclia</h2>
       <button type="button" class="text-link">Fermer <svg class="icon i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14m0-14L5 19"/></svg></button>
     </div>
-    <div class="film-player">
-      <video controls playsinline preload="none" aria-label="Découvrir Doclia, l’espace de travail de l’élève">
+    <div class="film-player doclia-fin">
+      <video data-film="/preview_new/media/decouvrir" controls playsinline preload="none" aria-label="Découvrir Doclia, l’espace de travail de l’élève">
         <source media="(orientation: portrait)" src="/preview_new/media/decouvrir-portrait.mp4" data-poster="/preview_new/media/decouvrir-portrait.webp" type="video/mp4">
 <source src="/preview_new/media/decouvrir-paysage.mp4" data-poster="/preview_new/media/decouvrir-paysage.webp" type="video/mp4">
 <track src="/preview_new/media/decouvrir.fr.vtt" kind="captions" srclang="fr" label="Français">
       </video>
+      <a class="doclia-inscription" href="https://doclia.app/register" hidden aria-label="Découvrir Doclia et choisir son profil"></a>
     </div>
     <div class="presentation-bar">
       <a class="text-link" href="/preview_new/media/decouvrir.fr.txt"><svg class="icon i-doc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4q0-2 2-2h7l5 5v13q0 2-2 2H7q-2 0-2-2zM13 2v6h6M9 12h6m-6 4h4"/></svg> Lire la transcription</a>

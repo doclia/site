@@ -687,3 +687,81 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
   .contact__voies strong { font-size:12pt; text-decoration:none }
   .contact-panel .note { margin-top:6pt; font-size:10pt }
 }
+
+/* Le lien du carton final suit le cadrage du film, même après rotation. */
+.doclia-fin { container-type:inline-size }
+.doclia-fin:is(.paysage,.portrait) { aspect-ratio:auto; background:#102840 }
+.doclia-fin > video { position:relative; height:auto; aspect-ratio:16/9; object-fit:contain; object-position:center top }
+.doclia-fin.portrait > video { aspect-ratio:9/16 }
+.doclia-fin > video:fullscreen { object-position:center }
+.doclia-fin .doclia-inscription:not([hidden]) {
+  display:block;
+  position:absolute;
+  z-index:2;
+  left:34.42708%;
+  top:56.48148%;
+  width:31.14583%;
+  height:13.33333%;
+  min-height:0;
+  border-radius:8% / 34%;
+  margin:0;
+  padding:0;
+  cursor:pointer;
+  touch-action:manipulation;
+}
+.doclia-fin.portrait .doclia-inscription:not([hidden]) {
+  left:14.72222%;top:50.78125%;width:69.07407%;height:8.95833%;
+}
+/* Laisser la zone des commandes sous le crédit, même si les commandes apparaissent. */
+@supports (width:1cqw) {
+  .doclia-fin > video:not([hidden]):not(:fullscreen) {
+    height:calc(56.25cqw + clamp(0px, 97px - 8.7cqw, 78px));
+  }
+  .doclia-fin.portrait > video:not([hidden]):not(:fullscreen) {
+    height:calc(177.77778cqw + clamp(0px, 97px - 30cqw, 78px));
+  }
+  .doclia-fin .doclia-inscription:not([hidden]) {top:31.77083cqw; height:7.5cqw}
+  .doclia-fin.portrait .doclia-inscription:not([hidden]) {top:90.27778cqw; height:15.92593cqw}
+  /* Même réserve sous le film dans la fenêtre. La hauteur inclut les
+     commandes, en plus des deux rangées de liens de 66 px. */
+  .presentation .doclia-fin {
+    --disponible:calc(96dvh - 132px);
+    max-width:min(calc(var(--disponible) * 16 / 9), calc((var(--disponible) - 97px) / .4755));
+  }
+  .presentation .doclia-fin.portrait {
+    max-width:min(calc(var(--disponible) * 9 / 16), calc((var(--disponible) - 97px) / 1.47778));
+  }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .presentation[open] {
+    display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 12px;
+    grid-template-areas:"media media" "actions close"; padding:0 10px;
+  }
+  .presentation:has(.portrait) { width:min(94vw,410px) }
+  .presentation .doclia-fin { --disponible:calc(96dvh - 66px) }
+  .presentation .presentation-bar { padding-inline:0; gap:6px }
+  .presentation-bar:first-child { grid-area:close }
+  .presentation-bar:last-child { grid-area:actions }
+  .presentation-bar h2 { display:none }
+  .presentation .btn,.presentation .text-link { font-size:.875rem; gap:5px }
+  .presentation .btn { padding-inline:10px }
+  .film .doclia-fin.paysage { max-width:max(240px,calc((100svh - var(--header) - 123px) / .4755)) }
+}
+.doclia-fin .doclia-inscription:is(:focus-visible,:hover) {
+  outline:3px solid white;
+  outline-offset:2px;
+  box-shadow:0 0 0 7px #193e62;
+}
+/* L’adresse et le QR partagent le même lien accessible et la même destination. */
+.doclia-fin .doclia-inscription::after {
+  content:"";position:absolute;left:-3.84615%;top:121.52778%;width:107.69231%;height:73.61111%;
+}
+.doclia-fin.portrait .doclia-inscription::after {
+  left:-0.93834%;top:122.09302%;width:104.02145%;height:75%;
+}
+.doclia-fin:not(.portrait) .doclia-inscription::before {
+  content:"";position:absolute;left:123.82943%;top:12.15278%;width:37.62542%;height:156.25%;
+}
+@media (forced-colors:active) {
+  .doclia-fin .doclia-inscription:not([hidden]) {outline:3px solid LinkText}
+}

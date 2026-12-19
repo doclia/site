@@ -11,8 +11,8 @@
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/assets/icons/favicon-192.png">
   <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="/preview_new/media/doclia.css">
-  <script src="/preview_new/media/doclia.js" defer></script>
+  <link rel="stylesheet" href="/preview_new/media/doclia.css?v=3d520c8b9ac6">
+  <script src="/preview_new/media/doclia.js?v=3d520c8b9ac6" defer></script>
 </head>
 <body class="p-aesh">
 <a class="skip" href="#contenu">Aller au contenu</a>
@@ -75,17 +75,22 @@
     <h2>Une session avec Marie.</h2>
     <p id="film-description">Ouvrez le cours « Son et fréquences » et ajoutez une note au journal de bord. Quand vous terminez la session, vos ajouts sont effacés.</p>
   </div>
-  <div class="film-player"><noscript>
+  <div class="film-player"><template class="lecteur-source"><video id="lecteur" data-film="/preview_new/media/avec-marie" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Découvrir Doclia avec Marie" aria-describedby="film-description">
+  <source media="(orientation: portrait)" src="/preview_new/media/avec-marie-portrait.mp4?v=20261219" data-poster="/preview_new/media/avec-marie-portrait.webp?v=20261219" type="video/mp4">
+<source src="/preview_new/media/avec-marie-paysage.mp4?v=20261219" data-poster="/preview_new/media/avec-marie-paysage.webp?v=20261219" type="video/mp4">
+<track src="/preview_new/media/avec-marie.fr.vtt?v=20261219" kind="captions" srclang="fr" label="Français">
+</video></template>
+<noscript>
   <picture>
     <source media="(orientation: portrait)" srcset="/preview_new/media/avec-marie-portrait.webp?v=20261219">
     <img src="/preview_new/media/avec-marie-paysage.webp?v=20261219" alt="">
   </picture>
-</noscript>
-<video id="lecteur" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Découvrir Doclia avec Marie" aria-describedby="film-description">
+  <video id="lecteur" data-film="/preview_new/media/avec-marie" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="Découvrir Doclia avec Marie" aria-describedby="film-description">
   <source media="(orientation: portrait)" src="/preview_new/media/avec-marie-portrait.mp4?v=20261219" data-poster="/preview_new/media/avec-marie-portrait.webp?v=20261219" type="video/mp4">
 <source src="/preview_new/media/avec-marie-paysage.mp4?v=20261219" data-poster="/preview_new/media/avec-marie-paysage.webp?v=20261219" type="video/mp4">
 <track src="/preview_new/media/avec-marie.fr.vtt?v=20261219" kind="captions" srclang="fr" label="Français">
-</video></div>
+</video>
+</noscript></div>
   <div class="film-links">
   <nav class="chapters" aria-label="Chapitres du film">
     <a href="/preview_new/media/avec-marie-paysage.mp4?v=20261219#t=0" data-cue="0"><span>0:00</span> Démarrer avec Marie <svg class="icon i-play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7.8v8.4L16 12z M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0"/></svg></a>

@@ -123,6 +123,42 @@ MARIE = [("0", "0:00"), ("6", "0:06"), ("10.88", "0:11"), ("15.52", "0:16")]
 DECOUVRIR = [("59.8", "1:00"), ("89.6", "1:30"), ("107.32", "1:47"), ("120.24", "2:00")]
 
 
+def check_end_card(page, touch):
+    """Les coordonnées proviennent des deux images de fin du film de 158,56 s."""
+    player = page.locator(".doclia-fin video")
+    link = page.locator(".doclia-inscription")
+    expect(link).to_have_attribute("href", CHOIX)
+    expect(link).to_be_hidden()
+    if not player.evaluate("""v => !!v.canPlayType('video/mp4; codecs="avc1.640028,mp4a.40.2"')"""):
+        return
+    if page.locator(".workshop").count():
+        page.locator(".workshop [data-cue]").click()
+    page.wait_for_function("() => document.querySelector('.doclia-fin video').readyState >= 2")
+    for instant in (150.76, 150.8, 154):
+        player.evaluate("(v, t) => { v.pause(); v.currentTime = t; }", instant)
+        page.wait_for_function("""t => {
+          const v = document.querySelector('.doclia-fin video');
+          return !v.seeking && v.readyState >= 2 && Math.abs(v.currentTime - t) < .02;
+        }""", arg=instant)
+        assert link.is_visible() == (instant >= 150.8), instant
+    player.evaluate("v => v.scrollIntoView({block:'center', behavior:'instant'})")
+    assert player.evaluate("""v => {
+      const {x,y,width} = v.getBoundingClientRect(), k = width / v.videoWidth;
+      const points = v.videoHeight > v.videoWidth ?
+        [[532,1061],[540,1236]] : [[960,682],[960,832],[1514,740]];
+      return points.every(([u,t]) => document.elementFromPoint(x+u*k, y+t*k)?.matches('.doclia-inscription'));
+    }""")
+    player.evaluate("v => { v.muted = true; v.currentTime = 158.16; return v.play(); }")
+    page.wait_for_function("() => document.querySelector('.doclia-fin video').ended")
+    expect(link).to_be_visible()
+    link.tap(trial=True) if touch else link.click(trial=True)
+    if page.locator(".chapters").count():
+        page.locator('.chapters [data-cue="89.6"]').click()
+    else:
+        player.evaluate("v => v.play()")
+    expect(link).to_be_hidden()
+
+
 def check_video_targets(browser):
     """Les éléments décoratifs ne doivent pas bloquer le clic avec le texte agrandi."""
     for width, height in ((568, 320), (1061, 740)):
@@ -184,8 +220,7 @@ def check_flow(page, touch):
     expect(dialog.locator(".btn")).to_have_attribute("href", CHOIX)
     expect(dialog.locator('a[href$="decouvrir.fr.txt"]')).to_be_visible()
     expect(page.locator("#lecteur")).to_have_js_property("paused", True)
-    if page.evaluate("""() => !!document.querySelector('video').canPlayType('video/mp4; codecs="avc1.640028,mp4a.40.2"')"""):
-        page.wait_for_function("() => document.querySelector('dialog video').currentTime > 0")
+    check_end_card(page, touch)
     if touch:
         dialog.get_by_role("button", name="Fermer").tap()
     else:
@@ -267,6 +302,7 @@ def check_flow(page, touch):
     cta = page.locator("#video").get_by_role("link", name="Découvrir", exact=True)
     expect(cta).to_be_visible()
     expect(cta).to_have_attribute("href", CHOIX)
+    check_end_card(page, touch)
     page.goto(root + "/eleves")
     expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
     page.goto(root + "/tarifs")
@@ -350,6 +386,8 @@ def check_no_script(browser):
     page.locator(".hero [data-presentation]").click()
     expect(page).to_have_url(BASE + SCOPE + "/demo#video")
     expect(page.locator("#video h2")).to_be_in_viewport()
+    expect(page.locator("#video .btn")).to_have_attribute("href", CHOIX)
+    expect(page.locator(".doclia-inscription")).to_be_hidden()
     page.goto(BASE + SCOPE)
     page.locator(".mobile-nav summary").click()
     expect(page.locator(".tour-panels .panel:visible")).to_have_count(3)

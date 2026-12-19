@@ -1,6 +1,7 @@
 """Produit les pages statiques de /preview_new. Python 3, bibliothèque standard."""
 import argparse
 import re
+from hashlib import sha256
 from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parent
@@ -129,6 +130,9 @@ def compose(doc, values):
     return doc
 
 def render():
+    # Versionner ensemble le script et les styles des pages avec lecteur.
+    media = OUT / "media"
+    version = sha256((media / "doclia.css").read_bytes() + (media / "doclia.js").read_bytes()).hexdigest()[:12]
     social = "".join(re.findall(r'<a class="reseau".*?</a>', read("index.html", SITE)))
     if not social:
         raise ValueError("Liens sociaux manquants")
@@ -158,6 +162,7 @@ def render():
             current = ' aria-current="page"' if page == slug else ""
             nav.append(f'<a href="{PREFIX}/{slug}"{current}>{label}</a>')
         values = {**shared, "body": body, "nav": "\n      ".join(nav), "slug": page,
+                  "versionLecteur": "?v=" + version if page in FILMS else "",
                   "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
                   "title": title if page == "index" else title + " — Doclia",
                   "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH."}
