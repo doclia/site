@@ -161,6 +161,7 @@ summary::marker { content:"" }
 .tour-panels .panel+.panel:not([role]) { margin-top:20px }
 .tour-panels p { margin-top:16px }
 .tour-panels .panel .zoom { justify-self:center }
+.tour-panels #retrouver .zoom { width:100% }
 .zoom { position:relative; display:block; border-radius:14px; cursor:zoom-in; overflow:hidden; background:white; box-shadow:var(--shadow); transition:transform .23s; border:1px solid #dae7ed }
 .zoom img { width:100% }
 .zoom:hover { transform:translateY(-3px) }
