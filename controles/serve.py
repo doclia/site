@@ -29,8 +29,22 @@ class H(http.server.SimpleHTTPRequestHandler):
             s.end_headers(); return
         p, f, code = s.resolve()
         body = f.read_bytes()
-        ctype = {".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg"}.get(f.suffix,"application/octet-stream")
+        ctype = {".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".vtt":"text/vtt; charset=utf-8",".txt":"text/plain; charset=utf-8",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg"}.get(f.suffix,"application/octet-stream")
+        # Le lecteur doit pouvoir atteindre un chapitre avant la fin du téléchargement.
+        interval = re.fullmatch(r"bytes=(\d+)-(\d*)", s.headers.get("Range", "")) if f.suffix == ".mp4" else None
+        if interval:
+            total = len(body)
+            start = int(interval[1])
+            end = min(int(interval[2] or total - 1), total - 1)
+            if start > end:
+                s.send_response(416)
+                s.send_header("Content-Range", f"bytes */{total}")
+                s.end_headers()
+                return
+            code, body = 206, body[start:end+1]
         s.send_response(code); s.send_header("Content-Type", ctype); s.send_header("Content-Length", str(len(body)))
+        if f.suffix == ".mp4": s.send_header("Accept-Ranges", "bytes")
+        if interval: s.send_header("Content-Range", f"bytes {start}-{end}/{total}")
         for k, v in headers_for(p, sys.argv[3] if len(sys.argv)>3 else s.headers.get("Host","").split(":")[0]).items(): s.send_header(k, v)
         s.end_headers(); s.wfile.write(body)
     do_HEAD = do_GET

@@ -107,16 +107,10 @@ def render():
         for slug, label in NAV.items():
             current = ' aria-current="page"' if page == slug else ""
             nav.append(f'<a href="{PREFIX}/{slug}"{current}>{label}</a>')
-        essai = INSCRIPTION
-        if page == "aesh":
-            essai = AESH
-        elif page in ("index", "eleves", "demo", "familles", "fiche-famille", "tarifs"):
-            essai = ELEVE
         values = {**shared, "body": body, "nav": "\n      ".join(nav), "slug": page,
-                  "essaiUrl": essai, "eleveUrl": ELEVE, "aeshUrl": AESH,
+                  "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
                   "title": title if page == "index" else title + " — Doclia",
-                  "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH.",
-                  "zoom": '<script src="/assets/js/zoom.js" defer></script>'}
+                  "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH."}
         def token(match):
             key = match.group(1)
             if key.startswith("i:"):
@@ -132,8 +126,6 @@ def render():
             doc = re.sub(r"\{\{([\w:-]+)\}\}", token, doc)
         if "{{" in doc:
             raise ValueError(f"Composant manquant dans {page}")
-        if 'class="zoom' not in doc:
-            doc = doc.replace('  ' + values["zoom"] + "\n", "")
         doc = re.sub(r"[ \t]+$", "", doc, flags=re.M)
         yield page, re.sub(r"\n{3,}", "\n\n", doc) + "\n"
 
