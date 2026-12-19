@@ -1,0 +1,67 @@
+Doclia · Tous ses cours, au même endroit
+
+Ce film est sans voix. La musique « Entrance » accompagne le bruit des feuilles, du stylo et des touches du clavier.
+
+00:00  Tous les cours de l’élève
+Doclia réunit les cours de l’élève en ligne. Des feuilles de plusieurs matières se déploient autour de son espace de travail.
+Doclia donne accès aux cours et aux outils de l’élève depuis un seul tableau de bord.
+Depuis l’accueil, l’élève peut créer ou scanner un document, ouvrir ses documents ou ses classeurs, reformuler un texte et consulter son agenda.
+
+00:12  Le menu de l’élève
+Le menu donne accès aux commandes pour créer, scanner, retrouver et classer un document.
+Après la reformulation, l’agenda et les outils, le menu donne accès au QR code AESH, au journal de bord et à la fiche de passation.
+En bas du menu, l’élève retrouve ses préférences, la corbeille, l’aide de Doclia, son profil et la commande pour se déconnecter.
+
+00:19  Un affichage qui lui convient
+Sur fond clair, l’accueil montre le menu, la barre du haut et les six raccourcis. Les liens vers le journal et la fiche de passation se trouvent sous les cartes.
+Le tableau de bord passe au bleu nuit. Le texte s’éclaircit. Toutes les commandes gardent leur place. La suite de la visite se déroule en thème clair.
+Le profil permet de régler l’affichage. Au départ, la taille du texte est réglée sur « Normale ».
+Au clic sur « Grande », les lettres du panneau grandissent. La case « Réduire les animations » permet aussi de limiter les mouvements à l’écran.
+
+00:28  Écouter, s’organiser, gérer son temps
+Avec le bouton « Écouter », Doclia lit les cours à voix haute. L’élève peut régler la vitesse de lecture.
+L’agenda permet à l’élève de retrouver ses devoirs et de repérer les prochaines échéances.
+Pour le travail de français, la liste comporte trois étapes. Lire le poème, répondre aux deux questions et relire les réponses.
+Dans « Mes outils », le minuteur propose plusieurs durées. L’élève choisit combien de temps il veut consacrer à une tâche.
+L’élève règle le minuteur sur cinq minutes pour lire le poème, puis lance le décompte.
+Trente secondes plus tard, le temps restant apparaît en haut de l’écran. L’élève peut garder ce repère sous les yeux tout en travaillant dans Doclia.
+
+00:48  À venir · le mode Révision
+Des feuilles forment un point d’interrogation. Le mode Révision est en développement. Il proposera des questionnaires à choix multiples à partir des cours de l’élève.
+
+00:54  Prendre un cours ou scanner une feuille
+L’élève peut écouter le cours pendant que son accompagnant d’élèves en situation de handicap (AESH) le saisit dans Doclia. Le cours s’intitule « Victor Hugo — Demain, dès l’aube ».
+Un cours sur papier peut également rejoindre Doclia. Un stylo souligne le titre de l’étude sur Victor Hugo.
+Le scan sécurisé se fait avec le téléphone de l’élève ou celui de son AESH. La caméra parcourt une page manuscrite de démonstration.
+
+01:06  Du manuscrit au classeur
+Un mot a été barré et réécrit. La commande « Convertir en texte modifiable » lance la reconnaissance de l’écriture.
+La ligne manuscrite reste à l’écran. Sous la feuille, le titre du cours et la matière « Français » précèdent le bouton « Créer le document (1 page) ».
+Le cours numérisé s’ouvre dans l’éditeur de texte de Doclia. Sous la barre d’outils, la page défile jusqu’à la ligne « rend l’émotion encore plus forte. » L’élève peut relire le texte et le modifier.
+Les intercalaires tournent sur les anneaux du classeur. À la place de la feuille manuscrite, le cours de français apparaît en caractères imprimés.
+
+01:20  Écrire ensemble dans le même document
+L’élève donne un code à son AESH pour travailler ensemble. Le code visible vient d’une session de démonstration terminée.
+Le titre « À deux » se déploie en relief. Le même cours de français va s’ouvrir sur les deux écrans.
+Côte à côte, l’élève et son AESH gardent chacun leur écran. Ils peuvent écrire en même temps dans un seul cours grâce à l’éditeur de texte intégré à Doclia.
+L’élève répond à une question sur le poème. Il écrit « Le poète ne décrit pas le paysage, car il pense a sa fille. » Il manque un accent sur le « a ».
+Pendant que l’élève travaille, son AESH ajoute l’accent grave depuis son écran. L’élève lit aussitôt « car il pense à sa fille » dans son cours.
+L’élève continue sur la même page. « Sa marche est lente et décidée, comme sa tristesse. »
+
+01:46  Comprendre une consigne
+Dans le champ « Texte à reformuler », la consigne apparaît mot par mot. « Relevez les indices lexicaux traduisant l’affliction du poète après la disparition de sa fille. »
+Sous le bouton « Reformuler », la question s’affiche. « Quels mots montrent que le poète est triste d’avoir perdu sa fille ? » Son AESH peut expliquer la consigne autrement. L’élève cherche lui-même la réponse dans le poème.
+
+01:59  Journal de bord et fiche de passation
+Le journal de bord permet à la famille de suivre le travail de l’élève. Ici, la note indique que les deux questions sur le poème ont été traitées.
+La fiche de passation indique au prochain AESH les méthodes qui aident l’élève. Ici, on conseille de lire la consigne en deux étapes.
+
+02:10  Retrouver le cours chez soi
+Chez lui, l’élève retrouve « Victor Hugo — Demain, dès l’aube » dans son classeur de français. La correction faite en classe apparaît dans sa réponse.
+Les documents et les classeurs de l’élève sont accessibles sur ordinateur et sur tablette.
+
+02:19  En poche
+Les cours se déploient et se glissent dans un téléphone. L’élève peut y relire le document dans le visualiseur de Doclia.
+
+02:29  Découvrir Doclia
+Le logo de Doclia apparaît en relief au son du tintement final. L’adresse doclia.fr s’affiche. Le bouton « Découvrir » ouvre l’inscription. Musique originale « Entrance » de Happy Foreigner.

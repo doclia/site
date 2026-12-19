@@ -1,0 +1,17 @@
+<template id="presentation">
+  <dialog class="presentation" aria-labelledby="titre-presentation">
+    <div class="presentation-bar">
+      <h2 id="titre-presentation">Découvrir Doclia</h2>
+      <button type="button" class="text-link">Fermer {{i:close}}</button>
+    </div>
+    <div class="film-player">
+      <video controls playsinline preload="none" aria-label="{{nomFilm}}">
+        {{sources-film}}
+      </video>
+    </div>
+    <div class="presentation-bar">
+      {{transcription}}
+      <a class="btn small" href="{{essaiUrl}}">Découvrir {{i:external}}</a>
+    </div>
+  </dialog>
+</template>

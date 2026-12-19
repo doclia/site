@@ -12,6 +12,18 @@ INSCRIPTION = "https://doclia.app/register"
 # leur propre lien. Aucun paramètre de facturation ni code construit ici.
 ELEVE = INSCRIPTION + "/eleve"
 AESH = INSCRIPTION + "/aesh"
+# Repères de lecture de la livraison vidéo. Seul l’horaire visible est arrondi.
+FILMS = {
+    "index": ("le-scan", "Le scan, de la feuille au classeur de français", "", []),
+    "aesh": ("avec-marie", "Découvrir Doclia avec Marie", "?v=20261219", [
+        (0, "Démarrer avec Marie"), (6, "Ouvrir un cours"),
+        (10.88, "Écrire dans le journal de bord"), (15.52, "Terminer la session"),
+    ]),
+    "demo": ("decouvrir", "Découvrir Doclia, l’espace de travail de l’élève", "", [
+        (59.8, "Scanner une feuille"), (89.6, "Écrire à deux"),
+        (107.32, "Reformuler une consigne"), (120.24, "Suivre le travail dans le journal de bord"),
+    ]),
+}
 NAV = {"eleves": "Élèves", "demo": "Démo", "familles": "Familles", "aesh": "AESH",
        "etablissements": "Établissements", "tarifs": "Tarifs"}
 TITLES = {
@@ -55,6 +67,23 @@ PATHS = {
 def read(name, folder=SOURCE):
     return (folder / name).read_text(encoding="utf-8").strip()
 
+def film_values(page):
+    name, title, version, cues = FILMS[page]
+    path = f"{PREFIX}/media/{name}"
+
+    def chapters(layout):
+        links = []
+        for cue, label in cues:
+            minutes, seconds = divmod(round(cue), 60)
+            url = f"{path}-{layout}.mp4{version}#t={cue}"
+            links.append(f'<a href="{url}" data-cue="{cue}"><span>{minutes}:{seconds:02}</span> '
+                         + label + ' {{i:play}}</a>')
+        return "\n      ".join(links)
+
+    return {"filmUrl": path, "nomFilm": title, "versionFilm": version,
+            "chapitres": chapters("paysage"), "chapitresPortrait": chapters("portrait"),
+            "debutScan": str(cues[0][0]) if cues else "0"}
+
 def extract(page, rx):
     """Réutilise une section existante, sans commentaires de rédaction."""
     match = re.search(rx, read(page + ".html", SITE), re.S)
@@ -81,6 +110,23 @@ def original(page):
           <a href="#abonnement">Abonnement et paiement</a>
         </nav>""")
     return content
+
+def compose(doc, values):
+    def token(match):
+        key = match.group(1)
+        if key.startswith("i:"):
+            icon = key[2:]
+            return (f'<svg class="icon i-{icon}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
+                    f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
+                    f'<path d="{PATHS[icon]}"/></svg>')
+        return values[key]
+    for _ in range(6):
+        if "{{" not in doc:
+            break
+        doc = re.sub(r"\{\{([\w:-]+)\}\}", token, doc)
+    if "{{" in doc:
+        raise ValueError(f"Composant manquant dans {values['slug']}")
+    return doc
 
 def render():
     social = "".join(re.findall(r'<a class="reseau".*?</a>', read("index.html", SITE)))
@@ -115,21 +161,12 @@ def render():
                   "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
                   "title": title if page == "index" else title + " — Doclia",
                   "description": "Un espace pour photographier, compléter et retrouver ses cours, seul ou avec un AESH."}
-        def token(match):
-            key = match.group(1)
-            if key.startswith("i:"):
-                icon = key[2:]
-                return (f'<svg class="icon i-{icon}" viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-                        f'stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'
-                        f'<path d="{PATHS[icon]}"/></svg>')
-            return values[key]
-        doc = read("base.html")
-        for _ in range(6):
-            if "{{" not in doc:
-                break
-            doc = re.sub(r"\{\{([\w:-]+)\}\}", token, doc)
-        if "{{" in doc:
-            raise ValueError(f"Composant manquant dans {page}")
+        if page in FILMS:
+            values.update(film_values(page))
+        if page == "index":
+            # La présentation de l’accueil réutilise les médias de la démo.
+            values["presentation"] = compose(shared["presentation"], {**values, **film_values("demo")})
+        doc = compose(read("base.html"), values)
         doc = re.sub(r"[ \t]+$", "", doc, flags=re.M)
         yield page, re.sub(r"\n{3,}", "\n\n", doc) + "\n"
 

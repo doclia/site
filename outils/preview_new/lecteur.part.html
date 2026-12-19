@@ -1,0 +1,9 @@
+<noscript>
+  <picture>
+    <source media="(orientation: portrait)" srcset="{{filmUrl}}-portrait.webp{{versionFilm}}">
+    <img src="{{filmUrl}}-paysage.webp{{versionFilm}}" alt="">
+  </picture>
+</noscript>
+<video id="lecteur" poster="/preview_new/media/fond-video.svg" controls preload="none" playsinline aria-label="{{nomFilm}}" aria-describedby="film-description">
+  {{sources-film}}
+</video>

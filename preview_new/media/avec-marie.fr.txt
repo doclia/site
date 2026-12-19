@@ -1,6 +1,8 @@
 Doclia · Découvrir Doclia avec Marie
 
-Dans l’accueil d’un AESH, un bouton propose « Essayer avec Marie ». Marie Dupont est l’élève de démonstration de Doclia. Vous pouvez essayer gratuitement et sans faire appel à un élève. Un clic suffit, sans QR code ni invitation.
+Voici Marie, une élève fictive. Son portrait illustré apparaît devant un éventail de feuilles. Elle porte une veste bleue et une barrette verte.
+
+Vous êtes AESH ? Vous pouvez essayer Doclia gratuitement sans mobiliser un élève. Depuis votre accueil, un clic sur « Essayer avec Marie » suffit, sans QR code ni invitation. La commande apparaît seule en gros plan.
 
 Le cours « Son et fréquences » s’ouvre. Deux courbes montrent la différence entre un son de 440 hertz et un son de 880 hertz. Dans le journal de bord, un AESH écrit « Marie a comparé les deux courbes. » et enregistre la note.
 
@@ -8,8 +10,8 @@ Quand vous terminez la session, Doclia affiche « La démonstration est terminé
 
 À l’écran et à l’écoute
 
-00:00  Vous êtes AESH ? Essayez Doclia gratuitement.
-00:04  Sans mobiliser un élève.
+00:00  Essayez avec Marie, élève fictive. Gratuit pour les AESH.
+00:04  Un clic, sans mobiliser d’élève.
 00:06  Ouvrez un cours de Marie.
 00:08  Deux sons à une octave d’écart.
 00:11  Écrivez dans le journal de bord.

@@ -129,32 +129,87 @@
     window.addEventListener('pagehide', () => { field.value = field.defaultValue; });
   }
 
-  // Sans script, chaque chapitre reste un lien vers le passage du film.
+  // Conserver le cadrage d’ouverture et la position si le téléphone pivote.
+  function prepareFilm(film) {
+    const source = Array.from(film.querySelectorAll('source')).find(item =>
+      !item.media || window.matchMedia(item.media).matches);
+    film.parentElement.classList.add(source.media ? 'portrait' : 'paysage');
+    film.poster = source.dataset.poster;
+    film.src = source.getAttribute('src');
+  }
+
   const film = document.getElementById('lecteur');
-  if (film) {
-    // Garder le même cadrage pendant la lecture, même si le téléphone pivote.
-    if (film.dataset.film) {
-      const portrait = window.matchMedia('(orientation: portrait)').matches;
-      const path = film.dataset.film + (portrait ? '-portrait' : '-paysage');
-      film.classList.toggle('portrait', portrait);
-      film.poster = path + '.webp';
-      film.src = path + '.mp4';
-      film.hidden = false;
-      document.querySelectorAll('.chapters [data-cue]').forEach(link => {
-        link.href = path + '.mp4#t=' + link.dataset.cue;
+  const presentation = document.querySelector('[data-presentation]');
+  if (presentation && typeof HTMLDialogElement === 'function') {
+    // Aucun téléchargement de la présentation avant le clic dans l’accueil.
+    presentation.setAttribute('aria-haspopup', 'dialog');
+    presentation.addEventListener('click', event => {
+      if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      film.pause();
+      const dialog = document.getElementById('presentation').content.querySelector('dialog').cloneNode(true);
+      const player = dialog.querySelector('video');
+      prepareFilm(player);
+      dialog.querySelector('button').addEventListener('click', () => dialog.close());
+      dialog.addEventListener('click', e => {
+        if (e.target === dialog) dialog.close();
       });
+      dialog.addEventListener('close', () => {
+        player.pause();
+        dialog.remove();
+        presentation.focus({preventScroll: true});
+      });
+      document.body.append(dialog);
+      dialog.showModal();
+      player.play().catch(() => player.focus());
+    });
+  }
+
+  if (film) {
+    prepareFilm(film);
+    const launch = document.querySelector('.scan-play');
+    if (launch) {
+      launch.hidden = false;
+      film.controls = false;
+      launch.addEventListener('click', () => {
+        launch.hidden = true;
+        film.controls = true;
+        film.focus({preventScroll: true});
+        film.play().catch(() => film.focus());
+      });
+      film.addEventListener('ended', () => {
+        launch.querySelector('span').textContent = 'Revoir le scan';
+        launch.hidden = false;
+      });
+      film.addEventListener('play', () => { launch.hidden = true; });
     }
+
+    // Les liens extérieurs lancent la lecture. Un chapitre de la démo
+    // respecte la pause, y compris au premier clic avant le chargement.
+    let pendingCue;
+    film.addEventListener('loadedmetadata', () => {
+      if (pendingCue !== undefined) {
+        film.currentTime = pendingCue;
+        pendingCue = undefined;
+      }
+    });
     document.querySelectorAll('[data-cue]').forEach(link => {
+      const chapter = link.closest('.chapters');
+      if (chapter) link.href = film.getAttribute('src') + '#t=' + link.dataset.cue;
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
         event.preventDefault();
         film.focus({preventScroll: true});
         film.scrollIntoView({block: 'center'});
-        film.currentTime = Number(link.dataset.cue);
-        film.play().catch(() => {
-          // En cas de refus de lecture, laisser les commandes natives accessibles.
-          film.focus();
-        });
+        const cue = Number(link.dataset.cue);
+        const keepPaused = chapter && document.body.classList.contains('p-demo') && film.paused;
+        if (film.readyState >= HTMLMediaElement.HAVE_METADATA) {
+          film.currentTime = cue;
+        } else {
+          pendingCue = cue;
+          if (keepPaused) film.preload = 'auto';
+        }
+        if (!keepPaused) film.play().catch(() => film.focus());
       });
     });
   }
