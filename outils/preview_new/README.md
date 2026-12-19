@@ -31,7 +31,10 @@ Pour une relecture visuelle, contrôler aussi le format d’impression A4 de `/f
 ## Périmètre
 
 - La balise robots de chaque page et les en-têtes HTTP des deux règles de `vercel.json` indiquent `noindex, nofollow, noarchive`. Le site actuel et le fichier sitemap ne renvoient pas à l’aperçu. Toute personne disposant de l’adresse peut le consulter.
-- La démo juxtapose la photo du cahier et une ligne déjà transcrite, modifiable au clavier. Le texte saisi reste dans la page. Le lien vidéo ouvre le passage du scanner à 21 secondes dans la vidéo du binôme. Aucun appel de reconnaissance de texte, stockage local, outil de mesure ou envoi de formulaire métier.
+- La démo juxtapose la photo du cahier et une ligne déjà transcrite, modifiable au clavier. Le texte saisi reste dans la page. Aucun appel de reconnaissance de texte, stockage local, outil de mesure ou envoi de formulaire métier.
+- La démo et la page AESH partagent le film actuel du binôme et ses quatre chapitres. Le lien du scanner dans la démo reprend le premier chapitre à 21 secondes. Lors du changement de film, recaler les liens et leurs attributs `data-cue` dans `film.part.html` et `demo.html`. Le lecteur attend une action pour démarrer.
 - Les champs des deux formulaires de simulation sont dépourvus de nom. Seule la page de confirmation locale s’ouvre. L’impression utilise la fonction native du navigateur.
-- Les boutons de connexion et d’inscription ouvrent la véritable application. Les liens de contact, l’aide à distance et les réseaux sociaux gardent leurs destinations habituelles.
-- Les pages d’essai expliquent le choix à faire dans l’application. Elles ne modifient ni la durée présélectionnée ni le comportement des invitations.
+- Les inscriptions ouvrent directement le formulaire élève (y compris pour la famille) ou AESH de l’application. La page `/preview_new/essai` reste accessible depuis le plan et conserve ses anciennes ancres. Quand le profil est inconnu, le lien commun ouvre le choix du compte dans l’application.
+- Le formulaire élève présélectionne 30 jours avec carte et propose aussi 7 jours sans carte. Il ne prend pas en charge la présélection de la formule par URL publique. Seule l’application traite les codes d’invitation.
+- Marie est l’élève fictive de première déjà disponible depuis l’accueil AESH. Son essai en un clic ne demande aucun code. Seule une séance avec un élève accompagné nécessite de scanner son QR code ou de saisir les six chiffres.
+- Le pied de page contient des liens simples vers les réseaux sociaux, dont TikTok. Aucun lecteur ou script tiers n’est embarqué.
