@@ -131,6 +131,9 @@ def check_flow(page, touch):
         expect(chapter).to_have_js_property("href", BASE + clip + ".mp4#t=" + cue)
         seconds = round(float(cue))
         expect(chapter.locator("span")).to_have_text(f"0:{seconds:02}")
+    # Retarder la miniature du classeur pour tester le clic sur connexion lente.
+    pending = []
+    page.route("**/images/capture-4-1.webp", lambda route: pending.append(route), times=1)
     activate(".top .brand")
     activate(".hero-art .result-slip")
     expect(page.get_by_role("dialog")).to_be_visible()
@@ -143,11 +146,18 @@ def check_flow(page, touch):
     expect(tour.locator("#modifier")).to_be_visible()
     tour.get_by_role("tab").nth(1).press("End")
     expect(tour.locator("#retrouver")).to_be_visible()
+    thumbnail = tour.locator("#retrouver .zoom")
+    size = thumbnail.evaluate("a => [a.offsetWidth, a.offsetHeight]")
+    assert min(size) >= 44, f"Zone de zoom trop petite avant chargement : {size}"
     activate("#retrouver .zoom")
     expect(page.get_by_role("dialog")).to_be_visible()
     page.wait_for_function('document.querySelector("dialog img").naturalWidth > 0')
     page.keyboard.press("Escape")
-    expect(page.locator("#retrouver .zoom")).to_be_focused()
+    expect(thumbnail).to_be_focused()
+    assert len(pending) == 1
+    pending[0].continue_()
+    thumbnail.locator("img").evaluate("img => img.decode()")
+    assert thumbnail.evaluate("a => [a.offsetWidth, a.offsetHeight]") == size
     activate(".hero .outline")
     expect(page).to_have_url(root + "/demo")
     expect(page.locator(".notebook")).to_be_visible()
