@@ -18,6 +18,41 @@ python3 -I controles/serve.py . 8787 doclia.fr
 
 Ouvrir http://127.0.0.1:8787/ puis suivre les [contrôles](../../controles/LISEZMOI.md). Vérifier aussi l’impression A4 de `/fiche-famille` et de `/etablissements`.
 
+## Préversion de la campagne élève
+
+Les trois pages de relecture sont accessibles par lien. Elles ont chacune une balise robots et un en-tête HTTP de non-indexation. Elles restent hors du plan du site et sans mesure d’audience. Ne jamais confondre la non-indexation avec un contrôle d’accès.
+
+- `/preview_solo` propose un accueil qui donne la priorité aux élèves. Le rappel avec l’avion mène au cours du film. Le bandeau AESH reste juste sous l’introduction. Pour adapter l’ordre et les textes, voir `preview_solo()` dans `generer.py`, `intro-eleve.part.html` et `bandeau-aesh.part.html`.
+- `/preview_solo/demain` reprend la question et la réponse du film. La fiche de Victor Hugo et le classeur de français s’agrandissent au toucher et au clavier. « Essayer Doclia » ouvre l’inscription élève, y compris dans le menu et le pied de cette page de campagne. L’adresse proposée après validation est `https://doclia.fr/demain`.
+- `/preview_solo/eleves` explique Solo par des exemples. La reformulation de la consigne est un exemple fixe qui fonctionne sans script, sans compte et sans envoi. Les boutons du contenu conduisent au formulaire élève. La formule et la durée de l’essai se choisissent dans l’application.
+- Les sources des deux nouvelles pages sont `preview_solo/demain.html` et `preview_solo/eleves.html` **dans ce dossier**. Les trois pages générées se trouvent dans `preview_solo/` à la racine du dépôt, avec leur style, les trois visuels de partage de 1 200 × 630 pixels, le dessin de la poche et les deux captures de l’application. Les autres rubriques renvoient à leur version publique.
+
+### Relecture du film sur une machine locale
+
+Le film, son affiche, les sous-titres et la transcription restent **hors de ce dépôt public**. Les garder dans un dossier privé sur la machine de test. L’adresse de préversion sur doclia.fr ne propose aucun bouton de lecture tant que le film n’est pas diffusable. Le lecteur, le script et le gabarit sont dans `outils/`, exclu du déploiement.
+
+Pour une version verticale de 90 secondes, réunir `demain.mp4`, `demain.webp`, `demain.fr.vtt` et `demain.fr.txt` dans un dossier externe. Depuis la racine du site, exécuter la commande suivante en indiquant le chemin de ce dossier.
+
+```sh
+python3 -B outils/vitrine/apercu_demain.py /chemin/prive/vers/les-medias
+```
+
+Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur écoute uniquement en boucle locale. Il utilise un dossier temporaire qui disparaît à l’arrêt par Ctrl+C. Vérifier le format et la durée sur la livraison de Films, le démarrage volontaire, les sous-titres, la transcription et l’accès permanent à l’essai. Tester la fermeture et la reprise au clavier et au toucher. Le lien du film ouvre directement le MP4 si JavaScript est désactivé.
+
+### Mesure prévue pour le lancement
+
+La simulation se trouve dans `preview_solo/mesure-demain.js` **dans ce dossier**. Elle n’est chargée sur aucune page. `node controles/mesure.cjs /chemin/vers/le/script-vercel.js` vérifie les événements avec le script officiel hors réseau.
+
+Après validation du lancement, prévoir le chargement du script de campagne après la mesure Vercel sur l’accueil et sur `/demain` uniquement. La simulation compte une fois par affichage chaque geste suivant.
+
+- `demain_rappel` lors de l’activation du rappel de l’accueil.
+- `demain_film` au premier démarrage réel du film.
+- `demain_essai` au premier clic vers l’inscription élève. Les deux propriétés indiquent l’emplacement du lien et si le film avait commencé.
+
+Utiliser par exemple `https://doclia.fr/demain?utm_source=tiktok&utm_medium=social&utm_campaign=demain` pour une publication organique et `paid_social` pour une publicité. Ne pas ajouter de paramètres de campagne sur les liens internes. Aucune valeur saisie par le visiteur, aucun identifiant de compte, aucun cookie ni stockage local n’est nécessaire.
+
+Comparer les premiers clics vers l’essai aux pages vues de `/demain` sur la même période et pour la même source disponible. Un rechargement est un nouvel affichage. Une saisie directe de doclia.fr ne permet pas de reconnaître le réseau d’origine. Un clic sortant ne confirme ni la création de compte, ni le choix d’un essai, ni un achat.
+
 ## Publication et archive
 
 - `vercel.json` redirige définitivement `/preview_new` et ses descendants vers les adresses racine. Conserver les liens déjà diffusés, les paramètres de campagne et les ancres de l’accueil. Les deux anciennes adresses de plaquettes redirigent vers les PDF publics.

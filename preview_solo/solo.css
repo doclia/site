@@ -1,0 +1,143 @@
+/* Quand seule la taille du texte augmente, le menu et l’accueil gardent leur place. */
+.wide-nav { flex-wrap:wrap; justify-content:center; row-gap:0 }
+@media (min-width:46.3125em) {
+  .intro { container:entree / inline-size }
+  @container entree (max-width:42em) {
+    .hero { grid-template-columns:minmax(0,1fr); gap:52px; text-align:center }
+    .hero .lead { max-width:36ch; margin-inline:auto }
+    .hero .actions,.hero .reassure { justify-content:center; max-width:none }
+    .hero-art { width:min(94%,720px); margin:auto; text-align:left }
+  }
+}
+
+/* La poche et la fiche de français sur la page Élèves. */
+.solo { overflow:clip }
+.solo .secondary-hero { padding-block:clamp(42px,4.2vw,70px); gap:4% }
+.solo .copy { min-width:0 }
+.solo .marked { white-space:normal; max-width:100% }
+.solo h1 { font-weight:800; font-size:clamp(2.4rem,5.25vw,4.68rem); line-height:1.04 }
+.solo .copy .lead { margin-top:clamp(26px,2.4vw,36px); max-width:42ch }
+.solo .reassure { gap:8px; margin-top:16px }
+#choix-solo { margin-top:4px; padding-left:1.82em; font-size:.91rem; line-height:1.5 }
+.pocket { isolation:isolate; position:relative; display:grid; place-items:center }
+.pocket::before { content:""; position:absolute; z-index:-1; inset:12% 2% 5% 1%; background:var(--mint); border-radius:60% 40% 43% 57% / 54% 46% 54% 46%; box-shadow:5px 8px 0 #aceadb; transform:rotate(5deg) }
+.pocket>img { width:80%; filter:drop-shadow(0 10px 12px #1638581c); transform:rotate(-5deg) }
+.pocket .plane { width:25%; right:0; top:0 }
+.lesson-tab { position:absolute; max-width:100%; display:flex; align-items:center; gap:.77em; bottom:5%; left:0; padding:.82em 1em; background:white; box-shadow:0 12px 30px #153d6126,0 1px 5px #16385812; border-radius:18px; font-size:clamp(.8rem,1.1vw,1.03rem); font-weight:590; color:var(--deep); line-height:1.5; transform:rotate(-4deg) }
+.lesson-tab .object { width:3.1em }
+.lesson-tab b { font-size:1.07em; display:block; letter-spacing:-.02em }
+.lesson-tab .icon { transform:rotate(90deg) }
+.lesson-tab:hover { text-decoration:underline; text-underline-offset:3px }
+.example { padding-block:clamp(42px,5.5vw,90px) }
+.lesson { position:relative; background:white; border:1px solid #d5e7e6; border-radius:18px; padding:clamp(24px,3vw,44px); font-size:clamp(1.05rem,1.53vw,1.32rem); box-shadow:var(--shadow); line-height:1.5 }
+.lesson::before { content:""; width:26%; height:24px; background:#ffdf85d9; position:absolute; left:37%; top:-12px; transform:rotate(-4deg) }
+.lesson .overline { margin-bottom:.6em }
+.lesson h3 { margin-bottom:.6em; font-size:1.26em; letter-spacing:-.025em }
+.lesson summary { max-width:100%; margin-top:1.1em; display:inline-flex; gap:.6em; align-items:center; min-height:48px; color:var(--deep); border:1.5px solid #8acbc0; border-radius:25px; padding:.6em 1.15em; font-size:1rem; line-height:1.35; font-weight:650 }
+.lesson summary:hover { background:var(--mint) }
+.lesson details:not([open]) summary span+span,.lesson details[open] summary span:first-child { display:none }
+.lesson details[open] summary .icon { transform:rotate(45deg) }
+.lesson details p { margin-top:.85em; background:var(--mint); border-left:4px solid var(--sea); border-radius:0 10px 10px 0; padding:.65em .92em; color:var(--ink); font-weight:560 }
+.lesson .zoom { display:flex; align-items:center; gap:10px; padding:6px 0; margin-top:.75em; text-align:left; color:var(--deep); font-size:.95rem; line-height:1.4; font-weight:650; box-shadow:none; border:none; border-radius:6px }
+.lesson .zoom:hover { text-decoration:underline; text-underline-offset:4px }
+.lesson .zoom img { flex:none; width:45px; border:1px solid var(--line); border-radius:6px }
+.lesson .zoom .icon { position:static; width:1.4em; height:1.4em; padding:0; border:none; box-shadow:none; color:inherit }
+.p-eleves .start b { color:inherit }
+@media (prefers-reduced-motion:no-preference) {
+  .pocket .plane { animation:plane .8s .13s backwards }
+  .lesson-tab { transition:transform .23s; animation:result .68s .3s backwards }
+  .lesson-tab:hover { transform:translateY(-3px) }
+}
+@media (max-width:61.25em) {
+  .example .split { gap:5% }
+  .solo .copy .reassure { font-size:.84rem }
+  #choix-solo { font-size:.84rem }
+}
+@media (max-width:46.25em) {
+  .solo .secondary-hero { padding-block:28px 42px; gap:26px }
+  .solo .copy { text-align:center }
+  .solo h1 { font-size:clamp(2.1rem,11.55vw,4rem) }
+  .solo .copy .lead { margin:25px auto 0; font-size:1.04rem; line-height:1.52; text-wrap:balance }
+  .solo .actions,.solo .reassure { justify-content:center }
+  .solo .btn { padding-inline:23px; font-size:1rem }
+  .solo .copy .reassure { margin:14px auto 0; display:block; font-size:.85rem; text-wrap:balance }
+  .solo .reassure .icon { display:none }
+  #choix-solo { padding:0; margin-top:4px }
+  .pocket { width:min(95%,390px); margin:auto }
+  .pocket>img { width:76% }
+  .lesson-tab { left:-1%; bottom:2%; font-size:.8rem; padding:.75em .85em; border-radius:14px }
+  .example .split { gap:26px }
+  .example .copy p { margin-top:14px }
+  .lesson summary { font-size:.94rem }
+}
+@media (max-width:23em) {
+  .solo .copy .audience { padding-inline:10px; font-size:.775rem }
+  .lesson-tab { font-size:.74rem; padding:.6em }
+  .lesson { padding:24px 18px }
+}
+
+/* Le rappel sur l’accueil et la page courte du film. */
+.audience.rappel { min-height:48px; padding:3px 17px 3px 7px; color:var(--blue) }
+.rappel .plane { position:static; flex:none; width:55px; transform:none }
+.rappel:hover { background:#cff2e8; text-decoration:underline; text-underline-offset:.2em }
+.demain .secondary-hero { position:relative }
+.demain .controle { display:flex; align-items:center; gap:8px; margin-bottom:22px; color:var(--deep); font-weight:690; letter-spacing:-.02em; font-size:clamp(1rem,1.35vw,1.18rem) }
+.controle .plane { width:clamp(132px,15vw,218px); top:6%; right:-2%; z-index:2 }
+.feuille { isolation:isolate; position:relative; margin:9% 7% 3% 3% }
+.feuille::before { content:""; position:absolute; inset:1% -2% -2% 2%; transform:rotate(7deg); z-index:-1; background:var(--aqua); border-radius:18px }
+.feuille .lesson { border-radius:14px; transform:rotate(-3deg); padding:clamp(28px,3.8vw,52px) clamp(22px,3vw,44px) clamp(22px,2.4vw,36px); color:var(--ink) }
+.feuille h2 { font-size:1.55em; margin-bottom:.75em }
+.feuille .reponse { margin-top:.8em; font-weight:670; font-size:1.13em }
+.feuille mark { color:inherit; background:linear-gradient(transparent 46%,#ffea9a 46% 92%,transparent 92%); padding-inline:4px }
+.feuille .zoom { border-top:1px solid var(--line); margin-top:1.6em; padding-top:1.15em; border-radius:0 }
+.feuille .zoom img { width:56px }
+.classeur .split { padding-block:clamp(40px,4vw,72px); gap:5%; grid-template-columns:.9fr 1.1fr }
+.classeur .copy { grid-column:2; grid-row:1 }
+.classeur .actions { gap:16px 27px }
+.classeur .actions .text-link { margin:0 }
+.capture-classeur { width:min(100%,327px); aspect-ratio:1/1.49; justify-self:center; border:6px solid var(--ink); border-radius:27px; box-shadow:12px 12px 0 #b5ebdc }
+.capture-classeur img { height:100%; object-fit:cover; object-position:top }
+@media (prefers-reduced-motion:no-preference) {
+  .controle .plane { animation:plane .85s .1s backwards }
+}
+@media (max-width:61.25em) {
+  .feuille { margin:16% 4% 5% 1% }
+  .controle .plane { top:9% }
+}
+@media (max-width:46.25em) {
+  .demain .secondary-hero { gap:40px }
+  .demain .controle { justify-content:center; text-align:left; margin-bottom:14px; gap:3px }
+  .controle .plane { position:static; width:clamp(60px,19vw,84px); flex:none }
+  .feuille { width:min(91%,460px); margin:0 auto 10px }
+  .feuille .lesson { transform:rotate(-2deg) }
+  .feuille .zoom { margin-top:1.2em; padding-top:.9em }
+  .classeur .split { grid-template-columns:1fr; gap:28px; padding-bottom:60px }
+  .classeur .copy { grid-column:auto; text-align:center }
+  .classeur .copy p { margin:16px auto 0 }
+  .classeur .actions { margin-top:20px; justify-content:center; gap:6px 24px }
+  .capture-classeur { width:min(90%,315px) }
+}
+@media (max-width:23em) {
+  .audience.rappel { font-size:.785rem; padding-right:11px; gap:5px }
+  .rappel .plane { width:43px }
+  .demain .controle { font-size:.92rem }
+  .feuille .lesson { padding-inline:17px }
+}
+
+/* Film vertical à la demande. Le lien seul reste utilisable sans script. */
+.demain .actions { gap:10px 14px }
+.demain .btn[data-demain] { padding-block:5px; line-height:1.28 }
+.demain [data-demain] small { display:block; font-size:.84em; font-weight:550; margin-top:2px }
+.classeur .copy>.text-link { margin-top:8px; font-size:.93rem }
+@media (max-width:31.875em) {
+  .demain .actions { gap:8px }
+  .demain .actions .btn { font-size:.92rem; gap:7px; padding-inline:15px }
+  .demain [data-demain] .icon { width:20px; height:20px }
+}
+@media (max-width:23em) {
+  .demain .actions .btn { font-size:.88rem; padding-inline:10px }
+  .demain .actions .i-external,.film-demain .i-external { display:none }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .film-demain .film-player.portrait { max-width:calc((96dvh - 68px) * 9 / 16) }
+}

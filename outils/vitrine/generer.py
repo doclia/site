@@ -169,23 +169,26 @@ def canonical(page):
     return ORIGIN + "/" + ("" if page == "index" else page)
 
 
-def head(page):
+def head(page, preview=False):
     if page in STATES:
         robots = '<meta name="robots" content="noindex, nofollow, noarchive">'
         if page == "confirmer":
             robots += '\n  <script src="/assets/js/confirmer.js" defer></script>'
         return robots
-    return """<link rel="canonical" href="{{canonical}}">
-  <meta property="og:type" content="website">
+    social = """<meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="Doclia">
   <meta property="og:url" content="{{canonical}}">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
-  <meta property="og:image" content="https://doclia.fr/images/img-8.jpg">
+  <meta property="og:image" content="{{socialImage}}">{{socialAlt}}
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:card" content="summary_large_image">"""
+    if preview:
+        return '<meta name="robots" content="noindex, nofollow, noarchive">\n  ' + social
+    return """<link rel="canonical" href="{{canonical}}">
+  """ + social + """
   <script src="/media/mesure.js{{versionSite}}" defer></script>
   <script src="/_vercel/insights/script.js" defer></script>"""
 
@@ -215,13 +218,85 @@ def state(page):
             '<a class="text-link" href="/support">Assistance</a></div></section>')
 
 
-def render():
+def render_page(values):
+    doc = compose(read("base.html"), values)
+    doc = re.sub(r"[ \t]+$", "", doc, flags=re.M)
+    return re.sub(r"\n{3,}", "\n\n", doc) + "\n"
+
+
+MEDIAS_DEMAIN = ("demain.mp4", "demain.webp", "demain.fr.vtt", "demain.fr.txt")
+
+
+def film_demain(dossier):
+    """Un lot complet ou aucun lecteur. Ne jamais présenter de bouton inactif."""
+    if dossier is None:
+        return {"voirDemain": "", "transcriptionDemain": "", "lecteurDemain": "", "scriptDemain": ""}
+    path = "/preview_solo/demain"
+    media = [dossier / name for name in MEDIAS_DEMAIN]
+    for f in media:
+        if not f.is_file() or not f.stat().st_size:
+            raise ValueError(f"Livraison Demain incomplète, fichier manquant ou vide {f}")
+    digest = sha256()
+    for f in [*media, SOURCE / "preview_solo/demain.js"]:
+        digest.update(f.read_bytes())
+    return {
+        "filmUrl": path, "versionFilm": "?v=" + digest.hexdigest()[:12],
+        "scriptDemain": '\n  <script src="/preview_solo/demain.js{{versionFilm}}" defer></script>',
+        "voirDemain": ('\n        <a class="btn outline" href="{{filmUrl}}.mp4{{versionFilm}}" data-demain>'
+                       '{{i:play}} <span>Voir le film <small>1 min 30 s</small></span></a>'),
+        "transcriptionDemain": '\n      {{transcription}}',
+        "lecteurDemain": "\n" + read("preview_solo/film.html"),
+    }
+
+
+def preview_solo(values, medias_demain=None):
+    """Pages de relecture isolées, sans mesure et hors du plan public."""
+    prefix = "/preview_solo"
+    page = values["slug"]
+    url = prefix if page == "index" else prefix + "/" + page
+    data = {**values, "referencement": head(page, preview=True), "canonical": ORIGIN + url,
+            "socialImage": f"{ORIGIN}{prefix}/{page}-partage.jpg"}
+    if page == "index":
+        data["entree"] = "{{intro-eleve}}\n{{bandeau-aesh}}"
+        data["entreePublic"] = ('<a class="audience rappel" href="/demain">{{avion}} '
+                                'Retrouve le cours du film {{i:arrow}}</a>')
+        data["accrocheEleve"] = ("Prends ton cours en photo. Avec Doclia Solo, tu peux écrire dessus, "
+                                 "faire reformuler une consigne et retrouver tes cours par matière.")
+        data["description"] = ("Photographie ton cours, écris directement dessus et retrouve-le pour réviser. "
+                               "Avec Doclia Solo ou en binôme avec ton AESH, du collège aux études supérieures.")
+        alt = "Doclia. Tes cours, à ta façon. Une feuille de cours photographiée avec un téléphone."
+    elif page == "eleves":
+        data["body"] = read("preview_solo/eleves.html")
+        data["title"] = "Tes cours. Dans ta poche. — Doclia Solo"
+        data["description"] = ("Photographie ton cours, écris tes réponses et fais reformuler une consigne. "
+                               "Retrouve tes cours par matière avec Doclia Solo. Essai gratuit de 7 jours sans carte.")
+        alt = "Doclia Solo. Tes cours. Dans ta poche. Un téléphone et un classeur dans la poche d’un jean."
+    elif page == "demain":
+        data["body"] = read("preview_solo/demain.html")
+        data["essaiUrl"] = ELEVE
+        data["title"] = "Demain, contrôle de français. Ton cours ? Dans ta poche. — Doclia"
+        data["description"] = ("Retrouve le cours du film sur Victor Hugo. Photographie ta feuille, écris tes "
+                               "réponses et range le cours dans ton classeur de français avec Doclia Solo.")
+        alt = "Doclia. Ton cours ? Dans ta poche. L’avion en papier et la fiche de français sur Victor Hugo."
+        data.update(film_demain(medias_demain))
+    style = "preview_solo/solo.css"
+    digest = sha256((SITE / style).read_bytes()).hexdigest()[:12]
+    data["stylePage"] = f'\n  <link rel="stylesheet" href="/{style}?v={digest}">'
+    data["stylePage"] += data.get("scriptDemain", "")
+    data["socialAlt"] = f'\n  <meta property="og:image:alt" content="{escape(alt)}">'
+    # Conserver les ancres et les liens entre les propositions, y compris le menu mobile.
+    return re.sub(r'href="/(eleves|demain)?(?=[#"])',
+                  lambda m: f'href="{prefix}' + ("/" + m[1] if m[1] else ""), render_page(data))
+
+
+def render(medias_demain=None):
     files = ("doclia.css", "doclia.js", "mesure.js")
     version = sha256(b"".join((OUT / "media" / f).read_bytes() for f in files)).hexdigest()[:12]
     shared = {
         "telUrl": "tel:+33685166233", "telephone": "06 85 16 62 33",
         "mailUrl": "mailto:contact@doclia.fr", "courriel": "contact@doclia.fr",
-        "versionSite": "?v=" + version,
+        "versionSite": "?v=" + version, "stylePage": "",
+        "socialImage": ORIGIN + "/images/img-8.jpg", "socialAlt": "",
         "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
     }
     for part in SOURCE.glob("*.part.html"):
@@ -243,9 +318,14 @@ def render():
             values.update(brochure_values())
         if page == "index":
             values["presentation"] = compose(shared["presentation"], {**values, **film_values("demo")})
-        doc = compose(read("base.html"), values)
-        doc = re.sub(r"[ \t]+$", "", doc, flags=re.M)
-        yield page + ".html", re.sub(r"\n{3,}", "\n\n", doc) + "\n"
+            values["entree"] = "{{bandeau-aesh}}\n{{intro-eleve}}"
+            values["entreePublic"] = '<p class="audience">{{i:cap}} Du collège aux études supérieures</p>'
+            values["accrocheEleve"] = "Prends ton cours en photo. Doclia le transforme en texte que tu peux modifier, classer par matière et retrouver pour réviser."
+        yield page + ".html", render_page(values)
+        if page in ("index", "eleves"):
+            yield "preview_solo/" + page + ".html", preview_solo(values)
+        if page == "index":
+            yield "preview_solo/demain.html", preview_solo({**values, "slug": "demain"}, medias_demain)
 
     urls = "".join(f"  <url><loc>{canonical(page)}</loc></url>\n" for page in TITLES)
     yield "sitemap.xml", ('<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -257,8 +337,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Signaler les pages non régénérées")
     args = parser.parse_args()
+    if any((OUT / "preview_solo" / name).exists() for name in MEDIAS_DEMAIN):
+        raise SystemExit("Conserver les médias de Demain hors du dépôt. Voir apercu_demain.py.")
     pages = dict(render())
-    extra = {path.name for path in OUT.glob("*.html")} - set(pages)
+    extra = {path.relative_to(OUT).as_posix() for folder in (OUT, OUT / "preview_solo")
+             for path in folder.glob("*.html")} - set(pages)
     if extra:
         raise SystemExit(f"Pages hors générateur : {sorted(extra)}")
     for name, content in pages.items():
@@ -268,4 +351,4 @@ if __name__ == "__main__":
                 raise SystemExit(f"À régénérer : {dest}")
         else:
             dest.write_text(content, encoding="utf-8")
-    print(f"{len(TITLES)} pages publiques · {len(STATES)} retours et erreurs · sitemap.xml")
+    print(f"{len(TITLES)} pages publiques · {len(STATES)} retours et erreurs · 3 préversions Solo · sitemap.xml")

@@ -76,6 +76,21 @@ def check_archive():
     print(len(pages), "pages archivées, formulaires inactifs, liens et non-indexation OK")
 
 
+def check_preview_solo():
+    folder = ROOT / "preview_solo"
+    assert {f.name for f in folder.glob("*.html")} == {"index.html", "eleves.html", "demain.html"}
+    for file in sorted(folder.iterdir()):
+        slug = "" if file.stem == "index" else "/" + (file.stem if file.suffix == ".html" else file.name)
+        path = "/preview_solo" + slug
+        headers, body = get(path)
+        assert "noindex" in headers.get("X-Robots-Tag", ""), path
+        assert body == file.read_bytes(), path
+        if file.suffix == ".html":
+            assert b'<meta name="robots" content="noindex, nofollow, noarchive">' in body
+            assert b"insights/script.js" not in body and b"mesure.js" not in body
+    print("Préversion Solo et ressources non indexables, sans mesure OK")
+
+
 def check_redirects():
     paths = ["/" if f.stem == "index" else "/" + f.stem for f in ROOT.glob("*.html")]
     paths.extend(["/media/decouvrir.fr.vtt", "/media/Doclia_AESH_A4.pdf", "/media/avec-marie-portrait.mp4"])
@@ -96,4 +111,5 @@ def check_redirects():
 
 if __name__ == "__main__":
     check_archive()
+    check_preview_solo()
     check_redirects()

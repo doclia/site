@@ -33,7 +33,7 @@ class H(http.server.SimpleHTTPRequestHandler):
     def resolve(s):
         p = s.path.split("?")[0]
         if p == "/": return p, ROOT / "index.html", 200
-        if p.rstrip("/") == "/archive__01": return p, ROOT / "archive__01/index.html", 200
+        if p in ("/archive__01", "/preview_solo"): return p, ROOT / p[1:] / "index.html", 200
         if ".." in p.split("/") or p.split("/")[1] in EXCLUDED: return p, ROOT / "404.html", 404
         f = ROOT / p.lstrip("/")
         if f.is_file() and not p.endswith(".html"): return p, f, 200

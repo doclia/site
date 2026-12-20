@@ -1,0 +1,6 @@
+# Aucune copie des médias privés dans l’historique de la préversion.
+/preview_solo/*.mp4
+/preview_solo/*.vtt
+/preview_solo/*.txt
+/preview_solo/demain.webp
+__pycache__/

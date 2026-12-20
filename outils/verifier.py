@@ -11,7 +11,8 @@ Usage : python3 outils/verifier.py   (code de sortie 1 en cas d'écart)
 import pathlib, re, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PAGES = sorted(p.name for p in ROOT.glob("*.html"))
+PAGES = sorted(p.relative_to(ROOT).as_posix() for folder in (ROOT, ROOT / "preview_solo")
+               for p in folder.glob("*.html"))
 BLOCS = {
     "en-tête": re.compile(r'<a class="skip".*?</header>', re.S),
     "pied de page": re.compile(r'<footer class="bottom".*?</footer>', re.S),
@@ -28,6 +29,14 @@ for nom in PAGES:
         if not m:
             erreurs.append(f"{nom} : {bloc} introuvable"); continue
         fragment = m.group(0).replace(' aria-current="page"', '')
+        if nom.startswith("preview_solo/"):
+            fragment = fragment.replace('href="/preview_solo/eleves"', 'href="/eleves"')
+            fragment = fragment.replace('href="/preview_solo"', 'href="/"').replace('href="/preview_solo#', 'href="/#')
+        if nom == "preview_solo/demain.html":
+            lien = 'href="https://doclia.app/register/eleve"'
+            if fragment.count(lien) != 1:
+                erreurs.append(f"{nom} : lien élève manquant dans le bloc {bloc}")
+            fragment = fragment.replace(lien, 'href="https://doclia.app/register"')
         reference.setdefault(bloc, (nom, fragment))
         if fragment != reference[bloc][1]:
             erreurs.append(f"{nom} : {bloc} différent de {reference[bloc][0]}")
@@ -57,7 +66,7 @@ for nom in PAGES:
             if tag.startswith('<link rel="canonical"') and url.startswith("https://doclia.fr/"):
                 continue
             if re.match(r"(https?:)?//", url): erreurs.append(f"{nom} : ressource externe {url}")
-for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css")]:
+for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css"), *ROOT.glob("preview_solo/*.css")]:
     for url in re.findall(r"url\(([^)]+)\)", css.read_text(encoding="utf-8")):
         if re.match(r"['\"]?(https?:)?//", url): erreurs.append(f"{css.name} : ressource externe {url}")
     if "@import" in css.read_text(encoding="utf-8"): erreurs.append(f"{css.name} : @import")
