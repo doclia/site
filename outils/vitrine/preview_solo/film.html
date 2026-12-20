@@ -1,0 +1,18 @@
+<template id="lecteur-demain">
+  <dialog class="presentation film-demain" aria-labelledby="titre-demain">
+    <div class="presentation-bar">
+      <h2 id="titre-demain">Demain</h2>
+      <button type="button" class="text-link">Fermer {{i:close}}</button>
+    </div>
+    <div class="film-player portrait">
+      <video controls playsinline preload="none" width="720" height="1280" aria-label="Demain, le film Doclia"
+             poster="{{filmUrl}}.webp{{versionFilm}}" src="{{filmUrl}}.mp4{{versionFilm}}">
+        <track kind="captions" srclang="fr" label="Français" src="{{filmUrl}}.fr.vtt{{versionFilm}}">
+      </video>
+    </div>
+    <div class="presentation-bar">
+      <a class="text-link" href="{{filmUrl}}.fr.txt{{versionFilm}}">Transcription</a>
+      <a class="btn small" href="{{eleveUrl}}">Essayer Doclia {{i:external}}</a>
+    </div>
+  </dialog>
+</template>

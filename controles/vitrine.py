@@ -27,7 +27,7 @@ def check_copy(page, path):
     expect(page.locator(".stars,.marks,.i-star,.i-spark")).to_have_count(0)
     assert not re.search("[★☆✦✧✨⭐]", page.locator("body").text_content()), path
     # Examiner aussi les questions repliées et la fiche imprimable.
-    if path in ("/", "/eleves", "/familles", "/fiche-famille", "/essai", "/tarifs"):
+    if path in ("/", "/eleves", "/demain", "/familles", "/fiche-famille", "/essai", "/tarifs"):
         text = " ".join(page.locator("main").text_content().split())
         offers = re.findall(r"\b(?:7|30) jours (?:avec|sans) carte", text)
         assert offers and offers == list(ESSAIS) * (len(offers) // 2), (path, offers)
@@ -36,7 +36,7 @@ def check_copy(page, path):
     selector = "header,footer"
     if path == "/":
         selector += ",main > :not(.intro)"
-    elif path != "/eleves":
+    elif path not in ("/eleves", "/demain"):
         selector += ",main"
     for section in page.locator(selector).all():
         match = TUTOIEMENT.search(section.text_content())
@@ -110,7 +110,7 @@ def check_pages(page):
         assert anchor in anchors[path], f"Ancre absente {path}#{anchor}"
     for src in list(SITE.glob("*.html")) + [SITE / "sitemap.xml", SITE / "robots.txt"]:
         html = src.read_text(encoding="utf-8")
-        assert "/preview_new" not in html and "/archive__01" not in html, src.name
+        assert not any(sub in html for sub in ("/preview_new", "/preview_solo", "/archive__01")), src.name
     print(len(ROUTES), "pages, plan, sitemap, liens, ancres, ressources, mesure et indexation OK")
 
 
@@ -430,6 +430,84 @@ def check_flow(page, touch):
     print("Menu, onglets, zoom, démo, essais, contact et questionnaire local OK", page.viewport_size["width"])
 
 
+def check_demain(page, touch):
+    expect(page.locator(".controle .plane")).to_be_visible()
+    expect(page.locator("h1")).to_have_text("Ton cours ?Dans ta poche.")
+    expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
+    expect(page.locator("main")).not_to_contain_text("AESH")
+    expect(page.locator(".lesson")).to_contain_text("Français · Victor Hugo")
+    expect(page.locator(".lesson h2")).to_have_text("Demain, dès l’aube…")
+    expect(page.locator(".reponse")).to_have_text("Il pense à sa fille.")
+    expect(page.locator('.classeur a[href="/preview_solo/eleves"]')).to_have_count(1)
+    expect(page.locator('.demain .btn').first).to_have_text("Essayer Doclia")
+    expect(page.locator(f'a[href="{ELEVE}"]')).to_have_count(4)
+    for selector, img in ((".feuille .zoom", "cours-hugo"), (".capture-classeur", "classeur-francais")):
+        link = page.locator(selector)
+        expect(link).to_have_attribute("href", f"/preview_solo/{img}.webp")
+        link.tap() if touch else link.press("Enter")
+        expect(page.locator(".zoom-dialog img")).to_have_attribute("src", f"/preview_solo/{img}.webp")
+        page.wait_for_function("() => document.querySelector('.zoom-dialog img').naturalWidth > 0")
+        page.locator(".zoom-dialog button").tap() if touch else page.keyboard.press("Escape")
+        expect(link).to_be_focused()
+    print("Demain, avion, vrai cours, classeur et accès direct à l’inscription élève OK", page.viewport_size["width"])
+
+
+def check_solo(page, touch):
+    """Les propositions restent reliées entre elles, sans mesure, même sur doclia.fr."""
+    prefix = "/preview_solo"
+    for path in ("/", "/demain", "/eleves"):
+        target = prefix + path.rstrip("/")
+        response = page.goto(BASE + target)
+        assert response.status == 200 and "noindex" in response.headers.get("x-robots-tag", "")
+        expect(page.locator('meta[name="robots"]')).to_have_attribute("content", "noindex, nofollow, noarchive")
+        expect(page.locator('link[rel="canonical"],script[src*="insights"],script[src*="mesure"]')).to_have_count(0)
+        expect(page.locator('meta[property="og:url"]')).to_have_attribute("content", "https://doclia.fr" + target)
+        expect(page.locator('header .brand')).to_have_attribute("href", prefix)
+        expect(page.locator(f'header a[href="{prefix}/eleves"]')).to_have_count(2)
+        expect(page.locator(".top .btn")).to_have_attribute("href", ELEVE if path == "/demain" else CHOIX)
+        expect(page.locator("main .btn").first).to_have_attribute("href", ELEVE)
+        box = page.locator("main .btn").first.bounding_box()
+        assert box and box["y"] + box["height"] <= page.viewport_size["height"], (path, box)
+        check_copy(page, path)
+        if path == "/demain":
+            check_demain(page, touch)
+        if path == "/":
+            rappel = page.locator(".intro .rappel")
+            expect(rappel).to_have_attribute("href", prefix + "/demain")
+            expect(rappel.locator(".plane")).to_be_visible()
+            rappel.tap() if touch else rappel.press("Enter")
+            expect(page).to_have_url(BASE + prefix + "/demain")
+            page.go_back()
+            expect(page.locator(".intro .lead")).to_contain_text("Doclia Solo")
+            expect(page.locator(".intro + .aesh-banner")).to_have_attribute("href", "/aesh")
+            expect(page.locator('.tools a[href^="/preview_solo/eleves#"]')).to_have_count(4)
+
+    expect(page.locator("h1")).to_have_text("Tes cours.Dans ta poche.")
+    expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
+    expect(page.locator(".start .btn")).to_have_attribute("href", ELEVE)
+    expect(page.locator("#choix-solo")).to_contain_text("Essai gratuit de 7 jours")
+    expect(page.locator("main")).not_to_contain_text("AESH")
+    for anchor in ("scanner", "reformuler", "classeurs", "agenda"):
+        expect(page.locator("#" + anchor)).to_have_count(1)
+    link = page.locator(".lesson-tab")
+    link.tap() if touch else link.press("Enter")
+    expect(page).to_have_url(BASE + prefix + "/eleves#reformuler")
+    control = page.locator(".lesson summary")
+    text = page.locator(".lesson details p")
+    expect(text).to_be_hidden()
+    control.tap() if touch else control.press("Enter")
+    expect(text).to_be_visible()
+    expect(text).to_have_text("Que dit sa façon de marcher sur ce qu’il ressent ?")
+    example = page.locator(".sciences")
+    example.tap() if touch else example.click()
+    expect(page.locator(".zoom-dialog img")).to_be_visible()
+    page.keyboard.press("Escape")
+    expect(example).to_be_focused()
+    control.tap() if touch else control.press("Space")
+    expect(text).to_be_hidden()
+    print("Préversion Solo, navigation, essai élève et exemple de français OK", page.viewport_size["width"])
+
+
 def check_large_text(browser):
     """La taille de texte préférée peut doubler indépendamment de la largeur."""
     for width, size in [(320, 24), (390, 24), (390, 32), (820, 32), (1061, 24), (1440, 32)]:
@@ -512,6 +590,7 @@ if __name__ == "__main__":
             page.on("response", lambda r: issues.append((r.status, r.url)) if r.status >= 400 else None)
             if not touch:
                 check_pages(page)
+            check_solo(page, touch)
             check_flow(page, touch)
             check_brochures(page, touch)
             page.context.close()

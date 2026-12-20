@@ -33,6 +33,12 @@ python3 -I controles/empreinte_legales.py /chemin/vers/Doclia_Pages_Legales_Appl
 - `clavier.py` relève les éléments atteints et les indicateurs de focus. `spacing.py` augmente l’espacement du texte. `axe_run.py` exécute les règles automatiques à 390 et 1 440 px. Compléter par un essai manuel au clavier.
 - `empreinte_legales.py` compare le texte visible des CGU et de la politique aux textes de référence, date exclue. Avec la version 0.15, il insère les six mentions validées sur Marie et le SMS.
 
+## Campagne élève
+
+- Tester les trois adresses `/preview_solo`, `/preview_solo/demain` et `/preview_solo/eleves`. Vérifier le rappel, les captures du cours et du classeur, la reformulation et la destination des boutons, y compris avec JavaScript désactivé.
+- Vérifier le statut 200, les deux consignes de non-indexation et l’absence de requête de mesure. Le film de campagne doit rester absent de la version accessible par lien. Pour le tester, suivre la [procédure locale](../outils/vitrine/README.md#relecture-du-film-sur-une-machine-locale).
+- L’essai des événements de campagne dans `mesure.cjs` utilise uniquement des requêtes simulées. Garder la simulation hors des pages de préversion.
+
 ## Mesure et déploiement
 
 Récupérer depuis `https://doclia.fr/_vercel/insights/script.js` le script officiel du site dans un fichier de test. Lancer `node controles/mesure.cjs /chemin/vers/script.js` pour contrôler les données de visite et de provenance hors réseau. Ce test n’envoie rien et ne lit pas le tableau de bord Vercel.

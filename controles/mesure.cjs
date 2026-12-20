@@ -7,10 +7,13 @@ const vm = require("node:vm");
 
 const mesure = fs.readFileSync(path.join(__dirname, "../media/mesure.js"), "utf8");
 const vercel = fs.readFileSync(process.argv[2], "utf8");
-async function visite(href, referrer) {
+const campagneDemain = fs.readFileSync(path.join(__dirname, "../outils/vitrine/preview_solo/mesure-demain.js"), "utf8");
+async function visite(href, referrer, exercice = null) {
+  const handlers = {};
   const calls = [];
   const location = new URL(href);
   const document = {
+    addEventListener(type, cb) { handlers[type] = event => cb({...event, type}); },
     currentScript: {src: new URL("/_vercel/insights/script.js", location).href, dataset: {}},
     querySelectorAll: () => [], referrer,
   };
@@ -27,6 +30,10 @@ async function visite(href, referrer) {
   ctx.window = ctx;
   vm.runInContext(mesure, ctx, {timeout: 1000});
   vm.runInContext(vercel, ctx, {timeout: 1000});
+  if (exercice) {
+    vm.runInContext(campagneDemain, ctx, {timeout: 1000});
+    exercice(handlers);
+  }
   await new Promise(resolve => setImmediate(resolve));
   return calls;
 }
@@ -50,5 +57,42 @@ async function visite(href, referrer) {
   const [pdf] = await visite(qr, "");
   assert.equal(pdf.body.o, qr);
   assert.deepEqual(await visite("https://exemple.vercel.app/", ref), []);
+  // Répétition de la campagne hors réseau, y compris les clics sur des icônes dans le lien.
+  const slug = origin + "demain";
+  const landing = slug + "?utm_source=tiktok&utm_medium=social&utm_campaign=demain";
+  const lien = (href, parent) => ({
+    target: {closest: () => ({href, pathname: new URL(href).pathname,
+      closest: el => parent === el, matches: el => parent === el})}
+  });
+  const register = "https://doclia.app/register/eleve";
+  const gestes = ({click, auxclick, playing}) => {
+    click(lien("https://doclia.app/login", "header"));
+    click({...lien(register, "footer"), defaultPrevented: true});
+    auxclick({...lien(register, "header"), button: 2});
+    const play = {target: {matches: el => el === ".film-demain video"}};
+    playing(play);
+    playing(play);
+    click(lien(register, "dialog"));
+    click(lien(register, ".demain"));
+  };
+  const events = await visite(landing + "&token=secret#ancre", ref, gestes);
+  assert.deepEqual(events.map(req => req.body.en), [undefined, "demain_film", "demain_essai"]);
+  assert.deepEqual(events[2].body.ed, {emplacement: "film", film: true});
+  for (const req of events.slice(1)) {
+    assert.equal(req.url, "/_vercel/insights/event");
+    assert.equal(req.body.o, landing);
+    assert(!JSON.stringify(req).includes("secret"));
+  }
+  const accueil = await visite(origin, "", ({click}) => {
+    click(lien(register, ".intro"));
+    click(lien(slug, ".rappel"));
+  });
+  assert.deepEqual(accueil.map(req => req.body.en), [undefined, "demain_rappel"]);
+  const direct = await visite(slug, "", ({auxclick}) => auxclick({...lien(register, ".demain"), button: 1}));
+  assert.deepEqual(direct[1].body.ed, {emplacement: "haut", film: false});
+  for (const uri of [origin + "preview_solo/demain", origin + "aesh", "https://exemple.vercel.app/demain"]) {
+    await visite(uri, "", handlers => assert.deepEqual(handlers, {}));
+  }
+  console.log("Campagne Demain simulée · rappel, lecture et clic vers l’essai, sans doublons ni cookie");
   console.log("Vercel hors réseau · visite, provenance, paramètres de campagne, QR code et exclusions vérifiés");
 })().catch(err => { console.error(err); process.exitCode = 1; });
