@@ -2,5 +2,6 @@
 /preview_solo/*.mp4
 /preview_solo/*.vtt
 /preview_solo/*.txt
-/preview_solo/demain.webp
+/preview_solo/demain*.webp
+/preview_solo/avion*.webp
 __pycache__/

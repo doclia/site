@@ -10,7 +10,7 @@ from generer import MEDIAS_DEMAIN, SITE, SOURCE, render
 
 
 def assembler(racine, medias):
-    if medias.is_relative_to(SITE):
+    if medias.resolve().is_relative_to(SITE) or racine.resolve().is_relative_to(SITE):
         raise ValueError("Le dossier des films doit rester hors du dépôt.")
     pages = dict(render(medias))
     for nom in ("assets", "images", "media"):
@@ -20,15 +20,16 @@ def assembler(racine, medias):
     dossier = racine / "preview_solo"
     shutil.copytree(SITE / "preview_solo", dossier)
     shutil.copyfile(SOURCE / "preview_solo/demain.js", dossier / "demain.js")
+    shutil.copyfile(SOURCE / "preview_solo/raccord.css", dossier / "raccord.css")
     for nom in MEDIAS_DEMAIN:
-        shutil.copyfile(medias / nom, dossier / nom)
+        shutil.copyfile(medias / nom, dossier / Path(nom).name)
     for nom, texte in pages.items():
         (racine / nom).write_text(texte, encoding="utf-8")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("medias", type=Path, help="Dossier contenant " + ", ".join(MEDIAS_DEMAIN))
+    parser.add_argument("medias", type=Path, help="Dossier de livraison contenant films/ et visuels/")
     parser.add_argument("--port", type=int, default=8789)
     args = parser.parse_args()
     with tempfile.TemporaryDirectory(prefix="doclia-demain-") as sortie:

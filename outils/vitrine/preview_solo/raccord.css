@@ -1,0 +1,29 @@
+/* Le cadrage choisi à l’ouverture ne change pas si l’écran pivote. */
+@media (orientation:portrait) {
+  .demain .actions .paysage,.classeur .text-link.paysage { display:none }
+}
+@media (orientation:landscape) {
+  .demain .actions .portrait,.classeur .text-link.portrait { display:none }
+}
+.film-demain .film-player video { background:#09233a }
+.raccord { position:relative; isolation:isolate; margin-top:12% }
+.plan-avion { position:relative; overflow:hidden; border-radius:24px; box-shadow:-7px -8px 0 #b5ebdc,7px 8px 0 var(--mint); background:var(--mint); aspect-ratio:16/9 }
+.plan-avion>img,.plan-avion video,.matiere { position:absolute; inset:0; width:100%; height:100% }
+.matiere { display:grid; place-items:center; background:#0b283479; backdrop-filter:blur(8px) }
+.matiere div { width:92%; aspect-ratio:3.47; overflow:hidden; border-radius:14px; box-shadow:var(--shadow); background:white }
+.matiere img { width:100%; transform:translateY(-36%) }
+.raccord .text-link { margin-top:12px; font-size:.95rem }
+.ecriture { margin-top:7px; padding:5px 0; border-top:1px solid var(--line); font-size:1rem }
+.ecriture summary { min-height:48px; display:flex; align-items:center; gap:9px; justify-content:space-between; color:var(--ink); font-weight:650; line-height:1.35 }
+.ecriture[open] summary .icon { transform:rotate(45deg) }
+.ecriture .feuille { margin:30px auto 15px; width:94% }
+.p-demain .secondary-hero:has(.ecriture[open]) { align-items:start }
+@media (max-width:46.25em) {
+  .raccord { margin:0 auto; max-width:475px }
+  .plan-avion { border-radius:16px }
+  .ecriture { max-width:475px; margin-inline:auto }
+  .demain .secondary-hero { gap:28px }
+}
+@media (orientation:landscape) and (max-height:520px) {
+  .film-demain .film-player.paysage { max-width:calc((96dvh - 68px) * 16 / 9) }
+}

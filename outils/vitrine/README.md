@@ -31,13 +31,17 @@ Les trois pages de relecture sont accessibles par lien. Elles ont chacune une ba
 
 Le film, son affiche, les sous-titres et la transcription restent **hors de ce dépôt public**. Les garder dans un dossier privé sur la machine de test. L’adresse de préversion sur doclia.fr ne propose aucun bouton de lecture tant que le film n’est pas diffusable. Le lecteur, le script et le gabarit sont dans `outils/`, exclu du déploiement.
 
-Pour une version verticale de 90 secondes, réunir `demain.mp4`, `demain.webp`, `demain.fr.vtt` et `demain.fr.txt` dans un dossier externe. Depuis la racine du site, exécuter la commande suivante en indiquant le chemin de ce dossier.
+Démarrer le serveur depuis la racine du site avec le dossier externe de livraison contenant les deux sous-dossiers `films/` et `visuels/`. Le premier fournit les deux montages de 90 secondes (`demain-16x9` et `demain-9x16`), chacun avec quatre extensions (`.mp4`, `.webp`, `.fr.vtt`, `.fr.txt`). Le second fournit l’image `avion-16x9.webp` et le plan silencieux `avion-16x9-leger.mp4`.
 
 ```sh
-python3 -B outils/vitrine/apercu_demain.py /chemin/prive/vers/les-medias
+python3 -B outils/vitrine/apercu_demain.py /chemin/prive/vers/le-lot-web
 ```
 
-Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur écoute uniquement en boucle locale. Il utilise un dossier temporaire qui disparaît à l’arrêt par Ctrl+C. Vérifier le format et la durée sur la livraison de Films, le démarrage volontaire, les sous-titres, la transcription et l’accès permanent à l’essai. Tester la fermeture et la reprise au clavier et au toucher. Le lien du film ouvre directement le MP4 si JavaScript est désactivé.
+Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur écoute uniquement en boucle locale. Il utilise un dossier temporaire qui disparaît à l’arrêt par Ctrl+C. Dans un second terminal, exécuter `DOCLIA_BASE=http://127.0.0.1:8789 python3 -I controles/demain.py` avec Chromium compatible H.264 et AAC.
+
+- L’écran présente un seul accès au film selon l’orientation. Au déclenchement, seul le lecteur correspondant est instancié. Le cadrage reste stable pendant la lecture. Chaque version a sa propre affiche, sa piste de sous-titres et sa transcription. Sans script, le lien ouvre directement le MP4.
+- L’image fixe de l’avion conserve le plan large sur téléphone. « Déplier la feuille » lance à la demande les quatre secondes silencieuses, une fois, puis affiche la ligne du classeur. Avec la réduction des animations, une économie de données signalée, une connexion 2G signalée ou sans script, le lien mène directement au classeur.
+- Vérifier le retour au bouton après la fermeture du lecteur, les conditions d’essai, l’accès pour les familles, la fiche et le classeur sans son ni mouvement. Seules les ressources utiles à cette relecture sont copiées depuis le lot privé.
 
 ### Mesure prévue pour le lancement
 
@@ -49,7 +53,7 @@ Après validation du lancement, prévoir le chargement du script de campagne apr
 - `demain_film` au premier démarrage réel du film.
 - `demain_essai` au premier clic vers l’inscription élève. Les deux propriétés indiquent l’emplacement du lien et si le film avait commencé.
 
-Utiliser par exemple `https://doclia.fr/demain?utm_source=tiktok&utm_medium=social&utm_campaign=demain` pour une publication organique et `paid_social` pour une publicité. Ne pas ajouter de paramètres de campagne sur les liens internes. Aucune valeur saisie par le visiteur, aucun identifiant de compte, aucun cookie ni stockage local n’est nécessaire.
+Utiliser par exemple `https://doclia.fr/demain?utm_source=tiktok&utm_medium=social&utm_campaign=demain&utm_content=profil` pour le lien stable du profil. Réserver `utm_content=film_90s` aux liens propres au film et `spot_30s_story` au lien de la story. Utiliser `paid_social` pour une publicité. Le rappel de l’accueil peut conserver ces libellés validés. Il ne crée aucune source interne. Les liens vers l’inscription restent directs, sans recopie de paramètres. Aucune valeur saisie par le visiteur, aucun identifiant de compte, aucun cookie ni stockage local n’est nécessaire.
 
 Comparer les premiers clics vers l’essai aux pages vues de `/demain` sur la même période et pour la même source disponible. Un rechargement est un nouvel affichage. Une saisie directe de doclia.fr ne permet pas de reconnaître le réseau d’origine. Un clic sortant ne confirme ni la création de compte, ni le choix d’un essai, ni un achat.
 

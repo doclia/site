@@ -10,9 +10,11 @@ const vercel = fs.readFileSync(process.argv[2], "utf8");
 const campagneDemain = fs.readFileSync(path.join(__dirname, "../outils/vitrine/preview_solo/mesure-demain.js"), "utf8");
 async function visite(href, referrer, exercice = null) {
   const handlers = {};
+  const rappel = {href: "https://doclia.fr/demain"};
   const calls = [];
   const location = new URL(href);
   const document = {
+    querySelector: sel => sel === 'a.rappel[href="/demain"]' ? rappel : null,
     addEventListener(type, cb) { handlers[type] = event => cb({...event, type}); },
     currentScript: {src: new URL("/_vercel/insights/script.js", location).href, dataset: {}},
     querySelectorAll: () => [], referrer,
@@ -32,7 +34,7 @@ async function visite(href, referrer, exercice = null) {
   vm.runInContext(vercel, ctx, {timeout: 1000});
   if (exercice) {
     vm.runInContext(campagneDemain, ctx, {timeout: 1000});
-    exercice(handlers);
+    exercice(handlers, rappel);
   }
   await new Promise(resolve => setImmediate(resolve));
   return calls;
@@ -59,7 +61,14 @@ async function visite(href, referrer, exercice = null) {
   assert.deepEqual(await visite("https://exemple.vercel.app/", ref), []);
   // Répétition de la campagne hors réseau, y compris les clics sur des icônes dans le lien.
   const slug = origin + "demain";
-  const landing = slug + "?utm_source=tiktok&utm_medium=social&utm_campaign=demain";
+  const landing = slug + "?utm_source=tiktok&utm_medium=social&utm_campaign=demain&utm_content=profil";
+  const params = new URL(landing).search;
+  await visite(origin + params + "&ticket=secret&fbclid=123#contenu", "", (_, link) => {
+    assert.equal(link.href, landing);
+  });
+  await visite(origin + "?utm_source=prenom&utm_content=personne&code=123", "", (_, link) => {
+    assert.equal(link.href, slug);
+  });
   const lien = (href, parent) => ({
     target: {closest: () => ({href, pathname: new URL(href).pathname,
       closest: el => parent === el, matches: el => parent === el})}
