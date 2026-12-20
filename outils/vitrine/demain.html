@@ -1,0 +1,96 @@
+<section class="demain aurore" aria-labelledby="titre">
+  <div class="wrap ouverture">
+    <div class="debut">
+      <p class="accroche">Demain, contrôle de français.</p>
+      <h1 id="titre">Ton cours, il est où ?<br><span class="marked">Dans ta poche.{{trait}}</span></h1>
+      <picture class="envol">
+        <source media="(max-width: 43em)" srcset="/cinema/traversee-9x16.webp" width="900" height="1600">
+        <img src="/cinema/traversee-16x9.webp" width="1920" height="1080" alt="L’avion plié dans une feuille de cours survole les montagnes au lever du soleil." fetchpriority="high">
+      </picture>
+      <p class="lead">Photographie ta feuille. Modifie le texte sur ton ordinateur et retrouve ton cours sur ton téléphone.</p>
+      <div class="actions debut-actions">
+        <a class="btn" href="{{eleveUrl}}" aria-describedby="choix-solo">Essayer Doclia</a>
+        {{voirDemain}}
+      </div>
+      {{essais-solo}}
+      <p id="choix-solo">Choisis <b>Solo</b>, puis « Essai gratuit de 7 jours ».</p>
+    </div>
+  </div>
+</section>
+<section class="papier" aria-label="Le cours de Victor Hugo">
+  <div class="wrap histoire">
+    <div class="scene">
+      <div class="plan-film">
+        <img src="/cinema/avion-16x9.webp{{versionFilm}}" alt="L’avion du film, plié dans la feuille du cours de français, s’est posé sur une table de classe." width="1920" height="1080" loading="lazy">
+        <video playsinline muted preload="none" data-plan="/cinema/avion-16x9-leger.mp4{{versionFilm}}" hidden aria-hidden="true"></video>
+        <div class="transforme" hidden>
+          <a class="zoom" href="/cinema/cours-hugo.webp">
+            <img src="/cinema/cours-hugo.webp" width="2048" height="1280" alt="Dans le cours de français, la réponse a été écrite sous la question dans Doclia.">
+            <span>{{i:zoom}} Agrandir le cours</span>
+          </a>
+        </div>
+      </div>
+      <div class="scene-liens">
+        <a class="text-link geste" href="#classeurs"><span>Voir le classeur</span></a>
+        <a class="text-link zoom original" data-texte="Manuscrit du cours de français sur le poème de Victor Hugo." href="/cinema/manuscrit.png">{{i:zoom}} <span>Voir le manuscrit</span></a>
+      </div>
+      <p class="sr" role="status"></p>
+    </div>
+    <div class="exemple">
+      <p class="rubrique">Français <span>·</span> Victor Hugo</p>
+      <h2>Demain, dès l’aube…</h2>
+      <nav class="chapitres" aria-label="Les gestes du film">
+        <a href="#scanner">Écrire</a>
+        <a href="#reformuler">Reformuler</a>
+        <a href="#classeurs">Retrouver</a>
+      </nav>
+      <div id="scanner" class="passage">
+        <p>Après le scan, relis le texte sur ton ordinateur. Tu peux le corriger et écrire directement sous la question.</p>
+        <div class="extrait">
+          <p>Pourquoi le poète ne décrit-il presque pas le paysage ?</p>
+          <p><mark>Il pense à sa fille.</mark></p>
+        </div>
+        <a class="text-link zoom lire-cours" data-texte="Question et réponse sur la fiche « Demain, dès l’aube… » dans l’éditeur de Doclia." href="/cinema/cours-hugo.webp">{{i:zoom}} Voir la réponse dans Doclia</a>
+      </div>
+      <div id="reformuler" class="passage">
+        <p>Une consigne te bloque ? Demande à Doclia de la formuler autrement. À toi de rédiger la réponse.</p>
+        <div class="extrait">
+          <p>En quoi la marche du poète reflète-t-elle son état d’esprit ?</p>
+          <p><mark>Que dit sa façon de marcher sur ce qu’il ressent ?</mark></p>
+        </div>
+        <a class="text-link zoom preuve-francais" data-texte="Dans Doclia, la consigne sur la marche du poète est reformulée. L’élève peut créer un document avec le texte obtenu." data-zoom="tel" href="/cinema/09-marche.webp">{{i:zoom}} Voir la reformulation dans Doclia</a>
+      </div>
+      <nav class="episodes" aria-label="Les exemples de la page Élèves">
+        <a class="text-link" href="/eleves#scanner">Tu réponds où ?</a>
+        <a class="text-link" href="/eleves#reformuler">Une phrase te bloque ?</a>
+      </nav>
+    </div>
+  </div>
+</section>
+<section class="retrouver" id="classeurs" aria-labelledby="classe">
+  <div class="wrap suite">
+    <div class="vraie-page">
+      <div class="fond-cahier"></div>
+      <a class="zoom mobile-doclia" data-zoom="tel" href="/cinema/04-francais.webp">
+        <img src="/cinema/04-francais.webp" width="780" height="1536" alt="Le classeur Français de Doclia sur téléphone. Le cours « Victor Hugo — Demain, dès l’aube » apparaît en première ligne." loading="lazy">
+        <span>{{i:zoom}} Agrandir le classeur</span>
+      </a>
+    </div>
+    <div class="revision">
+      <p class="rubrique">Ton classeur de français</p>
+      <h2 id="classe">Ce soir, tu sais où le retrouver.</h2>
+      <p>Range ta fiche dans le classeur « Français ». Pour réviser dans le bus ou chez toi, rouvre le cours sur ton téléphone. Ta réponse est toujours là.</p>
+      <a class="text-link zoom telephone" data-texte="Le cours de Victor Hugo dans le visualiseur sur téléphone." data-zoom="tel" href="/cinema/10-telephone.webp">{{i:zoom}} Voir le cours sur téléphone</a>
+      <div class="actions">
+        <a class="btn" href="{{eleveUrl}}">Essayer Doclia</a>
+        <a class="text-link" href="/eleves">Découvrir Solo</a>
+      </div>
+      <div class="conditions">
+        <p><b>7 jours sans carte</b> ou 30 jours avec carte. Solo coûte 48 € par an. Avec carte, tu paies l’année à la fin de l’essai, sauf résiliation. <a href="/tarifs#essais">Détail des essais</a></p>
+        <p>Avant 15 ans, un parent doit autoriser ton inscription. C’est lui qui pourra t’abonner. <a href="/familles#commencer">Infos pour les familles</a></p>
+      </div>
+      <div class="txt-film">{{transcriptionDemain}}</div>
+    </div>
+  </div>
+</section>
+{{lecteurDemain}}

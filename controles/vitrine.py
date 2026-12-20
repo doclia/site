@@ -71,8 +71,11 @@ def check_pages(page):
         expect(page.locator("main h1")).to_have_count(1)
         check_copy(page, path)
         expect(page.locator('img:not([src]), img[src=""]')).to_have_count(0)
-        expect(page.locator(".top .btn")).to_have_attribute("href", CHOIX)
-        expect(page.locator(f'footer a[href="{CHOIX}"]')).to_have_count(1)
+        inscription = ELEVE if path == "/demain" else CHOIX
+        expect(page.locator(".top .btn")).to_have_attribute("href", inscription)
+        expect(page.locator(f'footer a[href="{inscription}"]')).to_have_count(1)
+        expect(page.locator('script[src^="/cinema/provenance.js"]')).to_have_count(
+            int(path in ("/", "/eleves", "/demain")))
         expect(page.locator('footer a[href="/plaquettes"]')).to_have_count(1)
         expect(page.locator('footer a[href="https://www.tiktok.com/@doclia.fr"]')).to_have_count(1)
         expect(page.locator('.btn[href^="/essai"]')).to_have_count(0)
@@ -95,7 +98,7 @@ def check_pages(page):
             if dest.scheme:
                 assert attr == "href" and dest.scheme in {"https", "tel", "mailto"}, ref
                 continue
-            if dest.path.startswith(("/images/", "/videos/", "/assets/", "/media/")):
+            if dest.path.startswith(("/images/", "/videos/", "/assets/", "/media/", "/cinema/")):
                 assert (SITE / dest.path.lstrip("/")).is_file(), ref
             else:
                 assert dest.path in ROUTES, (path, ref)
@@ -584,7 +587,7 @@ if __name__ == "__main__":
         raise SystemExit("Ces scénarios de formulaires sont réservés au serveur local.")
     issues = []
     with sync_playwright() as pw:
-        browser = pw.chromium.launch()
+        browser = pw.chromium.launch(executable_path=os.getenv("CHROMIUM"))
         for width, touch in ((1440, False), (390, True)):
             page = browser.new_page(viewport={"width": width, "height": 844}, has_touch=touch,
                                     reduced_motion="reduce", locale="fr-FR")

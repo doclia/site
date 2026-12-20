@@ -1,0 +1,171 @@
+/* Doclia Solo — de la lumière du film au classeur de français. */
+.p-demain .wide-nav { flex-wrap:wrap; justify-content:center; row-gap:0 }
+.p-demain .top { border-color:#17324c16 }
+.p-demain .btn { font-size:1rem }
+.p-demain .account .btn { font-size:.94rem }
+.aurore { isolation:isolate; position:relative; overflow:hidden; background:#0b2136; color:white }
+.envol { display:block; position:absolute; inset:0; z-index:-1; overflow:hidden }
+.envol img { width:100%; height:100%; object-fit:cover; object-position:74% 49% }
+.envol:after { content:""; position:absolute; inset:-1px; background:linear-gradient(90deg,rgba(8,30,51,.93),rgba(8,30,51,.76) 34%,rgba(8,30,51,.46) 47%,rgba(8,30,51,.06) 62%,transparent 73%) }
+.ouverture { padding-block:clamp(3.35rem,5.45vw,6.6rem) clamp(3.85rem,6.15vw,7.3rem) }
+.debut { width:min(51%,39rem) }
+.accroche { display:flex; align-items:center; gap:.77rem; margin-bottom:1.04rem; font-size:1.03rem; color:#fff6df; font-weight:580; letter-spacing:-.01em; line-height:1.35 }
+.accroche:before { content:""; width:1.9rem; height:2px; background:#ffcf51; border-radius:2px }
+.demain h1 { font-size:clamp(2rem,4.45vw,4rem); line-height:1.085; letter-spacing:-.053em; font-weight:780; text-wrap:initial; color:#fff }
+.demain .marked { display:inline-block; max-width:100%; margin-top:.045em; font-size:1.19em; white-space:normal; color:#99e4d7 }
+.debut .lead { max-width:min(38ch,93%); margin-top:1.9rem; color:#f3f8fe; line-height:1.5; font-size:clamp(1.03rem,1.42vw,1.29rem) }
+.debut-actions { margin-top:1.75rem; gap:.9rem }
+.debut-actions .btn { min-height:3.58rem; line-height:1.21; padding:.78rem 1.52rem; border:1.5px solid var(--aqua) }
+.debut-actions .btn:not(.outline) { background:var(--aqua); color:#0d3453; font-weight:730 }
+.debut-actions .btn:not(.outline):hover { background:#bcf5e8 }
+.debut-actions .btn.outline { background:rgba(8,27,45,.45); color:white; border-color:#cddce3; gap:.65rem; padding:.25rem 1.4rem }
+.debut-actions .btn.outline:hover { background:#254962 }
+.debut-actions .btn:focus-visible { outline-color:var(--yellow) }
+.debut-actions small { display:block; font-size:.875rem; margin-top:.21em; font-weight:530 }
+.debut .reassure { font-size:.94rem; margin-top:1.3rem; line-height:1.55; letter-spacing:-.012em; color:#f3f8fe; gap:.4rem }
+.debut .reassure .icon { width:1.33rem; height:1.33rem; color:var(--aqua) }
+.debut b { color:#fff }
+#choix-solo { margin:.12rem 0 0 1.73rem; font-size:.9rem; color:#d5e5ee; letter-spacing:-.006em }
+@media (orientation:portrait) { .debut .paysage,.txt-film .paysage { display:none } }
+@media (orientation:landscape) { .debut .portrait,.txt-film .portrait { display:none } }
+.papier { background:linear-gradient(#fffaf0,white 84%); padding-block:clamp(3.25rem,6vw,6.2rem) clamp(3rem,6.4vw,6.8rem) }
+.histoire,.suite { display:grid; grid-template-columns:minmax(0,1.16fr) minmax(0,1fr); align-items:center; gap:clamp(2rem,5.6vw,7.6rem) }
+.scene { width:100%; justify-self:center; min-width:0 }
+.plan-film { isolation:isolate; position:relative; aspect-ratio:16/9; border-radius:1.35rem; background:#ecf5f2; box-shadow:0 16px 42px -20px #16385850 }
+.plan-film:before { content:""; position:absolute; z-index:-1; inset:0; transform:rotate(-3.2deg); background:#b9e8dc; border-radius:inherit }
+.plan-film>img,.plan-film>video,.transforme { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; border-radius:inherit }
+.transforme { overflow:hidden }
+.transforme .zoom { border:0; border-radius:inherit; height:100%; display:flex; align-items:center; background:#fff }
+.transforme .zoom img { object-fit:cover; object-position:50% 40%; height:100% }
+.transforme span,.mobile-doclia span { display:flex; gap:.46rem; align-items:center; position:absolute; bottom:.75rem; right:.75rem; font-size:.875rem; border-radius:999px; padding:.6rem 1rem; background:white; box-shadow:0 3px 17px #16385829; color:var(--blue); font-weight:650 }
+.scene-liens { display:flex; flex-wrap:wrap; justify-content:space-between; gap:0 1rem; margin-top:1rem }
+.scene-liens .text-link,.lire-cours,.telephone,.txt-film .text-link { font-size:.95rem; line-height:1.35 }
+.p-demain .zoom.text-link { display:inline-flex; background:none; box-shadow:none; border:none; border-radius:0 }
+.p-demain .zoom .icon { width:1.18rem; height:1.18rem; background:none; border:none; box-shadow:none; position:static; padding:0 }
+.p-demain .zoom.text-link:hover,.transforme .zoom:hover { transform:none }
+.geste { color:#184875 }
+.geste .icone-lire { display:inline-block; width:1.22rem; height:1.22rem; flex:none }
+.scene-liens .original { color:#36516b }
+.rubrique { font-size:.95rem; font-weight:680; letter-spacing:.008em; color:var(--deep) }
+.rubrique span { padding-inline:.17rem }
+.exemple h2,.revision h2 { font-size:clamp(2rem,3.55vw,3rem); margin:.56rem 0 1rem; letter-spacing:-.048em }
+.exemple { max-width:36rem; min-width:0 }
+.chapitres { display:flex; align-items:stretch; gap:clamp(.65rem,2vw,2.1rem); border-bottom:1px solid #c9dade; flex-wrap:wrap }
+.chapitres a { display:flex; align-items:center; min-height:3rem; color:#36546c; font-weight:590; font-size:1rem; padding:.35rem 0 .45rem; line-height:1.36; border-bottom:3px solid transparent; margin-bottom:-1px }
+.chapitres a:hover,.chapitres a[aria-current] { border-bottom-color:var(--sea); color:var(--deep) }
+.passage { padding-top:1rem; scroll-margin-top:6rem }
+.passage>p,.revision>p:not(.rubrique) { font-size:1.075rem; line-height:1.55; letter-spacing:-.007em; max-width:46ch }
+.extrait { border-left:3px solid #74caba; padding-left:1.3rem; font-size:1.08rem; margin:1.3rem 0 .5rem; color:var(--ink); line-height:1.48 }
+.extrait p:first-child { font-style:italic; font-family:Georgia,serif; font-size:1.3rem; line-height:1.36 }
+.extrait p+p { margin-top:.53rem }
+.extrait mark { padding:0 .085em; background:linear-gradient(0deg,transparent 11%,#ffdd779f 11% 44%,transparent 44%); font-weight:680; color:var(--ink) }
+.episodes { display:flex; flex-wrap:wrap; gap:0 1.4rem; border-top:1px solid #c9dade; margin-top:.8rem; padding-top:.35rem }
+.episodes .text-link,.preuve-francais { font-size:.94rem }
+.episodes .text-link { color:var(--blue); text-decoration:underline; text-underline-offset:.2rem }
+.p-demain .zoom-dialog--tel img { max-height:none; width:min(100%,27rem) }
+.p-demain .zoom-dialog--tel .zoom-dialog__cadre { max-width:min(100%,27rem); margin-inline:auto }
+.retrouver { background:linear-gradient(112deg,#effbf7,#ecf8f6); padding:clamp(3rem,5.2vw,5.8rem) 0; overflow:clip }
+.suite { grid-template-columns:minmax(0,1fr) minmax(0,.92fr) }
+.vraie-page { grid-column:2; grid-row:1; position:relative; isolation:isolate; display:grid; place-items:center }
+.fond-cahier { position:absolute; inset:4% 2%; transform:rotate(5deg); z-index:-1; background:linear-gradient(#20776b1a 1px,transparent 1px),linear-gradient(90deg,#20776b1a 1px,transparent 1px); background-size:1.62rem 1.62rem; mask-image:radial-gradient(closest-side,black 65%,transparent) }
+.mobile-doclia { width:min(100%,20rem); max-height:31.5rem; border-radius:1.75rem; border:5px solid var(--ink); box-shadow:13px 15px 0 #9de0cf,0 22px 38px #123c5424 }
+.mobile-doclia img { aspect-ratio: .635; object-fit:cover; object-position:top }
+.mobile-doclia span { background:var(--ink); color:#fff; right:auto; left:50%; transform:translateX(-50%); white-space:nowrap; max-width:96% }
+.p-demain .mobile-doclia .icon { color:white }
+.revision { grid-row:1; grid-column:1; min-width:0 }
+.revision h2 { max-width:19ch; text-wrap:balance }
+.revision .actions { margin-top:.84rem; gap:.4rem 1.4rem }
+.revision .text-link.telephone { margin-top:.4rem }
+.conditions { margin-top:1.2rem; font-size:.92rem; line-height:1.55; max-width:54ch }
+.conditions p+p { margin-top:.56rem }
+.txt-film { margin-top:.38rem }
+.film-demain .film-player video { background:#0b2238 }
+@media (orientation:landscape) and (max-height:520px) {
+  .film-demain .film-player.paysage { max-width:calc((96dvh - 68px) * 16 / 9) }
+  .film-demain .film-player.portrait { max-width:calc((96dvh - 68px) * 9 / 16) }
+}
+@media(min-width:105em) {
+  .envol { max-width:125rem; margin:auto }
+  .envol:after { background:linear-gradient(90deg,#0b2136,rgba(8,30,51,.73) 35%,rgba(8,30,51,.5) 49%,transparent 67%,transparent 94%,#0b2136) }
+  .ouverture { padding-block:5.25rem 8.5rem }
+}
+@media(max-width:63em) {
+  .debut { width:54% }
+  .envol img { object-position:85% 50% }
+  .envol:after { background:linear-gradient(90deg,#0b2136ed,#0b2136b8 42%,#0b213631 64%,transparent 75%) }
+  .debut-actions .btn,.debut-actions .btn.outline { padding-inline:1rem }
+  .debut .reassure { font-size:.875rem }
+  .histoire { grid-template-columns: minmax(0,1fr) minmax(0,1.1fr); gap:2.5rem }
+  .scene-liens .text-link,.lire-cours,.telephone { font-size:.9rem }
+}
+@media(max-width:53em) {
+  .debut .lead { max-width:96% }
+  .debut-actions .btn,.debut-actions .btn.outline { padding-inline:.83rem; font-size:.94rem }
+  .debut-actions { gap:.6rem }
+  .debut .reassure span span { display:block }
+}
+@media(max-width:43em) {
+  .aurore { text-align:center }
+  .envol { position:relative; inset:auto; width:100vw; height:clamp(13rem,77vw,30rem); margin-block:-1.6rem -1.4rem; left:50%; transform:translateX(-50%) }
+  .envol img { object-position:50% 37% }
+  .envol:after { background:linear-gradient(0deg,#0b2136 1%,rgba(11,33,54,.86) 9%,transparent 30%,transparent 77%,#0b2136 100%) }
+  .ouverture { padding-block:clamp(1.45rem,6.35vw,2.4rem) 2.45rem }
+  .debut { width:100%; margin-inline:auto; max-width:31rem }
+  .accroche { justify-content:center; margin:0 0 .58rem; font-size:.94rem }
+  .accroche:before { display:none }
+  .demain h1 { font-size:clamp(1.72rem,9.44vw,3.4rem) }
+  .debut .lead { margin:0 auto; line-height:1.46; font-size:1.025rem; max-width:35ch; text-wrap:balance }
+  .debut-actions { justify-content:center; gap:.6rem; margin-top:1.2rem }
+  .debut-actions .btn,.debut-actions .btn.outline { padding-inline:1.06rem; font-size:.97rem; gap:.4rem; min-height:3.32rem }
+  .debut-actions .btn.outline .icon { width:1.3rem }
+  .debut .reassure { margin:1rem auto 0; justify-content:center; text-wrap:balance }
+  .debut .reassure .icon { display:none }
+  .debut .reassure span span { display:inline-block }
+  #choix-solo { font-size:.875rem; margin-top:.28rem; margin-left:0 }
+}
+@media(max-width:48em) {
+  .histoire,.suite { grid-template-columns:minmax(0,1fr); gap:1.55rem; max-width:33rem }
+  .scene { width:97% }
+  .scene-liens { margin-top:.54rem }
+  .exemple h2,.revision h2 { font-size:clamp(1.85rem,7.3vw,2.38rem) }
+  .exemple h2 { margin-bottom:.55rem }
+  .passage>p,.revision>p:not(.rubrique) { font-size:1rem }
+  .extrait { padding-left:.9rem; font-size:1.02rem }
+  .extrait p:first-child { font-size:1.23rem }
+  .chapitres { gap:clamp(.75rem,5.8vw,1.55rem) }
+  .chapitres a { font-size:.94rem }
+  .vraie-page { grid-area:initial; margin-bottom:.35rem }
+  .mobile-doclia { width:min(76%,17rem); max-height:23.2rem }
+  .revision { grid-area:initial }
+  .revision .actions { gap:.4rem 1rem }
+  .revision .actions .btn { padding-inline:1.2rem }
+  .papier { padding-top:2.55rem }
+}
+@media(max-width:23em) {
+  .debut-actions { gap:.45rem }
+  .debut-actions .btn,.debut-actions .btn.outline { padding-inline:.72rem; font-size:.9rem }
+  .accroche { font-size:.9rem }
+  .debut .lead { font-size:1rem; line-height:1.39 }
+  .chapitres { gap:.94rem }
+  .chapitres a { font-size:.875rem }
+  .scene-liens { gap:0 .4rem }
+  .scene-liens .text-link { font-size:.875rem }
+}
+@media(max-width:20.55em) {
+  .debut-actions .btn.outline .icon { display:none }
+  .scene-liens { justify-content:center; column-gap:1rem }
+}
+@media(max-width:43em) and (max-height:42em) {
+  .ouverture { padding-block:1.12rem 1.85rem }
+  .envol { height:clamp(11.25rem,66vw,16rem) }
+  .debut-actions { margin-top:.8rem }
+  .debut .reassure { margin-top:.65rem }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .transforme:not([hidden]) { animation:apparition .45s ease both }
+  @keyframes apparition { from { opacity:0 } to { opacity:1 } }
+}
+@media(prefers-reduced-motion:reduce) {
+  .p-demain * { animation:none!important; transition:none!important }
+  .p-demain .btn:hover,.p-demain .zoom:hover { transform:none }
+}

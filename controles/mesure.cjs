@@ -7,17 +7,19 @@ const vm = require("node:vm");
 
 const mesure = fs.readFileSync(path.join(__dirname, "../media/mesure.js"), "utf8");
 const vercel = fs.readFileSync(process.argv[2], "utf8");
-const campagneDemain = fs.readFileSync(path.join(__dirname, "../outils/vitrine/preview_solo/mesure-demain.js"), "utf8");
+const campagneDemain = fs.readFileSync(path.join(__dirname, "../cinema/provenance.js"), "utf8");
 async function visite(href, referrer, exercice = null) {
   const handlers = {};
-  const rappel = {href: "https://doclia.fr/demain"};
+  const anchor = href => ({href, getAttribute: name => name === "href" ? href : null});
+  const rappel = anchor("https://doclia.fr/demain");
+  const essai = anchor("https://doclia.app/register/eleve");
   const calls = [];
   const location = new URL(href);
   const document = {
-    querySelector: sel => sel === 'a.rappel[href="/demain"]' ? rappel : null,
+    querySelector: () => null,
     addEventListener(type, cb) { handlers[type] = event => cb({...event, type}); },
     currentScript: {src: new URL("/_vercel/insights/script.js", location).href, dataset: {}},
-    querySelectorAll: () => [], referrer,
+    querySelectorAll: sel => sel === 'a[href]' ? [rappel, essai] : [], referrer,
   };
   Object.defineProperty(document, "cookie", {set() { throw new Error("Écriture d’un cookie"); }});
   const ctx = vm.createContext({
@@ -34,7 +36,7 @@ async function visite(href, referrer, exercice = null) {
   vm.runInContext(vercel, ctx, {timeout: 1000});
   if (exercice) {
     vm.runInContext(campagneDemain, ctx, {timeout: 1000});
-    exercice(handlers, rappel);
+    exercice(handlers, rappel, essai);
   }
   await new Promise(resolve => setImmediate(resolve));
   return calls;
@@ -63,17 +65,30 @@ async function visite(href, referrer, exercice = null) {
   const slug = origin + "demain";
   const landing = slug + "?utm_source=tiktok&utm_medium=social&utm_campaign=demain&utm_content=profil";
   const params = new URL(landing).search;
-  await visite(origin + params + "&ticket=secret&fbclid=123#contenu", "", (_, link) => {
-    assert.equal(link.href, landing);
+  const register = "https://doclia.app/register/eleve";
+  const tags = "?utm_source=tiktok&utm_campaign=demain";
+  await visite(origin + params + "&ticket=secret&fbclid=123#contenu", "", (_, link, essai) => {
+    assert.equal(link.href, slug + tags);
+    assert.equal(essai.href, register + tags);
   });
-  await visite(origin + "?utm_source=prenom&utm_content=personne&code=123", "", (_, link) => {
-    assert.equal(link.href, slug);
-  });
+  for (const support of ["instagram", "facebook", "tiktok", "linkedin", "youtube"]) {
+    for (const nom of ["demain", "tu_reponds_ou", "reformulation", "tous_tes_cours"]) {
+      const duo = "?utm_source=" + support + "&utm_campaign=" + nom;
+      await visite(slug + duo, ref, (_, link, essai) => assert.equal(essai.href, register + duo));
+    }
+  }
+  for (const q of ["?utm_source=prenom&utm_content=personne&code=123", "?utm_campaign=demain",
+                   "?utm_source=tiktok&utm_campaign=test", tags + "&utm_campaign=demain",
+                   tags + "&utm_source=linkedin", "?utm_source=exemple&utm_campaign=demain"]) {
+    await visite(origin + q, "", (_, link, essai) => {
+      assert.equal(link.href, slug);
+      assert.equal(essai.href, register);
+    });
+  }
   const lien = (href, parent) => ({
     target: {closest: () => ({href, pathname: new URL(href).pathname,
-      closest: el => parent === el, matches: el => parent === el})}
+      closest: el => el.split(",").includes(parent), matches: el => parent === el})}
   });
-  const register = "https://doclia.app/register/eleve";
   const gestes = ({click, auxclick, playing}) => {
     click(lien("https://doclia.app/login", "header"));
     click({...lien(register, "footer"), defaultPrevented: true});
@@ -81,7 +96,7 @@ async function visite(href, referrer, exercice = null) {
     const play = {target: {matches: el => el === ".film-demain video"}};
     playing(play);
     playing(play);
-    click(lien(register, "dialog"));
+    click(lien(register + tags, "dialog"));
     click(lien(register, ".demain"));
   };
   const events = await visite(landing + "&token=secret#ancre", ref, gestes);
@@ -93,10 +108,15 @@ async function visite(href, referrer, exercice = null) {
     assert(!JSON.stringify(req).includes("secret"));
   }
   const accueil = await visite(origin, "", ({click}) => {
-    click(lien(register, ".intro"));
+    click(lien(register, ".hero"));
     click(lien(slug, ".rappel"));
   });
-  assert.deepEqual(accueil.map(req => req.body.en), [undefined, "demain_rappel"]);
+  assert.deepEqual(accueil.map(req => req.body.en), [undefined, "accueil_essai", "demain_rappel"]);
+  const eleves = await visite(origin + "eleves" + tags, ref, ({click}, _, essai) => {
+    click(lien(essai.href, "#scanner"));
+  });
+  assert.equal(eleves[1].body.en, "eleves_essai");
+  assert.deepEqual(eleves[1].body.ed, {emplacement: "scanner"});
   const direct = await visite(slug, "", ({auxclick}) => auxclick({...lien(register, ".demain"), button: 1}));
   assert.deepEqual(direct[1].body.ed, {emplacement: "haut", film: false});
   for (const uri of [origin + "preview_solo/demain", origin + "aesh", "https://exemple.vercel.app/demain"]) {

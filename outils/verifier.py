@@ -32,7 +32,7 @@ for nom in PAGES:
         if nom.startswith("preview_solo/"):
             fragment = fragment.replace('href="/preview_solo/eleves"', 'href="/eleves"')
             fragment = fragment.replace('href="/preview_solo"', 'href="/"').replace('href="/preview_solo#', 'href="/#')
-        if nom == "preview_solo/demain.html":
+        if nom in ("demain.html", "preview_solo/demain.html"):
             lien = 'href="https://doclia.app/register/eleve"'
             if fragment.count(lien) != 1:
                 erreurs.append(f"{nom} : lien élève manquant dans le bloc {bloc}")
@@ -66,7 +66,7 @@ for nom in PAGES:
             if tag.startswith('<link rel="canonical"') and url.startswith("https://doclia.fr/"):
                 continue
             if re.match(r"(https?:)?//", url): erreurs.append(f"{nom} : ressource externe {url}")
-for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css"), *ROOT.glob("preview_solo/*.css")]:
+for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css"), *ROOT.glob("cinema/*.css"), *ROOT.glob("preview_solo/*.css")]:
     for url in re.findall(r"url\(([^)]+)\)", css.read_text(encoding="utf-8")):
         if re.match(r"['\"]?(https?:)?//", url): erreurs.append(f"{css.name} : ressource externe {url}")
     if "@import" in css.read_text(encoding="utf-8"): erreurs.append(f"{css.name} : @import")
