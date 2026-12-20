@@ -432,7 +432,11 @@ def check_flow(page, touch):
 
 def check_demain(page, touch):
     expect(page.locator(".controle .plane")).to_be_visible()
-    expect(page.locator("h1")).to_have_text("Ton cours ?Dans ta poche.")
+    expect(page.locator('[href="/familles#commencer"]')).to_have_count(1)
+    expect(page.locator('[href="/tarifs#essais"]')).to_have_count(1)
+    expect(page.locator("#classeurs")).to_contain_text("sauf résiliation")
+    expect(page.locator("video, [data-demain], .raccord, script[src*='demain.js']")).to_have_count(0)
+    expect(page.locator("h1")).to_have_text("Ton cours, il est où ?Dans ta poche.")
     expect(page.locator(".secondary-hero .reassure")).to_have_text(LIGNE_SOLO)
     expect(page.locator("main")).not_to_contain_text("AESH")
     expect(page.locator(".lesson")).to_contain_text("Français · Victor Hugo")
@@ -474,6 +478,7 @@ def check_solo(page, touch):
         if path == "/":
             rappel = page.locator(".intro .rappel")
             expect(rappel).to_have_attribute("href", prefix + "/demain")
+            expect(rappel).to_have_text("Ton cours, il est où ?")
             expect(rappel.locator(".plane")).to_be_visible()
             rappel.tap() if touch else rappel.press("Enter")
             expect(page).to_have_url(BASE + prefix + "/demain")

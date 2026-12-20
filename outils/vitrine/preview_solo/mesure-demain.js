@@ -2,6 +2,24 @@
 // Un premier geste par catégorie et par affichage. Aucune mémoire entre les pages.
 (() => {
   if (location.hostname !== "doclia.fr" || !["/", "/demain"].includes(location.pathname)) return;
+  // Le rappel ne remplace jamais la provenance par « accueil ». Les liens vers l’application restent nus.
+  const rappel = location.pathname === "/" && document.querySelector('a.rappel[href="/demain"]');
+  if (rappel) {
+    const origine = new URL(location.href).searchParams;
+    const destination = new URL(rappel.href);
+    const autorises = {
+      utm_source: ["tiktok", "instagram", "youtube", "facebook", "linkedin"],
+      utm_medium: ["social", "paid_social"],
+      utm_campaign: ["demain"],
+      utm_content: ["profil", "film_90s", "spot_30s_story"]
+    };
+    for (const [cle, valeurs] of Object.entries(autorises)) {
+      const valeur = origine.get(cle);
+      if (valeurs.includes(valeur)) destination.searchParams.set(cle, valeur);
+    }
+    if (destination.searchParams.has("utm_source")) rappel.href = destination.href;
+  }
+
   const vus = new Set();
   function noter(name, data = {}) {
     if (vus.has(name) || typeof window.va !== "function") return;

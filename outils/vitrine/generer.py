@@ -224,28 +224,47 @@ def render_page(values):
     return re.sub(r"\n{3,}", "\n\n", doc) + "\n"
 
 
-MEDIAS_DEMAIN = ("demain.mp4", "demain.webp", "demain.fr.vtt", "demain.fr.txt")
+FORMATS_DEMAIN = {"16x9": ("paysage", "1920", "1080"), "9x16": ("portrait", "1080", "1920")}
+MEDIAS_DEMAIN = tuple(f"films/demain-{fmt}.{ext}" for fmt in FORMATS_DEMAIN
+                      for ext in ("mp4", "webp", "fr.vtt", "fr.txt")) + (
+    "visuels/avion-16x9.webp", "visuels/avion-16x9-leger.mp4",
+)
 
 
 def film_demain(dossier):
-    """Un lot complet ou aucun lecteur. Ne jamais présenter de bouton inactif."""
+    """Le serveur privé reçoit le lot complet. Le site ouvert à la relecture n’en reçoit rien."""
     if dossier is None:
-        return {"voirDemain": "", "transcriptionDemain": "", "lecteurDemain": "", "scriptDemain": ""}
-    path = "/preview_solo/demain"
-    media = [dossier / name for name in MEDIAS_DEMAIN]
-    for f in media:
+        return {"voirDemain": "", "transcriptionDemain": "", "lecteurDemain": "",
+                "scriptDemain": "", "raccord": "", "exemple": "{{ficheHugo}}"}
+    digest = sha256()
+    for f in [*(dossier / name for name in MEDIAS_DEMAIN), SOURCE / "preview_solo/demain.js",
+              SOURCE / "preview_solo/raccord.css"]:
         if not f.is_file() or not f.stat().st_size:
             raise ValueError(f"Livraison Demain incomplète, fichier manquant ou vide {f}")
-    digest = sha256()
-    for f in [*media, SOURCE / "preview_solo/demain.js"]:
         digest.update(f.read_bytes())
+    version = "?v=" + digest.hexdigest()[:12]
+    boutons, textes, lecteurs = [], [], []
+    for fmt, (orientation, largeur, hauteur) in FORMATS_DEMAIN.items():
+        url = "/preview_solo/demain-" + fmt
+        boutons.append(f'<a class="btn outline {orientation}" href="{url}.mp4{version}" data-demain="{fmt}">'
+                       '{{i:play}} <span>Voir le film <small>1 min 30 s</small></span></a>')
+        textes.append(f'<a class="text-link {orientation}" href="{url}.fr.txt{version}">'
+                      '{{i:doc}} Lire la transcription</a>')
+        lecteurs.append(compose(read("preview_solo/film.html"), {
+            "filmUrl": url, "versionFilm": version, "format": fmt, "eleveUrl": ELEVE,
+            "orientation": orientation, "largeur": largeur, "hauteur": hauteur,
+        }))
     return {
-        "filmUrl": path, "versionFilm": "?v=" + digest.hexdigest()[:12],
-        "scriptDemain": '\n  <script src="/preview_solo/demain.js{{versionFilm}}" defer></script>',
-        "voirDemain": ('\n        <a class="btn outline" href="{{filmUrl}}.mp4{{versionFilm}}" data-demain>'
-                       '{{i:play}} <span>Voir le film <small>1 min 30 s</small></span></a>'),
-        "transcriptionDemain": '\n      {{transcription}}',
-        "lecteurDemain": "\n" + read("preview_solo/film.html"),
+        "versionFilm": version,
+        "scriptDemain": ('\n  <link rel="stylesheet" href="/preview_solo/raccord.css{{versionFilm}}">'
+                         '\n  <script src="/preview_solo/demain.js{{versionFilm}}" defer></script>'),
+        "voirDemain": "\n        " + "\n        ".join(boutons),
+        "transcriptionDemain": "\n      " + "\n      ".join(textes),
+        "lecteurDemain": "\n" + "\n".join(lecteurs),
+        "raccord": read("preview_solo/raccord.html"),
+        "exemple": ('<details class="ecriture" id="scanner"><summary>Comment écrire dans le cours ? {{i:plus}}</summary>'
+                    '<p>Après le scan, relis le texte, corrige-le si besoin et écris ta réponse sous la question.</p>'
+                    '{{ficheHugo}}</details>'),
     }
 
 
@@ -259,7 +278,7 @@ def preview_solo(values, medias_demain=None):
     if page == "index":
         data["entree"] = "{{intro-eleve}}\n{{bandeau-aesh}}"
         data["entreePublic"] = ('<a class="audience rappel" href="/demain">{{avion}} '
-                                'Retrouve le cours du film {{i:arrow}}</a>')
+                                'Ton cours, il est où ? {{i:arrow}}</a>')
         data["accrocheEleve"] = ("Prends ton cours en photo. Avec Doclia Solo, tu peux écrire dessus, "
                                  "faire reformuler une consigne et retrouver tes cours par matière.")
         data["description"] = ("Photographie ton cours, écris directement dessus et retrouve-le pour réviser. "
@@ -274,10 +293,11 @@ def preview_solo(values, medias_demain=None):
     elif page == "demain":
         data["body"] = read("preview_solo/demain.html")
         data["essaiUrl"] = ELEVE
-        data["title"] = "Demain, contrôle de français. Ton cours ? Dans ta poche. — Doclia"
+        data["title"] = "Ton cours, il est où ? Dans ta poche. — Doclia"
         data["description"] = ("Retrouve le cours du film sur Victor Hugo. Photographie ta feuille, écris tes "
                                "réponses et range le cours dans ton classeur de français avec Doclia Solo.")
-        alt = "Doclia. Ton cours ? Dans ta poche. L’avion en papier et la fiche de français sur Victor Hugo."
+        alt = "Doclia. Ton cours, il est où ? Dans ta poche. L’avion en papier et la fiche de français sur Victor Hugo."
+        data["ficheHugo"] = read("preview_solo/fiche-hugo.html")
         data.update(film_demain(medias_demain))
     style = "preview_solo/solo.css"
     digest = sha256((SITE / style).read_bytes()).hexdigest()[:12]
@@ -337,7 +357,9 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--check", action="store_true", help="Signaler les pages non régénérées")
     args = parser.parse_args()
-    if any((OUT / "preview_solo" / name).exists() for name in MEDIAS_DEMAIN):
+    reserves = {Path(name).name for name in MEDIAS_DEMAIN}
+    if any(f.name in reserves or f.suffix.lower() in (".mp4", ".vtt", ".txt")
+           for f in (OUT / "preview_solo").rglob("*")):
         raise SystemExit("Conserver les médias de Demain hors du dépôt. Voir apercu_demain.py.")
     pages = dict(render())
     extra = {path.relative_to(OUT).as_posix() for folder in (OUT, OUT / "preview_solo")
