@@ -45,4 +45,6 @@ python3 -I controles/empreinte_legales.py /chemin/vers/Doclia_Pages_Legales_Appl
 
 Récupérer depuis `https://doclia.fr/_vercel/insights/script.js` le script officiel du site dans un fichier de test. Lancer `node controles/mesure.cjs /chemin/vers/script.js` pour contrôler les données de visite et de provenance hors réseau. Ce test n’envoie rien et ne lit pas le tableau de bord Vercel.
 
+Le client Vercel écarte les visites de navigateurs automatisés. Dans ce cas, `campagne.py` contrôle dans `window.vaq` que le lecteur demande exactement une fois la mesure de la lecture effective. Les résultats du contrôle ne permettent pas de conclure à la réception de données réelles dans Vercel.
+
 Après déploiement, vérifier les URL canoniques, les pages et les fichiers réellement servis, le code HTTP et les en-têtes de l’archive. Vérifier la lecture des films dans les deux orientations, avec et sans script. Contrôler le lien permanent et la zone du bouton du film avant, pendant et après la dernière image. Vérifier la provenance des visites réelles dans Web Analytics lorsque le tableau de bord est accessible.
