@@ -23,6 +23,7 @@ def verifier(browser, largeur, hauteur, source, script=True, reduire=False):
                                    reduced_motion="reduce" if reduire else "no-preference",
                                    service_workers="block")
     requetes, erreurs, clics, mesures = [], [], [], []
+    evenements = []
 
     def reseau(route):
         req = route.request
@@ -113,7 +114,15 @@ def verifier(browser, largeur, hauteur, source, script=True, reduire=False):
         assert not any(f"demain-{autre}" in u for u in requetes)
         assert medias() == {f"/cinema/demain-{fmt}.mp4", f"/cinema/demain-{fmt}.fr.vtt"}
         if transmis:
-            assert sum(m.get("en") == "demain_film" for m in mesures) == 1, mesures
+            # Le client Vercel ignore les navigateurs automatisés. Dans ce cas
+            # le script de campagne laisse les événements en attente dans vaq.
+            # Contrôler cette file sans simuler un visiteur auprès de Vercel.
+            if page.evaluate("navigator.webdriver && typeof window.va !== 'function'"):
+                evenements = page.evaluate("""() => window.vaq
+                    .filter(([type]) => type === 'event').map(([, item]) => item.name)""")
+            else:
+                evenements = [m.get("en") for m in mesures]
+            assert evenements.count("demain_film") == 1, evenements
         activer(page.locator(".geste"))
         expect(page.locator(".transforme")).to_be_visible(timeout=16000)
         assert ("/cinema/avion-16x9-leger.mp4" in medias()) == (not reduire)
@@ -132,8 +141,7 @@ def verifier(browser, largeur, hauteur, source, script=True, reduire=False):
     assert not erreurs, erreurs
     assert not any("exclu" in str(m) for m in mesures)
     contexte.close()
-    print(largeur, source, fmt, "script" if script else "sans script", "OK",
-          [m.get("en", "vue") for m in mesures])
+    print(largeur, source, fmt, "script" if script else "sans script", "OK", evenements)
 
 
 if __name__ == "__main__":
