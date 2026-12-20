@@ -35,8 +35,10 @@ python3 -I controles/empreinte_legales.py /chemin/vers/Doclia_Pages_Legales_Appl
 
 ## Campagne élève
 
+- Lancer `python3 -B -I controles/campagne.py` avec le serveur local sur le port 8787. Relancer avec `DOCLIA_BASE=https://doclia.fr` après déploiement. Le contrôle intercepte les envois Vercel et la navigation vers l’inscription pour éviter de créer des données. Pour choisir un autre Chromium compatible H.264, préciser `CHROMIUM=/chemin/vers/chromium`. Le dossier facultatif `DOCLIA_CAPTURES` doit être situé hors du dépôt.
+
 - Tester les trois adresses `/preview_solo`, `/preview_solo/demain` et `/preview_solo/eleves`. Vérifier le rappel, les captures du cours et du classeur, la reformulation et la destination des boutons, y compris avec JavaScript désactivé.
-- Vérifier le statut 200, les deux consignes de non-indexation et l’absence de requête de mesure. Le film de campagne doit rester absent de la version accessible par lien. Pour le tester, suivre la [procédure locale](../outils/vitrine/README.md#relecture-du-film-sur-une-machine-locale).
+- Vérifier le statut 200, les deux consignes de non-indexation et l’absence de requête de mesure. Le film de campagne reste absent de ces trois préversions. Pour y tester une autre livraison, suivre la [procédure locale](../outils/vitrine/README.md#relecture-du-film-sur-une-machine-locale).
 - L’essai des événements de campagne dans `mesure.cjs` utilise uniquement des requêtes simulées. Garder la simulation hors des pages de préversion.
 
 ## Mesure et déploiement

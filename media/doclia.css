@@ -860,3 +860,12 @@ nav.quick.wrap { margin-top:0; margin-bottom:40px; justify-content:center }
 @media (forced-colors:active) {
   .doclia-fin .doclia-inscription:not([hidden]) {outline:3px solid LinkText}
 }
+
+/* De l’accueil au film. */
+.audience.rappel { min-height:48px; padding:3px 17px 3px 7px; color:var(--blue) }
+.rappel .plane { position:static; flex:none; width:55px; transform:none }
+.rappel:hover { background:#cff2e8; text-decoration:underline; text-underline-offset:.2em }
+@media (max-width:23em) {
+  .audience.rappel { font-size:.785rem; padding-right:11px; gap:5px }
+  .rappel .plane { width:43px }
+}

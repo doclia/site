@@ -1,6 +1,6 @@
 # Vitrine Doclia
 
-L’accueil est servi à `/`. Le plan `/plan` et `/sitemap.xml` couvrent les 17 pages publiques. Le générateur écrit les pages HTML et le plan XML à la racine du dépôt. Vercel les sert telles quelles. Les pages de confirmation et les erreurs restent accessibles à leurs adresses historiques, hors du plan et de l’indexation.
+L’accueil est servi à `/`. Le plan `/plan` et `/sitemap.xml` couvrent les 18 pages publiques. Le générateur écrit les pages HTML et le plan XML à la racine du dépôt. Vercel les sert telles quelles. Les pages de confirmation et les erreurs restent accessibles à leurs adresses historiques, hors du plan et de l’indexation.
 
 ## Modifier les sources
 
@@ -18,18 +18,25 @@ python3 -I controles/serve.py . 8787 doclia.fr
 
 Ouvrir http://127.0.0.1:8787/ puis suivre les [contrôles](../../controles/LISEZMOI.md). Vérifier aussi l’impression A4 de `/fiche-famille` et de `/etablissements`.
 
+## Campagne élève sur le site public
+
+L’avion du haut de l’accueil mène à [Demain, dès l’aube…](https://doclia.fr/demain). Le gabarit public est `demain.html` dans ce dossier. Le film de 90 secondes, ses deux cadrages, les affiches, les pistes françaises et les transcriptions sont dans `/cinema/`. Le visiteur déclenche séparément le film et le dépliage de la feuille. L’accès à l’inscription élève est disponible dès l’arrivée. Le choix de la formule et de l’essai se fait dans l’application.
+
+- Modifier la page dans le gabarit, puis régénérer le site. Contrôler les chemins `/demain` et `/demain#classeurs` sur téléphone et ordinateur.
+- Garder hors du dépôt public les brouillons, les autres prises et les médias des épisodes en attente. Seules les ressources validées pour la mise en ligne sont livrées ici.
+
 ## Préversion de la campagne élève
 
 Les trois pages de relecture sont accessibles par lien. Elles ont chacune une balise robots et un en-tête HTTP de non-indexation. Elles restent hors du plan du site et sans mesure d’audience. Ne jamais confondre la non-indexation avec un contrôle d’accès.
 
 - `/preview_solo` propose un accueil qui donne la priorité aux élèves. Le rappel avec l’avion mène au cours du film. Le bandeau AESH reste juste sous l’introduction. Pour adapter l’ordre et les textes, voir `preview_solo()` dans `generer.py`, `intro-eleve.part.html` et `bandeau-aesh.part.html`.
-- `/preview_solo/demain` reprend la question et la réponse du film. La fiche de Victor Hugo et le classeur de français s’agrandissent au toucher et au clavier. « Essayer Doclia » ouvre l’inscription élève, y compris dans le menu et le pied de cette page de campagne. L’adresse proposée après validation est `https://doclia.fr/demain`.
+- `/preview_solo/demain` reprend la question et la réponse du film. La fiche de Victor Hugo et le classeur de français s’agrandissent au toucher et au clavier. « Essayer Doclia » ouvre l’inscription élève, y compris dans le menu et le pied de cette page de campagne. Le film est disponible sur la page publique `/demain`.
 - `/preview_solo/eleves` explique Solo par des exemples. La reformulation de la consigne est un exemple fixe qui fonctionne sans script, sans compte et sans envoi. Les boutons du contenu conduisent au formulaire élève. La formule et la durée de l’essai se choisissent dans l’application.
 - Les sources des deux nouvelles pages sont `preview_solo/demain.html` et `preview_solo/eleves.html` **dans ce dossier**. Les trois pages générées se trouvent dans `preview_solo/` à la racine du dépôt, avec leur style, les trois visuels de partage de 1 200 × 630 pixels, le dessin de la poche et les deux captures de l’application. Les autres rubriques renvoient à leur version publique.
 
 ### Relecture du film sur une machine locale
 
-Le film, son affiche, les sous-titres et la transcription restent **hors de ce dépôt public**. Les garder dans un dossier privé sur la machine de test. L’adresse de préversion sur doclia.fr ne propose aucun bouton de lecture tant que le film n’est pas diffusable. Le lecteur, le script et le gabarit sont dans `outils/`, exclu du déploiement.
+La préversion `/preview_solo/demain` reste sans film. Pour tester une autre livraison avant validation, garder son dossier privé et utiliser le serveur local. Les outils de relecture sont exclus du déploiement.
 
 Démarrer le serveur depuis la racine du site avec le dossier externe de livraison contenant les deux sous-dossiers `films/` et `visuels/`. Le premier fournit les deux montages de 90 secondes (`demain-16x9` et `demain-9x16`), chacun avec quatre extensions (`.mp4`, `.webp`, `.fr.vtt`, `.fr.txt`). Le second fournit l’image `avion-16x9.webp` et le plan silencieux `avion-16x9-leger.mp4`.
 
@@ -43,17 +50,18 @@ Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur �
 - L’image fixe de l’avion conserve le plan large sur téléphone. « Déplier la feuille » lance à la demande les quatre secondes silencieuses, une fois, puis affiche la ligne du classeur. Avec la réduction des animations, une économie de données signalée, une connexion 2G signalée ou sans script, le lien mène directement au classeur.
 - Vérifier le retour au bouton après la fermeture du lecteur, les conditions d’essai, l’accès pour les familles, la fiche et le classeur sans son ni mouvement. Seules les ressources utiles à cette relecture sont copiées depuis le lot privé.
 
-### Mesure prévue pour le lancement
+### Mesure de la campagne
 
-La simulation se trouve dans `preview_solo/mesure-demain.js` **dans ce dossier**. Elle n’est chargée sur aucune page. `node controles/mesure.cjs /chemin/vers/le/script-vercel.js` vérifie les événements avec le script officiel hors réseau.
+Le script `/cinema/provenance.js` s’exécute uniquement sur l’accueil, `/demain` et `/eleves` du domaine de production. Il transfère la paire `utm_source` et `utm_campaign` entre ces pages et vers l’inscription si les deux valeurs sont reconnues et présentes une seule fois. Exemple pour TikTok, `https://doclia.fr/demain?utm_source=tiktok&utm_campaign=demain`. Aucun identifiant, cookie ou stockage local. Les liens sans provenance restent directs.
 
-Après validation du lancement, prévoir le chargement du script de campagne après la mesure Vercel sur l’accueil et sur `/demain` uniquement. La simulation compte une fois par affichage chaque geste suivant.
+Chaque événement est compté au plus une fois par affichage.
 
 - `demain_rappel` lors de l’activation du rappel de l’accueil.
 - `demain_film` au premier démarrage réel du film.
-- `demain_essai` au premier clic vers l’inscription élève. Les deux propriétés indiquent l’emplacement du lien et si le film avait commencé.
+- `demain_essai` au premier clic vers l’inscription élève depuis le film ou la page. Deux propriétés indiquent l’emplacement du lien et si le film avait commencé.
+- `accueil_essai` et `eleves_essai` pour les clics vers le même formulaire depuis les deux autres pages.
 
-Utiliser par exemple `https://doclia.fr/demain?utm_source=tiktok&utm_medium=social&utm_campaign=demain&utm_content=profil` pour le lien stable du profil. Réserver `utm_content=film_90s` aux liens propres au film et `spot_30s_story` au lien de la story. Utiliser `paid_social` pour une publicité. Le rappel de l’accueil peut conserver ces libellés validés. Il ne crée aucune source interne. Les liens vers l’inscription restent directs, sans recopie de paramètres. Aucune valeur saisie par le visiteur, aucun identifiant de compte, aucun cookie ni stockage local n’est nécessaire.
+`node controles/mesure.cjs /chemin/vers/le/script-vercel.js` vérifie les événements avec le script officiel hors réseau.
 
 Comparer les premiers clics vers l’essai aux pages vues de `/demain` sur la même période et pour la même source disponible. Un rechargement est un nouvel affichage. Une saisie directe de doclia.fr ne permet pas de reconnaître le réseau d’origine. Un clic sortant ne confirme ni la création de compte, ni le choix d’un essai, ni un achat.
 

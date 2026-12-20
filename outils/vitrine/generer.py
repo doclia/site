@@ -31,6 +31,7 @@ NAV = {"eleves": "Élèves", "demo": "Démo", "familles": "Familles", "aesh": "A
        "etablissements": "Établissements", "tarifs": "Tarifs"}
 TITLES = {
     "index": "Doclia — Tes cours, à ta façon",
+    "demain": "Ton cours, il est où ? Dans ta poche.",
     "eleves": "Élèves et étudiants · Tous tes cours au même endroit",
     "demo": "Démo interactive · Compléter un cours sans le recopier",
     "familles": "Familles · Accompagner son enfant",
@@ -49,6 +50,8 @@ TITLES = {
     "conditions-de-vente": "Conditions générales de vente",
 }
 DESCRIPTIONS = {
+    "demain": ("Retrouve le cours du film sur Victor Hugo. Photographie ta feuille, écris tes "
+               "réponses et range le cours dans ton classeur de français avec Doclia Solo."),
     "index": "Photographie une feuille, écris directement dessus et retrouve-la dans ton classeur. Avec Doclia, tu peux travailler seul ou avec ton AESH.",
     "eleves": "Prends une feuille en photo, complète le cours et révise à ton rythme. Découvre les outils de Doclia pour les élèves et les étudiants.",
     "demo": "Essaie un exercice dans ton navigateur et regarde la visite de Doclia. Du scan d’une feuille au journal de bord, en 2 min 39 s.",
@@ -182,8 +185,8 @@ def head(page, preview=False):
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{description}}">
   <meta property="og:image" content="{{socialImage}}">{{socialAlt}}
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
+  <meta property="og:image:width" content="{{socialWidth}}">
+  <meta property="og:image:height" content="{{socialHeight}}">
   <meta name="twitter:card" content="summary_large_image">"""
     if preview:
         return '<meta name="robots" content="noindex, nofollow, noarchive">\n  ' + social
@@ -231,21 +234,26 @@ MEDIAS_DEMAIN = tuple(f"films/demain-{fmt}.{ext}" for fmt in FORMATS_DEMAIN
 )
 
 
-def film_demain(dossier):
-    """Le serveur privé reçoit le lot complet. Le site ouvert à la relecture n’en reçoit rien."""
+def film_demain(dossier, public=False):
+    """Le lecteur public et la relecture locale partagent les mêmes deux cadrages."""
     if dossier is None:
         return {"voirDemain": "", "transcriptionDemain": "", "lecteurDemain": "",
                 "scriptDemain": "", "raccord": "", "exemple": "{{ficheHugo}}"}
     digest = sha256()
-    for f in [*(dossier / name for name in MEDIAS_DEMAIN), SOURCE / "preview_solo/demain.js",
-              SOURCE / "preview_solo/raccord.css"]:
+    if public:
+        fichiers = [dossier / Path(name).name for name in MEDIAS_DEMAIN]
+        fichiers += [dossier / "demain.js", dossier / "demain.css"]
+    else:
+        fichiers = [dossier / name for name in MEDIAS_DEMAIN]
+        fichiers += [SOURCE / "preview_solo/demain.js", SOURCE / "preview_solo/raccord.css"]
+    for f in fichiers:
         if not f.is_file() or not f.stat().st_size:
             raise ValueError(f"Livraison Demain incomplète, fichier manquant ou vide {f}")
         digest.update(f.read_bytes())
     version = "?v=" + digest.hexdigest()[:12]
     boutons, textes, lecteurs = [], [], []
     for fmt, (orientation, largeur, hauteur) in FORMATS_DEMAIN.items():
-        url = "/preview_solo/demain-" + fmt
+        url = ("/cinema/demain-" if public else "/preview_solo/demain-") + fmt
         boutons.append(f'<a class="btn outline {orientation}" href="{url}.mp4{version}" data-demain="{fmt}">'
                        '{{i:play}} <span>Voir le film <small>1 min 30 s</small></span></a>')
         textes.append(f'<a class="text-link {orientation}" href="{url}.fr.txt{version}">'
@@ -254,13 +262,18 @@ def film_demain(dossier):
             "filmUrl": url, "versionFilm": version, "format": fmt, "eleveUrl": ELEVE,
             "orientation": orientation, "largeur": largeur, "hauteur": hauteur,
         }))
-    return {
+    lecteur = {
         "versionFilm": version,
+        "voirDemain": "\n        ".join(boutons),
+        "transcriptionDemain": "\n      ".join(textes),
+        "lecteurDemain": "\n".join(lecteurs),
+    }
+    if public:
+        return lecteur
+    return {
+        **lecteur,
         "scriptDemain": ('\n  <link rel="stylesheet" href="/preview_solo/raccord.css{{versionFilm}}">'
                          '\n  <script src="/preview_solo/demain.js{{versionFilm}}" defer></script>'),
-        "voirDemain": "\n        " + "\n        ".join(boutons),
-        "transcriptionDemain": "\n      " + "\n      ".join(textes),
-        "lecteurDemain": "\n" + "\n".join(lecteurs),
         "raccord": read("preview_solo/raccord.html"),
         "exemple": ('<details class="ecriture" id="scanner"><summary>Comment écrire dans le cours ? {{i:plus}}</summary>'
                     '<p>Après le scan, relis le texte, corrige-le si besoin et écris ta réponse sous la question.</p>'
@@ -277,8 +290,6 @@ def preview_solo(values, medias_demain=None):
             "socialImage": f"{ORIGIN}{prefix}/{page}-partage.jpg"}
     if page == "index":
         data["entree"] = "{{intro-eleve}}\n{{bandeau-aesh}}"
-        data["entreePublic"] = ('<a class="audience rappel" href="/demain">{{avion}} '
-                                'Ton cours, il est où ? {{i:arrow}}</a>')
         data["accrocheEleve"] = ("Prends ton cours en photo. Avec Doclia Solo, tu peux écrire dessus, "
                                  "faire reformuler une consigne et retrouver tes cours par matière.")
         data["description"] = ("Photographie ton cours, écris directement dessus et retrouve-le pour réviser. "
@@ -293,9 +304,8 @@ def preview_solo(values, medias_demain=None):
     elif page == "demain":
         data["body"] = read("preview_solo/demain.html")
         data["essaiUrl"] = ELEVE
-        data["title"] = "Ton cours, il est où ? Dans ta poche. — Doclia"
-        data["description"] = ("Retrouve le cours du film sur Victor Hugo. Photographie ta feuille, écris tes "
-                               "réponses et range le cours dans ton classeur de français avec Doclia Solo.")
+        data["title"] = TITLES["demain"] + " — Doclia"
+        data["description"] = DESCRIPTIONS["demain"]
         alt = "Doclia. Ton cours, il est où ? Dans ta poche. L’avion en papier et la fiche de français sur Victor Hugo."
         data["ficheHugo"] = read("preview_solo/fiche-hugo.html")
         data.update(film_demain(medias_demain))
@@ -317,6 +327,7 @@ def render(medias_demain=None):
         "mailUrl": "mailto:contact@doclia.fr", "courriel": "contact@doclia.fr",
         "versionSite": "?v=" + version, "stylePage": "",
         "socialImage": ORIGIN + "/images/img-8.jpg", "socialAlt": "",
+        "socialWidth": "1200", "socialHeight": "630",
         "essaiUrl": INSCRIPTION, "eleveUrl": ELEVE, "aeshUrl": AESH,
     }
     for part in SOURCE.glob("*.part.html"):
@@ -339,8 +350,22 @@ def render(medias_demain=None):
         if page == "index":
             values["presentation"] = compose(shared["presentation"], {**values, **film_values("demo")})
             values["entree"] = "{{bandeau-aesh}}\n{{intro-eleve}}"
-            values["entreePublic"] = '<p class="audience">{{i:cap}} Du collège aux études supérieures</p>'
+            values["entreePublic"] = ('<a class="audience rappel" href="/demain">{{avion}} '
+                                      'Ton cours, il est où ? {{i:arrow}}</a>')
             values["accrocheEleve"] = "Prends ton cours en photo. Doclia le transforme en texte que tu peux modifier, classer par matière et retrouver pour réviser."
+        if page == "demain":
+            values.update(film_demain(SITE / "cinema", public=True))
+            values["essaiUrl"] = ELEVE
+            values["socialImage"] = ORIGIN + "/cinema/affiche-partage.jpg"
+            values["socialWidth"], values["socialHeight"] = "1280", "720"
+            values["socialAlt"] = ('\n  <meta property="og:image:alt" content="Demain, dès l’aube… '
+                                   'L’avion en papier de Doclia survole les nuages au lever du soleil.">')
+            values["stylePage"] = ('\n  <link rel="stylesheet" href="/cinema/demain.css{{versionFilm}}">'
+                                   '\n  <script src="/cinema/demain.js{{versionFilm}}" defer></script>')
+        if page in ("index", "demain", "eleves"):
+            script = "cinema/provenance.js"
+            tag = sha256((SITE / script).read_bytes()).hexdigest()[:12]
+            values["stylePage"] += f'\n  <script src="/{script}?v={tag}" defer></script>'
         yield page + ".html", render_page(values)
         if page in ("index", "eleves"):
             yield "preview_solo/" + page + ".html", preview_solo(values)
@@ -360,7 +385,7 @@ if __name__ == "__main__":
     reserves = {Path(name).name for name in MEDIAS_DEMAIN}
     if any(f.name in reserves or f.suffix.lower() in (".mp4", ".vtt", ".txt")
            for f in (OUT / "preview_solo").rglob("*")):
-        raise SystemExit("Conserver les médias de Demain hors du dépôt. Voir apercu_demain.py.")
+        raise SystemExit("Aucun média du film ne doit être publié sous preview_solo/.")
     pages = dict(render())
     extra = {path.relative_to(OUT).as_posix() for folder in (OUT, OUT / "preview_solo")
              for path in folder.glob("*.html")} - set(pages)

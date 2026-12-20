@@ -114,7 +114,7 @@
         frame.className = 'zoom-dialog__cadre';
         frame.tabIndex = 0;
         const image = new Image();
-        image.alt = link.querySelector('img')?.alt || 'Capture agrandie';
+        image.alt = link.querySelector('img')?.alt || link.dataset.texte || 'Capture agrandie';
         image.src = link.getAttribute('href');
         dialog.setAttribute('aria-label', image.alt);
         frame.append(image);
