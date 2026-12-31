@@ -35,6 +35,8 @@ python3 -I controles/empreinte_legales.py /chemin/vers/Doclia_Pages_Legales_Appl
 
 ## Campagne élève
 
+- Lancer `python3 -B -I controles/go.py` pour vérifier les clics des deux profils et des quatre Stories, au clavier et en simulation tactile. Le navigateur reçoit les fichiers du serveur local sous l’origine attendue par le script. Les clics d’inscription sont interceptés, tout comme les mesures Vercel. Avec `DOCLIA_BASE=https://doclia.fr`, le test utilise la page publique. L’option `DOCLIA_LIRE_FORMULAIRE=1` vérifie séparément les données remises au formulaire élève par six requêtes GET sans exécuter les scripts de l’application. Aucun compte n’est créé.
+- Vérifier sur `/go` les six exemples, les captures et le raccourci de l’essai sur le premier écran. La feuille et la reformulation utilisent des exemples préparés. Le lecteur audio et le film attendent une action. Relire le rendu réduit en mouvement et les réglages de texte à 150 % et 200 %.
 - Lancer `python3 -B -I controles/campagne.py` avec le serveur local sur le port 8787. Relancer avec `DOCLIA_BASE=https://doclia.fr` après déploiement. Le contrôle intercepte les envois Vercel et la navigation vers l’inscription pour éviter de créer des données. Pour choisir un autre Chromium compatible H.264, préciser `CHROMIUM=/chemin/vers/chromium`. Le dossier facultatif `DOCLIA_CAPTURES` doit être situé hors du dépôt.
 
 - Tester les trois adresses `/preview_solo`, `/preview_solo/demain` et `/preview_solo/eleves`. Vérifier le rappel, les captures du cours et du classeur, la reformulation et la destination des boutons, y compris avec JavaScript désactivé.

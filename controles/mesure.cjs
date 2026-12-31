@@ -23,7 +23,10 @@ async function visite(href, referrer, exercice = null) {
   };
   Object.defineProperty(document, "cookie", {set() { throw new Error("Écriture d’un cookie"); }});
   const ctx = vm.createContext({
-    document, location, URL, URLSearchParams, history: {pushState() {}},
+    document, location, URL, URLSearchParams, history: {
+      pushState() {},
+      replaceState(_, __, url) { location.href = new URL(url, location).href; }
+    },
     navigator: {userAgent: "Client de vérification hors réseau"},
     localStorage: {getItem: () => null}, addEventListener() {},
     fetch(url, req) {
@@ -36,7 +39,7 @@ async function visite(href, referrer, exercice = null) {
   vm.runInContext(vercel, ctx, {timeout: 1000});
   if (exercice) {
     vm.runInContext(campagneDemain, ctx, {timeout: 1000});
-    exercice(handlers, rappel, essai);
+    exercice(handlers, rappel, essai, location);
   }
   await new Promise(resolve => setImmediate(resolve));
   return calls;
@@ -71,23 +74,36 @@ async function visite(href, referrer, exercice = null) {
     assert.equal(link.href, slug + tags);
     assert.equal(essai.href, register + tags);
   });
+  const go = origin + "go";
+  const parcours = {demain: "", tu_reponds_ou: "#scanner", reformulation: "#reformuler",
+    tous_tes_cours: "#classeurs", profil: "", le_scan: "#scanner", avec_mes_mots: "#reformuler",
+    le_son_du_papier: "#ecouter", une_chose_a_la_fois: "#agenda"};
   for (const support of ["instagram", "facebook", "tiktok", "linkedin", "youtube"]) {
-    for (const nom of ["demain", "tu_reponds_ou", "reformulation", "tous_tes_cours"]) {
+    for (const [nom, scene] of Object.entries(parcours)) {
       const duo = "?utm_source=" + support + "&utm_campaign=" + nom;
-      await visite(slug + duo, ref, (_, link, essai) => assert.equal(essai.href, register + duo));
+      for (const page of [origin, slug, origin + "eleves", go]) {
+        await visite(page + duo, ref, (_, link, essai, loc) => {
+          assert.equal(essai.href, register + duo);
+          assert.equal(loc.hash, page === go ? scene : "");
+        });
+      }
     }
   }
+  await visite(go + "?utm_source=instagram&utm_campaign=avec_mes_mots#classeurs", ref,
+    (_, link, essai, loc) => assert.equal(loc.hash, "#classeurs"));
   for (const q of ["?utm_source=prenom&utm_content=personne&code=123", "?utm_campaign=demain",
                    "?utm_source=tiktok&utm_campaign=test", tags + "&utm_campaign=demain",
                    tags + "&utm_source=linkedin", "?utm_source=exemple&utm_campaign=demain"]) {
-    await visite(origin + q, "", (_, link, essai) => {
+    for (const page of [origin, go]) await visite(page + q, "", (_, link, essai, loc) => {
       assert.equal(link.href, slug);
       assert.equal(essai.href, register);
+      assert.equal(loc.hash, "");
     });
   }
   const lien = (href, parent) => ({
     target: {closest: () => ({href, pathname: new URL(href).pathname,
-      closest: el => el.split(",").includes(parent), matches: el => parent === el})}
+      closest: el => el.split(",").includes(parent) ? {dataset: {exemple: "reformuler"}} : null,
+      matches: el => parent === el})}
   });
   const gestes = ({click, auxclick, playing}) => {
     click(lien("https://doclia.app/login", "header"));
@@ -119,9 +135,22 @@ async function visite(href, referrer, exercice = null) {
   assert.deepEqual(eleves[1].body.ed, {emplacement: "scanner"});
   const direct = await visite(slug, "", ({auxclick}) => auxclick({...lien(register, ".demain"), button: 1}));
   assert.deepEqual(direct[1].body.ed, {emplacement: "haut", film: false});
-  for (const uri of [origin + "preview_solo/demain", origin + "aesh", "https://exemple.vercel.app/demain"]) {
+  const story = "?utm_source=instagram&utm_campaign=avec_mes_mots";
+  const results = await visite(go + story + "&igsh=exclu#reformuler", ref, ({click, playing}, _, essai) => {
+    assert.equal(essai.href, register + story);
+    const play = {target: {matches: el => el === "#projection video"}};
+    playing(play); playing(play);
+    click(lien(essai.href, "#exemple"));
+    click(lien(essai.href, "#projection"));
+  });
+  assert.deepEqual(results.map(req => req.body.en), [undefined, "go_film", "go_essai"]);
+  for (const req of results) assert.equal(req.body.o, go + story);
+  assert.deepEqual(results[2].body.ed, {emplacement: "reformuler", film: true});
+  for (const uri of [origin + "preview_solo/demain", origin + "aesh", "https://exemple.vercel.app/demain",
+                     "https://exemple.vercel.app/go" + story]) {
     await visite(uri, "", handlers => assert.deepEqual(handlers, {}));
   }
   console.log("Campagne Demain simulée · rappel, lecture et clic vers l’essai, sans doublons ni cookie");
+  console.log("Profils et Stories · 5 sources × 9 campagnes × 4 pages, ancre et clic vers l’essai vérifiés");
   console.log("Vercel hors réseau · visite, provenance, paramètres de campagne, QR code et exclusions vérifiés");
 })().catch(err => { console.error(err); process.exitCode = 1; });

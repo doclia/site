@@ -33,10 +33,14 @@ def check_copy(page, path):
         assert offers and offers == list(ESSAIS) * (len(offers) // 2), (path, offers)
         if path != "/tarifs":
             assert "présélection" not in text, path
+    if path == "/go":
+        expect(page.locator(".terms")).to_contain_text("7 jours sans carte bancaire")
+        offers = re.findall(r"\b(?:7|30) jours (?:avec|sans) carte", page.locator(".facts").text_content())
+        assert offers == list(ESSAIS), (path, offers)
     selector = "header,footer"
     if path == "/":
         selector += ",main > :not(.intro)"
-    elif path not in ("/eleves", "/demain"):
+    elif path not in ("/eleves", "/demain", "/go"):
         selector += ",main"
     for section in page.locator(selector).all():
         match = TUTOIEMENT.search(section.text_content())
@@ -71,13 +75,20 @@ def check_pages(page):
         expect(page.locator("main h1")).to_have_count(1)
         check_copy(page, path)
         expect(page.locator('img:not([src]), img[src=""]')).to_have_count(0)
-        inscription = ELEVE if path == "/demain" else CHOIX
-        expect(page.locator(".top .btn")).to_have_attribute("href", inscription)
-        expect(page.locator(f'footer a[href="{inscription}"]')).to_have_count(1)
+        if path == "/go":
+            expect(page.locator('header a[data-open="film"]')).to_have_count(1)
+            expect(page.locator('.choices [data-open]')).to_have_count(6)
+            expect(page.locator(f'a[data-try][href="{ELEVE}"]')).to_have_count(4)
+            expect(page.locator('footer a[href="/familles#commencer"]')).to_have_count(1)
+            expect(page.locator('footer a[href="/confidentialite"]')).to_have_count(1)
+        else:
+            inscription = ELEVE if path == "/demain" else CHOIX
+            expect(page.locator(".top .btn")).to_have_attribute("href", inscription)
+            expect(page.locator(f'footer a[href="{inscription}"]')).to_have_count(1)
+            expect(page.locator('footer a[href="/plaquettes"]')).to_have_count(1)
+            expect(page.locator('footer a[href="https://www.tiktok.com/@doclia.fr"]')).to_have_count(1)
         expect(page.locator('script[src^="/cinema/provenance.js"]')).to_have_count(
-            int(path in ("/", "/eleves", "/demain")))
-        expect(page.locator('footer a[href="/plaquettes"]')).to_have_count(1)
-        expect(page.locator('footer a[href="https://www.tiktok.com/@doclia.fr"]')).to_have_count(1)
+            int(path in ("/", "/eleves", "/demain", "/go")))
         expect(page.locator('.btn[href^="/essai"]')).to_have_count(0)
         expect(page.locator('script:not([src]),style,[style]')).to_have_count(0)
         ids = page.locator("[id]").evaluate_all("(els) => els.map(el => el.id)")
@@ -539,7 +550,7 @@ def check_large_text(browser):
             }""")
             assert not clipped, (width, size, route, clipped)
             assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), route
-            assert page.locator(".top").bounding_box()["height"] < 160, (width, size, route)
+            assert page.locator("header").bounding_box()["height"] < 160, (width, size, route)
         page.context.close()
     print("Texte à 150 % et 200 % sur toute l’arborescence OK")
 

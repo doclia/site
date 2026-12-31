@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Contrôle avant commit (brief DEV-Site §2.3, §2.6, §2.7).
 
-- En-tête et pied de page strictement identiques sur toutes les pages.
+- En-tête et pied de page communs, sauf navigation compacte de la page /go.
 - Aucun <style>, aucun <script> en ligne, aucun attribut style= ni on…= (CSP sans 'unsafe-inline').
 - lang="fr", <title> non vide, un seul <h1>, <main id="contenu">.
 - Aucune ressource externe chargée (src=/href= de feuille, script, image, police hors du site).
@@ -15,7 +15,12 @@ PAGES = sorted(p.relative_to(ROOT).as_posix() for folder in (ROOT, ROOT / "previ
                for p in folder.glob("*.html"))
 BLOCS = {
     "en-tête": re.compile(r'<a class="skip".*?</header>', re.S),
-    "pied de page": re.compile(r'<footer class="bottom".*?</footer>', re.S),
+    "pied de page": re.compile(r'<footer\b.*?</footer>', re.S),
+}
+LIENS_GO = {
+    "en-tête": ["#exemples", "#depart", "/cinema/demain-9x16.mp4"],
+    "pied de page": ["/", "https://doclia.app/login", "/familles#commencer",
+                     "/mentions-legales", "/confidentialite", "/cinema/go/credits.txt"],
 }
 erreurs = []
 reference = {}
@@ -29,6 +34,10 @@ for nom in PAGES:
         if not m:
             erreurs.append(f"{nom} : {bloc} introuvable"); continue
         fragment = m.group(0).replace(' aria-current="page"', '')
+        if nom == "go.html":
+            if re.findall(r'\bhref="([^"]*)"', fragment) != LIENS_GO[bloc]:
+                erreurs.append(f"{nom} : liens de campagne incorrects dans {bloc}")
+            continue
         if nom.startswith("preview_solo/"):
             fragment = fragment.replace('href="/preview_solo/eleves"', 'href="/eleves"')
             fragment = fragment.replace('href="/preview_solo"', 'href="/"').replace('href="/preview_solo#', 'href="/#')
@@ -72,4 +81,4 @@ for css in [*ROOT.glob("assets/css/*.css"), *ROOT.glob("media/*.css"), *ROOT.glo
     if "@import" in css.read_text(encoding="utf-8"): erreurs.append(f"{css.name} : @import")
 if erreurs:
     print("ÉCARTS :"); [print(" -", e) for e in erreurs]; sys.exit(1)
-print(f"OK — {len(PAGES)} pages, en-tête et pied de page identiques, aucune ressource externe ni code en ligne.")
+print(f"OK — {len(PAGES)} pages, navigation commune et navigation de /go, aucune ressource externe ni code en ligne.")
