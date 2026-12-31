@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">{{stylePage}}
+  <script src="/cinema/go.js{{versionGo}}" defer></script>
+  {{referencement}}
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="{{description}}">
+  <title>{{title}}</title>
+  <link rel="icon" type="image/png" href="/assets/icons/favicon-192.png">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/cinema/go.css{{versionGo}}">
+</head>
+<body id="depart">
+  <a class="skip" href="#exemples">Aller aux exemples</a>
+  <header>
+    <div class="frame bar">
+      <a class="brand" href="#depart" aria-label="Doclia, début de la page"><img src="/assets/img/logo.svg" width="890" height="350" alt="Doclia"></a>
+      <a class="watch" href="/cinema/demain-9x16.mp4" data-open="film" aria-haspopup="dialog">
+        <svg viewBox="0 0 32 32" width="28" height="28" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="14.5" stroke="currentColor" stroke-width="1.8"/><path d="M13 10.9q0-.9.85-.44l8 5a.62.62 0 0 1 0 1.08l-8 5q-.85.47-.85-.44Z" fill="currentColor"/></svg>
+        Voir le film <span>1 min 30 s</span>
+      </a>
+    </div>
+  </header>
+  <main id="contenu" tabindex="-1">
+    <section class="sunrise" aria-labelledby="titre">
+      <div class="sky" aria-hidden="true">
+        <picture>
+          <source media="(max-width: 720px), (max-width: 45em)" srcset="/cinema/traversee-9x16.webp" width="900" height="1600">
+          <img width="1920" height="1080" src="/cinema/traversee-16x9.webp" alt="" fetchpriority="high">
+        </picture>
+      </div>
+      <div class="frame arrival">
+        <h1 id="titre">Plus besoin de<br><em>tout recopier.</em></h1>
+        <div class="trucage"><div class="moment"><div class="passage" aria-hidden="true">
+          <div class="original"></div>
+          <div class="transcrit"><img src="/cinema/go/03-reponse.webp" width="1250" height="240" alt=""><span class="reponse"></span></div>
+          <img class="pli" src="/cinema/go/envol.webp" width="1920" height="1080" alt="">
+        </div></div><button class="replay" type="button" hidden aria-label="Revoir le scan de la feuille"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10a8.3 8.3 0 1 1 1.4 7.3M4 5v5h5"/></svg>Revoir le scan</button></div>
+        <div class="pitch">
+          <p>Prends ta feuille en photo. Relis le texte, complète-le et range ton cours par matière.</p>
+          <a class="cta" href="{{eleveUrl}}" data-try aria-describedby="choice">Essayer gratuitement</a>
+          <p class="terms" id="choice"><strong>7 jours sans carte bancaire.</strong> Choisis Solo.</p>
+        </div>
+      </div>
+    </section>
+    <section class="frame menu" id="exemples" aria-labelledby="choisir">
+      <h2 id="choisir">Qu’est-ce que tu veux faire ?</h2>
+      <p class="guide">Choisis une démo pour voir comment ça marche.</p>
+      <div class="choices">
+        <a class="example scanner" href="/cinema/go/01-feuille.webp" data-open="scanner" data-subject="Mon cours de français" data-action="Essayer avec ma feuille" aria-haspopup="dialog"><img src="/cinema/go/atterrissage.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Scanner une feuille</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+        <a class="example reformuler" href="/cinema/go/05-phrase.webp" data-open="reformuler" data-subject="Avec mes mots" data-action="Essayer avec mon texte" aria-haspopup="dialog"><img src="/cinema/go/question.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Comprendre une phrase</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+        <a class="example classeurs" href="/cinema/04-francais.webp" data-open="classeurs" data-subject="Sur mon téléphone" data-action="Essayer avec mes cours" aria-haspopup="dialog"><img src="/cinema/go/classeurs.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Retrouver un cours</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+        <a class="example ecouter" href="/cinema/go/02-lecture.webp" data-open="ecouter" data-subject="Le son du papier" data-action="Essayer avec mon cours" aria-haspopup="dialog"><img src="/cinema/go/poche.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Écouter mon cours</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+        <a class="example agenda" href="/cinema/go/03-cinq-minutes.webp" data-open="agenda" data-subject="Une chose à la fois" data-action="Essayer avec mes devoirs" aria-haspopup="dialog"><img src="/cinema/go/horloge.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Organiser mes devoirs</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+        <a class="example reviser" href="/cinema/go/08-lecture.webp" data-open="reviser" data-subject="Ma fiche de philo" data-action="Essayer avec mes fiches" aria-haspopup="dialog"><img src="/cinema/go/ailes.webp" width="1920" height="1080" alt="" loading="lazy"><span class="label">Préparer mes révisions</span><i><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg></i></a>
+      </div>
+      <noscript><p>Active JavaScript pour manipuler les exemples. Le film et l’inscription restent accessibles directement. <a class="transcription" href="/cinema/demain-9x16.fr.txt">Lire la transcription du film</a></p></noscript>
+    </section>
+    <section class="enrol" aria-labelledby="offre">
+      <div class="frame offer">
+        <div class="sales">
+          <h2 id="offre">Tes cours. Dans ta poche.</h2>
+          <p>Choisis <b>Solo</b>, puis <b>« Essai gratuit de 7 jours »</b> pour essayer sans carte.</p>
+          <a class="cta" data-try href="{{eleveUrl}}">Essayer Doclia</a>
+        </div>
+        <div class="facts">
+          <h3>Doclia Solo <span>48 € par an</span></h3>
+          <p>Avec les 7 jours sans carte, tu choisis ensuite si tu t’abonnes. Avec les 30 jours avec carte, tu paies l’année à la fin de l’essai, sauf résiliation.</p>
+          <p>Avant 15 ans, un parent doit autoriser ton inscription. C’est lui qui pourra t’abonner.</p>
+          <a class="more" href="/tarifs">Voir les tarifs</a>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="frame foot">
+      <a href="/" class="brand"><img src="/assets/img/logo.svg" width="890" height="350" alt="Accueil de Doclia"></a>
+      <nav aria-label="Liens utiles">
+        <a href="https://doclia.app/login">Se connecter</a>
+        <a href="/familles#commencer">Infos parents</a>
+        <a href="/mentions-legales">Mentions légales</a>
+        <a href="/confidentialite">Confidentialité</a>
+        <a href="/cinema/go/credits.txt" target="_blank" rel="noopener noreferrer">Crédits</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog id="exemple" class="window" aria-labelledby="nom-demo">
+    <div class="top">
+      <div><p class="eyebrow" id="matiere"></p><h2 id="nom-demo"></h2></div>
+      <button class="dismiss" type="button" aria-label="Fermer l’exemple" data-dismiss autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </div>
+    <div class="inside" id="experience" tabindex="-1"></div>
+    <div class="bottom">
+      <a class="cta" data-try href="{{eleveUrl}}">Essayer gratuitement</a>
+      <p>7 jours sans carte · Choisis Solo à l’inscription</p>
+    </div>
+  </dialog>
+  <dialog id="photo" class="viewer" aria-labelledby="nom-photo">
+    <div class="top"><h2 id="nom-photo">Dans Doclia</h2><button class="dismiss" type="button" aria-label="Fermer la capture" data-dismiss autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div id="cadrage" class="snapshot" tabindex="0" role="region" aria-label="Capture de Doclia"></div>
+    <button id="scale" type="button" class="flat">Agrandir la capture</button>
+  </dialog>
+  <dialog id="projection" class="player" aria-labelledby="nom-film">
+    <div class="top"><h2 id="nom-film">Demain, dès l’aube…</h2><button class="dismiss" type="button" aria-label="Fermer le film" data-dismiss autofocus><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
+    <div id="ecran"></div>
+    <div class="below"><a id="transcription" target="_blank" rel="noopener noreferrer" href="/cinema/demain-9x16.fr.txt">Transcription</a><a class="cta" data-try href="{{eleveUrl}}">Essayer Doclia</a></div>
+  </dialog>
+
+  <template id="demo-scanner">
+    <div class="pane">
+      <p class="intro">L’avion du film, c’est ta feuille de français. Après le scan, tu peux écrire sous la question.</p>
+      <div class="paper" data-step="a">
+        <div class="scan-stage"><div class="passage" aria-hidden="true">
+          <div class="original"></div>
+          <div class="transcrit"><img src="/cinema/go/03-reponse.webp" width="1250" height="240" alt=""><span class="reponse"></span></div>
+          <img class="pli" src="/cinema/go/envol.webp" width="1920" height="1080" alt="">
+        </div></div>
+        <button class="flat" type="button" data-act="replay">Revoir la transformation</button>
+        <button type="button" class="do" data-act="convertir">Modifier la réponse</button>
+      </div>
+      <div class="paper" data-step="b" hidden>
+        <p class="sub">Victor Hugo · Demain, dès l’aube…</p>
+        <p class="serif">Pourquoi le poète ne décrit-il presque pas le paysage ?</p>
+        <label for="reponse">Modifie la réponse de l’exemple</label>
+        <textarea id="reponse" rows="2" maxlength="180" spellcheck="false" autocomplete="off" autocorrect="off">Il pense à sa fille.</textarea>
+        <p class="tip">Ton texte reste ici et s’efface à la fermeture.</p>
+        <button type="button" class="flat" data-act="reset">Revoir la feuille</button>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/go/01-feuille.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>La photo dans Doclia</button>
+<button type="button" class="shot" data-img="/cinema/go/02-editeur.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le texte dans l’éditeur</button></div>
+    </div>
+  </template>
+  <template id="demo-reformuler">
+    <div class="pane">
+      <p class="intro">Compare l’extrait du cours de philo et la proposition de Doclia. Cet exemple est préparé. Pour reformuler ton propre texte, crée ton compte.</p>
+      <div class="paper">
+        <p class="sub">Le texte du film · Philosophie</p>
+        <p class="serif">L’aperception transcendantale, en tant qu’unité synthétique originaire de la conscience, conditionne a priori toute représentation que l’entendement puisse soumettre à un jugement.</p>
+        <button type="button" class="do" aria-expanded="false" aria-controls="refo" data-act="comparer">Voir la reformulation</button>
+        <div class="compare" id="refo" hidden data-step="b">
+          <p class="sub">Le début de la reformulation</p>
+          <p class="serif">L’aperception transcendantale (c’est-à-dire la conscience que l’on a de soi-même en tant que sujet pensant) est l’unité de base de la conscience. Elle relie entre elles toutes nos représentations (c’est-à-dire les images et les idées que nous nous faisons des choses).</p>
+          <p class="tip">Relis la proposition et vérifie que le sens est conservé.</p>
+        </div>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/go/05-phrase.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>La reformulation dans Doclia</button></div>
+    </div>
+  </template>
+  <template id="demo-ecouter">
+    <div class="pane">
+      <p class="intro">Écoute la phrase du film. Si tu fais une pause, la lecture reprend au début de la phrase.</p>
+      <div class="paper">
+        <p class="sub">Sciences · Son et fréquences</p>
+        <button type="button" class="graph" data-img="/cinema/go/05-cours.webp" data-caption="Son et fréquences" aria-label="Agrandir le graphique du cours"><img src="/cinema/go/05-cours.webp" width="1560" height="2208" alt="Deux courbes, 440 Hz en bleu et 880 Hz en orange."></button>
+        <p class="serif ligne">Pour le la du diapason, on compte quatre cent quarante vibrations par seconde.</p>
+        <audio preload="none" src="/cinema/go/diapason.mp3"></audio>
+        <div class="voice"><button type="button" class="do" data-act="lire">Écouter</button><button type="button" class="flat" data-act="stop" hidden>Arrêter</button></div>
+        <p class="tip" id="etat-voix" role="status">Extrait enregistré pour le film. Dans Doclia, la voix dépend de ton appareil.</p>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/go/02-lecture.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le lecteur dans Doclia</button>
+<button type="button" class="shot" data-img="/cinema/go/05-cours.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le graphique du cours</button></div>
+    </div>
+  </template>
+  <template id="demo-agenda">
+    <div class="pane">
+      <p class="intro">Commence par cinq minutes. Quand tu as fini, coche toi-même ton devoir dans l’agenda.</p>
+      <div class="paper">
+        <p class="sub">Mathématiques · Mon agenda</p>
+        <label class="todo"><input type="checkbox" data-act="cocher"><span>Finir les exercices sur les suites géométriques</span></label>
+        <div class="timer">
+          <div class="ring"><time role="timer" aria-label="Temps restant" id="reste" datetime="PT5M">5:00</time></div>
+          <div class="timer-ctrl"><button type="button" class="do" data-act="chrono">Démarrer</button><button type="button" class="flat" data-act="zero">Réinitialiser</button></div>
+        </div>
+        <p class="tip" id="etat-devoir" role="status">Le minuteur s’arrête quand tu fermes cet exemple.</p>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/go/03-cinq-minutes.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le minuteur</button>
+<button type="button" class="shot" data-img="/cinema/go/01-agenda.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le devoir</button>
+<button type="button" class="shot" data-img="/cinema/go/08-coche.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Une fois coché</button></div>
+    </div>
+  </template>
+  <template id="demo-classeurs">
+    <div class="pane">
+      <p class="intro">Tu as rangé ton cours sur l’ordinateur. Ouvre un classeur pour retrouver ta fiche sur ton téléphone.</p>
+      <div class="paper">
+        <p class="sub">Mes classeurs</p>
+        <div class="folders">
+          <button type="button" data-folder="fr" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M3 19V5.8A1.8 1.8 0 0 1 4.8 4h5l2 2H19A2 2 0 0 1 21 8v10a2 2 0 0 1-2 2H4.8A1.8 1.8 0 0 1 3 18M3 10h18"/></svg>Français</button>
+          <button type="button" data-folder="philo" aria-pressed="false"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M3 19V5.8A1.8 1.8 0 0 1 4.8 4h5l2 2H19A2 2 0 0 1 21 8v10a2 2 0 0 1-2 2H4.8A1.8 1.8 0 0 1 3 18M3 10h18"/></svg>Philosophie</button>
+        </div>
+        <div class="rangement" data-course="fr" hidden>
+          <p class="tip">Dans ton classeur de français</p>
+          <button class="course" type="button" data-img="/cinema/10-telephone.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h6"/></svg><span>Victor Hugo — Demain, dès l’aube</span><small>Ouvrir</small></button>
+        </div>
+        <div class="rangement" data-course="philo" hidden>
+          <p class="tip">Dans ton classeur de philosophie</p>
+          <button class="course" type="button" data-img="/cinema/go/08-lecture.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h6"/></svg><span>La conscience de soi</span><small>Ouvrir</small></button>
+        </div>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/04-francais.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le classeur de français</button>
+<button type="button" class="shot" data-img="/cinema/go/07-philosophie.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le classeur de philo</button></div>
+    </div>
+  </template>
+  <template id="demo-reviser">
+    <div class="pane">
+      <p class="intro">Transforme un passage que tu as reformulé en fiche à relire avant le contrôle.</p>
+      <div class="paper" data-step="a">
+        <p class="sub">Philosophie · Extrait reformulé</p>
+        <p class="serif">« L’aperception transcendantale (c’est-à-dire la conscience que l’on a de soi-même en tant que sujet pensant) est l’unité de base de la conscience. »</p>
+        <button class="do" type="button" data-act="creer">Créer un document avec ce texte</button>
+      </div>
+      <div class="paper" data-step="b" hidden>
+        <p class="sub">Ta fiche de révision</p>
+        <dl><dt>Matière</dt><dd>Philosophie</dd><dt>Titre choisi dans l’exemple</dt><dd>La conscience de soi</dd></dl>
+        <button type="button" class="do" data-act="ouvrir">Créer et ouvrir</button>
+      </div>
+      <div class="paper" data-step="c" hidden>
+        <p class="sub">Dans ton classeur de philosophie</p>
+        <button class="course" type="button" data-img="/cinema/go/08-lecture.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><path d="M5 2h10l4 4v16H5zM14 2v5h5M8 12h8M8 16h6"/></svg><span>La conscience de soi</span><small>Ouvrir</small></button>
+        <button class="flat" type="button" data-act="reset">Recommencer</button>
+      </div>
+      <div class="shots"><button type="button" class="shot" data-img="/cinema/go/05-phrase.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>Le texte reformulé</button>
+<button type="button" class="shot" data-img="/cinema/go/06-creation.webp" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.85" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m3.7 18 5-5 3 3 4.8-5 4.5 5"/></svg>La création de la fiche</button></div>
+    </div>
+  </template>
+</body>
+</html>

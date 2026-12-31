@@ -53,9 +53,9 @@ class H(http.server.SimpleHTTPRequestHandler):
             s.end_headers(); return
         p, f, code = s.resolve()
         body = f.read_bytes()
-        ctype = {".xml":"application/xml", ".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".vtt":"text/vtt; charset=utf-8",".txt":"text/plain; charset=utf-8",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg",".pdf":"application/pdf"}.get(f.suffix,"application/octet-stream")
+        ctype = {".xml":"application/xml", ".html":"text/html; charset=utf-8",".css":"text/css",".svg":"image/svg+xml",".png":"image/png",".woff2":"font/woff2",".js":"text/javascript",".webm":"video/webm",".mp4":"video/mp4",".mp3":"audio/mpeg",".vtt":"text/vtt; charset=utf-8",".txt":"text/plain; charset=utf-8",".avif":"image/avif",".webp":"image/webp",".jpg":"image/jpeg",".pdf":"application/pdf"}.get(f.suffix,"application/octet-stream")
         # Le lecteur doit pouvoir atteindre un chapitre avant la fin du téléchargement.
-        interval = re.fullmatch(r"bytes=(\d+)-(\d*)", s.headers.get("Range", "")) if f.suffix == ".mp4" else None
+        interval = re.fullmatch(r"bytes=(\d+)-(\d*)", s.headers.get("Range", "")) if f.suffix in (".mp4", ".mp3") else None
         if interval:
             total = len(body)
             start = int(interval[1])
@@ -67,7 +67,7 @@ class H(http.server.SimpleHTTPRequestHandler):
                 return
             code, body = 206, body[start:end+1]
         s.send_response(code); s.send_header("Content-Type", ctype); s.send_header("Content-Length", str(len(body)))
-        if f.suffix == ".mp4": s.send_header("Accept-Ranges", "bytes")
+        if f.suffix in (".mp4", ".mp3"): s.send_header("Accept-Ranges", "bytes")
         if interval: s.send_header("Content-Range", f"bytes {start}-{end}/{total}")
         for k, v in headers_for(p, sys.argv[3] if len(sys.argv)>3 else s.headers.get("Host","").split(":")[0]).items(): s.send_header(k, v)
         s.end_headers()

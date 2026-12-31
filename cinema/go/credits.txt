@@ -1,0 +1,19 @@
+Doclia · Tes cours dans ta poche
+
+Images, film, maquettes de cours et prises du logiciel
+Doclia · Films et Marketing. Les démonstrations reprennent des documents préparés pour la campagne Solo.
+
+Demain, dès l’aube…
+Film de 90 secondes de Doclia. Partition originale « Le vol de la feuille ».
+Le texte de référence est le poème de Victor Hugo, publié dans Les Contemplations en 1856.
+
+Le son du papier
+Extrait de voix du lecteur Doclia enregistré pour la démonstration du 21 décembre 2026. La phrase du diapason a été ajoutée en texte sélectionnable dans la copie du cours utilisée pour le film. Conversion de FLAC en MP3, sans ajout de son.
+Piper fr_FR-siwis-medium. SIWIS French Speech Synthesis Database, Université d’Édimbourg. CC BY 4.0.
+https://datashare.is.ed.ac.uk/handle/10283/2353
+https://creativecommons.org/licenses/by/4.0/
+https://huggingface.co/rhasspy/piper-voices/blob/main/fr/fr_FR/siwis/medium/MODEL_CARD
+
+Typographie
+Inter, Rasmus Andersson et contributeurs. SIL Open Font License 1.1.
+https://doclia.fr/assets/fonts/LICENSE-Inter.txt

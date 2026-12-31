@@ -2,17 +2,24 @@
 (() => {
   'use strict';
   const ici = new URL(location.href);
-  if (ici.origin !== 'https://doclia.fr' || !['/', '/demain', '/eleves'].includes(ici.pathname)) return;
+  const pages = ['/', '/demain', '/eleves', '/go'];
+  if (ici.origin !== 'https://doclia.fr' || !pages.includes(ici.pathname)) return;
   const q = ici.searchParams;
   const unique = key => q.getAll(key).length === 1 ? q.get(key).toLowerCase() : '';
   const origine = unique('utm_source');
   const campagne = unique('utm_campaign');
   const supports = ['tiktok', 'instagram', 'facebook', 'youtube', 'linkedin'];
-  const campagnes = ['demain', 'tu_reponds_ou', 'reformulation', 'tous_tes_cours'];
+  // Les liens de profil restent à l’accueil de /go. Certains navigateurs intégrés
+  // suppriment l’ancre des Stories, le code de l’épisode permet de la retrouver.
+  const campagnes = new Map([
+    ['demain', ''], ['tu_reponds_ou', 'scanner'], ['reformulation', 'reformuler'],
+    ['tous_tes_cours', 'classeurs'], ['profil', ''], ['le_scan', 'scanner'],
+    ['avec_mes_mots', 'reformuler'], ['le_son_du_papier', 'ecouter'], ['une_chose_a_la_fois', 'agenda']
+  ]);
   const form = 'https://doclia.app/register/eleve';
   const choix = 'https://doclia.app/register';
-  if (campagnes.includes(campagne) && supports.includes(origine)) {
-    const routes = new Set([form, choix, 'https://doclia.fr/', 'https://doclia.fr/demain', 'https://doclia.fr/eleves']);
+  if (campagnes.has(campagne) && supports.includes(origine)) {
+    const routes = new Set([form, choix, ...pages.map(path => ici.origin + path)]);
     const marquer = root => {
       root.querySelectorAll('a[href]').forEach(a => {
         const chemin = a.getAttribute('href');
@@ -26,6 +33,11 @@
     };
     marquer(document);
     document.querySelectorAll('template[id^="lecteur-demain-"],template#film-accueil').forEach(t => marquer(t.content));
+    const exemple = campagnes.get(campagne);
+    if (ici.pathname === '/go' && !ici.hash && exemple) {
+      try { history.replaceState(null, '', '#' + exemple); }
+      catch { location.replace('#' + exemple); }
+    }
   }
 
   // Un premier geste par catégorie et par affichage, y compris si le lecteur est rouvert.
@@ -45,6 +57,13 @@
     if (ici.pathname === '/' && lien.matches('.rappel') && dest.origin === ici.origin && dest.pathname === '/demain') {
       noter('demain_rappel');
     } else if (dest.origin + dest.pathname === form) {
+      if (ici.pathname === '/go') {
+        const demo = lien.closest('#exemple')?.dataset.exemple;
+        const emplacement = ['scanner', 'reformuler', 'classeurs', 'ecouter', 'agenda', 'reviser'].includes(demo)
+          ? demo : lien.closest('#projection') ? 'film' : lien.closest('.pitch') ? 'haut' : 'bas';
+        noter('go_essai', {emplacement, film: vus.has('go_film')});
+        return;
+      }
       const emplacement = lien.closest('header') ? 'menu' : lien.closest('footer') ? 'pied' :
         lien.closest('dialog') ? 'film' : lien.closest('.demain,.solo,.hero') ? 'haut' :
         lien.closest('#reformuler') ? 'reformuler' : lien.closest('#scanner') ? 'scanner' : 'bas';
@@ -57,5 +76,6 @@
   document.addEventListener('auxclick', suivre);
   document.addEventListener('playing', event => {
     if (ici.pathname === '/demain' && event.target.matches('.film-demain video')) noter('demain_film');
+    if (ici.pathname === '/go' && event.target.matches('#projection video')) noter('go_film');
   }, true);
 })();

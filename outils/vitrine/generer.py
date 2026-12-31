@@ -32,6 +32,7 @@ NAV = {"eleves": "Élèves", "demo": "Démo", "familles": "Familles", "aesh": "A
 TITLES = {
     "index": "Doclia — Tes cours, à ta façon",
     "demain": "Ton cours, il est où ? Dans ta poche.",
+    "go": "Tes cours dans ta poche · Six démos pour les élèves",
     "eleves": "Élèves et étudiants · Tous tes cours au même endroit",
     "demo": "Démo interactive · Compléter un cours sans le recopier",
     "familles": "Familles · Accompagner son enfant",
@@ -50,6 +51,8 @@ TITLES = {
     "conditions-de-vente": "Conditions générales de vente",
 }
 DESCRIPTIONS = {
+    "go": ("Photographie tes cours, complète-les et retrouve-les par matière avec Doclia. "
+           "Six exemples à essayer sur ton téléphone. Essai gratuit de 7 jours sans carte bancaire."),
     "demain": ("Retrouve le cours du film sur Victor Hugo. Photographie ta feuille, écris tes "
                "réponses et range le cours dans ton classeur de français avec Doclia Solo."),
     "index": "Photographie une feuille, écris directement dessus et retrouve-la dans ton classeur. Avec Doclia, tu peux travailler seul ou avec ton AESH.",
@@ -222,7 +225,8 @@ def state(page):
 
 
 def render_page(values):
-    doc = compose(read("base.html"), values)
+    # La page des profils conserve la navigation compacte et le lecteur de la campagne.
+    doc = compose(values["body"] if values["slug"] == "go" else read("base.html"), values)
     doc = re.sub(r"[ \t]+$", "", doc, flags=re.M)
     return re.sub(r"\n{3,}", "\n\n", doc) + "\n"
 
@@ -353,16 +357,20 @@ def render(medias_demain=None):
             values["entreePublic"] = ('<a class="audience rappel" href="/demain">{{avion}} '
                                       'Ton cours, il est où ? {{i:arrow}}</a>')
             values["accrocheEleve"] = "Prends ton cours en photo. Doclia le transforme en texte que tu peux modifier, classer par matière et retrouver pour réviser."
-        if page == "demain":
-            values.update(film_demain(SITE / "cinema", public=True))
-            values["essaiUrl"] = ELEVE
+        if page in ("demain", "go"):
             values["socialImage"] = ORIGIN + "/cinema/affiche-partage.jpg"
             values["socialWidth"], values["socialHeight"] = "1280", "720"
             values["socialAlt"] = ('\n  <meta property="og:image:alt" content="Demain, dès l’aube… '
                                    'L’avion en papier de Doclia survole les nuages au lever du soleil.">')
+        if page == "demain":
+            values.update(film_demain(SITE / "cinema", public=True))
+            values["essaiUrl"] = ELEVE
             values["stylePage"] = ('\n  <link rel="stylesheet" href="/cinema/demain.css{{versionFilm}}">'
                                    '\n  <script src="/cinema/demain.js{{versionFilm}}" defer></script>')
-        if page in ("index", "demain", "eleves"):
+        if page == "go":
+            scripts = (SITE / "cinema" / name for name in ("go.css", "go.js"))
+            values["versionGo"] = "?v=" + sha256(b"".join(p.read_bytes() for p in scripts)).hexdigest()[:12]
+        if page in ("index", "demain", "eleves", "go"):
             script = "cinema/provenance.js"
             tag = sha256((SITE / script).read_bytes()).hexdigest()[:12]
             values["stylePage"] += f'\n  <script src="/{script}?v={tag}" defer></script>'

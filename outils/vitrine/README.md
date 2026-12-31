@@ -1,6 +1,6 @@
 # Vitrine Doclia
 
-L’accueil est servi à `/`. Le plan `/plan` et `/sitemap.xml` couvrent les 18 pages publiques. Le générateur écrit les pages HTML et le plan XML à la racine du dépôt. Vercel les sert telles quelles. Les pages de confirmation et les erreurs restent accessibles à leurs adresses historiques, hors du plan et de l’indexation.
+L’accueil est servi à `/`. Le plan `/plan` et `/sitemap.xml` couvrent les 19 pages publiques. Le générateur écrit les pages HTML et le plan XML à la racine du dépôt. Vercel les sert telles quelles. Les pages de confirmation et les erreurs restent accessibles à leurs adresses historiques, hors du plan et de l’indexation.
 
 ## Modifier les sources
 
@@ -24,6 +24,21 @@ L’avion du haut de l’accueil mène à [Demain, dès l’aube…](https://doc
 
 - Modifier la page dans le gabarit, puis régénérer le site. Contrôler les chemins `/demain` et `/demain#classeurs` sur téléphone et ordinateur.
 - Garder hors du dépôt public les brouillons, les autres prises et les médias des épisodes en attente. Seules les ressources validées pour la mise en ligne sont livrées ici.
+
+### Profils et Stories
+
+La page `/go` reprend la feuille du film et propose six exemples. Elle utilise le gabarit court `go.html` dans ce dossier, le style `/cinema/go.css` et le script `/cinema/go.js`. Les médias propres aux exemples sont dans `/cinema/go/`. Le film et ses pistes françaises sont partagés avec `/demain`. La réponse modifiable reste locale et disparaît à la fermeture de l’exemple. La reformulation est préparée. Un compte est nécessaire pour utiliser ses propres textes.
+
+Les liens de biographie sont `https://doclia.fr/go?utm_source=instagram&utm_campaign=profil` et `https://doclia.fr/go?utm_source=tiktok&utm_campaign=profil`. Pour une Story, garder la source du réseau, remplacer `profil` par le code de l’épisode et ajouter l’ancre de l’exemple.
+
+| Exemple | Code de campagne | Ancre |
+|---|---|---|
+| Voir la transformation | `le_scan` | `#scanner` |
+| Voir la reformulation | `avec_mes_mots` | `#reformuler` |
+| Écouter un cours | `le_son_du_papier` | `#ecouter` |
+| Découvrir le minuteur | `une_chose_a_la_fois` | `#agenda` |
+
+Si le navigateur retire l’ancre, le couple valide permet de retrouver la démonstration. Un lien explicite vers une autre démonstration conserve la priorité. La liste des codes et cette correspondance sont tenues dans `/cinema/provenance.js`. L’ancre ne va jamais au formulaire.
 
 ## Préversion de la campagne élève
 
@@ -52,7 +67,7 @@ Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur �
 
 ### Mesure de la campagne
 
-Le script `/cinema/provenance.js` s’exécute uniquement sur l’accueil, `/demain` et `/eleves` du domaine de production. Il transfère la paire `utm_source` et `utm_campaign` entre ces pages et vers l’inscription si les deux valeurs sont reconnues et présentes une seule fois. Exemple pour TikTok, `https://doclia.fr/demain?utm_source=tiktok&utm_campaign=demain`. Aucun identifiant, cookie ou stockage local. Les liens sans provenance restent directs.
+Le script `/cinema/provenance.js` s’exécute uniquement sur l’accueil, `/demain`, `/eleves` et `/go` du domaine de production. Il transfère la paire `utm_source` et `utm_campaign` entre ces pages et vers l’inscription si les deux valeurs sont reconnues et présentes une seule fois. Exemple pour TikTok, `https://doclia.fr/demain?utm_source=tiktok&utm_campaign=demain`. Aucun identifiant, cookie ou stockage local. Les liens sans provenance restent directs.
 
 Chaque événement est compté au plus une fois par affichage.
 
@@ -60,6 +75,8 @@ Chaque événement est compté au plus une fois par affichage.
 - `demain_film` au premier démarrage réel du film.
 - `demain_essai` au premier clic vers l’inscription élève depuis le film ou la page. Deux propriétés indiquent l’emplacement du lien et si le film avait commencé.
 - `accueil_essai` et `eleves_essai` pour les clics vers le même formulaire depuis les deux autres pages.
+- `go_film` au premier démarrage réel du film sur `/go`. L’écoute de l’extrait audio ne compte pas comme un film.
+- `go_essai` au premier clic de `/go` vers l’inscription. Les propriétés indiquent le bouton utilisé (haut de page, bas, film ou exemple) et si le film avait commencé.
 
 `node controles/mesure.cjs /chemin/vers/le/script-vercel.js` vérifie les événements avec le script officiel hors réseau.
 

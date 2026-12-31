@@ -66,6 +66,9 @@ def verifier(browser, largeur, hauteur, source, script=True, reduire=False):
     assert res.status == 200 and "noindex" not in res.headers.get("x-robots-tag", "")
     page.evaluate("document.fonts.ready")
     rappel = page.locator("a.rappel")
+    if not script:
+        # Le rappel bouge à l’arrivée. Sans JS, la relance différée du geste peut rester bloquée.
+        page.evaluate("Promise.all(document.querySelector('.hero-copy').getAnimations().map(a => a.finished))")
     premier_ecran(rappel)
     assert rappel.evaluate("a => a.href") == BASE + "/demain" + transmis
     assert "Essayez avec Marie" in page.locator("body").inner_text()
