@@ -7,7 +7,9 @@ from urllib.request import Request, urlopen
 from playwright.sync_api import expect, sync_playwright
 
 SITE = "https://doclia.fr"
-FORM = "https://doclia.app/register/eleve"
+CHOIX = "https://doclia.app/register"
+FORM = CHOIX + "/eleve"
+INSCRIPTIONS = {CHOIX, FORM, CHOIX + "/aesh", CHOIX + "/parent"}
 BASE = os.getenv("DOCLIA_BASE", "http://127.0.0.1:8787").rstrip("/")
 CAS = [
     ("instagram", "profil", ""),
@@ -30,10 +32,13 @@ def ouvrir(navigateur, mobile):
     def reseau(route):
         req = route.request
         adresse = urlsplit(req.url)
+        # WebKit dessine les commandes vidéo avec des images locales en mémoire.
+        if req.method == "GET" and req.resource_type == "image" and req.url.startswith("blob:" + SITE + "/"):
+            return route.continue_()
         if req.url.startswith(SITE + "/_vercel/insights/") and req.method == "POST":
             mesures.append(req.post_data_json)
             return route.fulfill(status=204)
-        if req.method == "GET" and req.is_navigation_request() and req.url.split("?")[0] == FORM:
+        if req.method == "GET" and req.is_navigation_request() and req.url.split("?")[0] in INSCRIPTIONS:
             clics.append(req.url)
             return route.fulfill(status=200, content_type="text/html", body="<title>Fin du test</title>")
         if req.method != "GET" or not req.url.startswith(SITE + "/"):
@@ -97,6 +102,91 @@ def verifier(page, source, code, exemple, mobile, clics, erreurs, mesures, ancre
     print("Tactile" if mobile else "Clavier", entree, "→", clics[0])
 
 
+def navigation(page, mobile, clics, erreurs):
+    """Aller jusqu’au clic sortant après un ou plusieurs changements de rubrique."""
+    menu = page.locator("header .mobile-nav")
+    bouton = menu.locator("summary")
+    nav = menu.locator("nav")
+
+    def activer(element):
+        if mobile:
+            element.tap()
+        else:
+            element.press("Enter")
+
+    def suivre(selecteur, url):
+        lien = page.locator(selecteur)
+        expect(lien).to_have_attribute("href", url)
+        activer(lien)
+        page.wait_for_url(url)
+        if url.startswith(CHOIX):
+            assert clics == [url], clics
+            clics.clear()
+        assert not erreurs, erreurs
+
+    clics.clear()
+    profil = "?utm_source=instagram&utm_campaign=profil"
+    page.goto(SITE + "/go" + profil + "&igsh=exclu")
+    expect(nav).to_be_hidden()
+    expect(bouton.locator(".i-menu")).to_be_visible()
+    expect(bouton.locator(".i-close")).to_be_hidden()
+    activer(bouton)
+    expect(nav).to_be_visible()
+    expect(bouton.locator(".i-menu")).to_be_hidden()
+    expect(bouton.locator(".i-close")).to_be_visible()
+    expect(nav.locator(".login-m")).to_have_attribute("href", "https://doclia.app/login")
+    for lien in nav.locator("a:not(.login-m)").all():
+        chemin = urlsplit(lien.get_attribute("href")).path
+        expect(lien).to_have_attribute("href", SITE + chemin + profil)
+        assert lien.bounding_box()["height"] >= 44
+    if not mobile:
+        page.keyboard.press("Tab")
+        expect(nav.locator("a").first).to_be_focused()
+    page.keyboard.press("Escape")
+    expect(nav).to_be_hidden()
+    expect(bouton).to_be_focused()
+    activer(bouton)
+    page.locator("header").click(position={"x": 4, "y": 4})
+    expect(nav).to_be_hidden()
+    activer(bouton)
+    suivre('header nav a[href*="/tarifs"]', SITE + "/tarifs" + profil)
+    suivre(".plan.featured .btn", FORM + profil)
+
+    story = "?utm_source=instagram&utm_campaign=avec_mes_mots"
+    page.goto(SITE + "/go" + story + "#reformuler")
+    activer(page.locator("#exemple [data-dismiss]"))
+    expect(page).to_have_url(SITE + "/go" + story)
+    activer(bouton)
+    suivre('header nav a[href*="/demo"]', SITE + "/demo" + story)
+    expect(page.locator(".doclia-inscription")).to_have_attribute("href", CHOIX + story)
+    suivre("#video .btn", CHOIX + story)
+
+    tiktok = "?utm_source=tiktok&utm_campaign=profil"
+    page.goto(SITE + "/go" + tiktok)
+    suivre("header .brand", SITE + "/" + tiktok)
+    suivre('main a[href$="#scanner"][href*="/eleves"]', SITE + "/eleves" + tiktok + "#scanner")
+    suivre("#scanner .text-link", SITE + "/demo" + tiktok)
+    suivre(".workshop .btn", FORM + tiktok)
+
+    page.goto(SITE + "/go" + profil)
+    suivre('footer a[href$="#commencer"]', SITE + "/familles" + profil + "#commencer")
+    suivre('#courriel a[href*="/register/parent"]', CHOIX + "/parent" + profil)
+    page.goto(SITE + "/go" + profil)
+    activer(bouton)
+    suivre('header nav a[href*="/aesh"]', SITE + "/aesh" + profil)
+    suivre('main a[href*="/register/aesh"]', CHOIX + "/aesh" + profil)
+
+    page.goto(SITE + "/go?utm_source=instagram")
+    expect(page.locator("header .brand")).to_have_attribute("href", "/")
+    expect(page.locator("header nav a[href='/demo']")).to_have_count(1)
+    expect(page.locator(".more")).to_have_attribute("href", "/tarifs")
+    activer(page.locator(".more"))
+    page.wait_for_url(SITE + "/tarifs")
+    suivre(".plan.featured .btn", FORM)
+    assert not page.context.cookies()
+    print("Tactile" if mobile else "Clavier", "· logo, menu, tarifs, démo, familles, AESH et accès direct OK")
+
+
 def controle_formulaire(source, campagne):
     """Sur demande, lire uniquement la réponse HTML du formulaire public, sans script ni envoi."""
     url = FORM + f"?utm_source={source}&utm_campaign={campagne}"
@@ -122,6 +212,7 @@ if __name__ == "__main__":
                 verifier(onglet, reseau, campagne, demo, mobile, sorties, problemes, envois, True)
                 if demo and mobile:
                     verifier(onglet, reseau, campagne, demo, mobile, sorties, problemes, envois, False)
+            navigation(onglet, mobile, sorties, problemes)
             onglet.context.close()
         navigateur.close()
     if os.getenv("DOCLIA_LIRE_FORMULAIRE") == "1":

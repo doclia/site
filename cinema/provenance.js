@@ -1,8 +1,8 @@
-/* Réservé au lancement sur doclia.fr. Aucun identifiant. Aucune persistance. */
+/* Pages publiques de doclia.fr. Aucun identifiant. Aucune persistance. */
 (() => {
   'use strict';
   const ici = new URL(location.href);
-  const pages = ['/', '/demain', '/eleves', '/go'];
+  const pages = document.currentScript.dataset.pages?.split(' ') || [];
   if (ici.origin !== 'https://doclia.fr' || !pages.includes(ici.pathname)) return;
   const q = ici.searchParams;
   const unique = key => q.getAll(key).length === 1 ? q.get(key).toLowerCase() : '';
@@ -16,10 +16,11 @@
     ['tous_tes_cours', 'classeurs'], ['profil', ''], ['le_scan', 'scanner'],
     ['avec_mes_mots', 'reformuler'], ['le_son_du_papier', 'ecouter'], ['une_chose_a_la_fois', 'agenda']
   ]);
-  const form = 'https://doclia.app/register/eleve';
   const choix = 'https://doclia.app/register';
+  const form = choix + '/eleve';
   if (campagnes.has(campagne) && supports.includes(origine)) {
-    const routes = new Set([form, choix, ...pages.map(path => ici.origin + path)]);
+    const routes = new Set([choix, form, choix + '/aesh', choix + '/parent',
+      ...pages.map(path => ici.origin + path)]);
     const marquer = root => {
       root.querySelectorAll('a[href]').forEach(a => {
         const chemin = a.getAttribute('href');
@@ -32,7 +33,7 @@
       });
     };
     marquer(document);
-    document.querySelectorAll('template[id^="lecteur-demain-"],template#film-accueil').forEach(t => marquer(t.content));
+    document.querySelectorAll('template').forEach(t => marquer(t.content));
     const exemple = campagnes.get(campagne);
     if (ici.pathname === '/go' && !ici.hash && exemple) {
       try { history.replaceState(null, '', '#' + exemple); }
@@ -40,6 +41,8 @@
     }
   }
 
+  // Les autres rubriques relaient la provenance sans créer de nouveaux événements.
+  if (!['/', '/demain', '/eleves', '/go'].includes(ici.pathname)) return;
   // Un premier geste par catégorie et par affichage, y compris si le lecteur est rouvert.
   const vus = new Set();
   function noter(name, data = {}) {

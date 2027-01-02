@@ -8,6 +8,11 @@ const vm = require("node:vm");
 const mesure = fs.readFileSync(path.join(__dirname, "../media/mesure.js"), "utf8");
 const vercel = fs.readFileSync(process.argv[2], "utf8");
 const campagneDemain = fs.readFileSync(path.join(__dirname, "../cinema/provenance.js"), "utf8");
+const pageGo = fs.readFileSync(path.join(__dirname, "../go.html"), "utf8");
+const pages = pageGo.match(/<script src="\/cinema\/provenance\.js[^"]*" data-pages="([^"]+)"/)[1];
+const plan = fs.readFileSync(path.join(__dirname, "../sitemap.xml"), "utf8");
+const urls = Array.from(plan.matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+assert.deepEqual(pages.split(" "), urls.map(url => new URL(url).pathname));
 async function visite(href, referrer, exercice = null) {
   const handlers = {};
   const anchor = href => ({href, getAttribute: name => name === "href" ? href : null});
@@ -38,6 +43,7 @@ async function visite(href, referrer, exercice = null) {
   vm.runInContext(mesure, ctx, {timeout: 1000});
   vm.runInContext(vercel, ctx, {timeout: 1000});
   if (exercice) {
+    document.currentScript = {dataset: {pages}};
     vm.runInContext(campagneDemain, ctx, {timeout: 1000});
     exercice(handlers, rappel, essai, location);
   }
@@ -81,10 +87,12 @@ async function visite(href, referrer, exercice = null) {
   for (const support of ["instagram", "facebook", "tiktok", "linkedin", "youtube"]) {
     for (const [nom, scene] of Object.entries(parcours)) {
       const duo = "?utm_source=" + support + "&utm_campaign=" + nom;
-      for (const page of [origin, slug, origin + "eleves", go]) {
-        await visite(page + duo, ref, (_, link, essai, loc) => {
+      for (const page of urls) {
+        await visite(page + duo, ref, (handlers, link, essai, loc) => {
+          assert.equal(link.href, slug + duo);
           assert.equal(essai.href, register + duo);
           assert.equal(loc.hash, page === go ? scene : "");
+          if (![origin, slug, origin + "eleves", go].includes(page)) assert.deepEqual(handlers, {});
         });
       }
     }
@@ -94,7 +102,7 @@ async function visite(href, referrer, exercice = null) {
   for (const q of ["?utm_source=prenom&utm_content=personne&code=123", "?utm_campaign=demain",
                    "?utm_source=tiktok&utm_campaign=test", tags + "&utm_campaign=demain",
                    tags + "&utm_source=linkedin", "?utm_source=exemple&utm_campaign=demain"]) {
-    for (const page of [origin, go]) await visite(page + q, "", (_, link, essai, loc) => {
+    for (const page of [origin, go, origin + "demo", origin + "tarifs"]) await visite(page + q, "", (_, link, essai, loc) => {
       assert.equal(link.href, slug);
       assert.equal(essai.href, register);
       assert.equal(loc.hash, "");
@@ -146,11 +154,15 @@ async function visite(href, referrer, exercice = null) {
   assert.deepEqual(results.map(req => req.body.en), [undefined, "go_film", "go_essai"]);
   for (const req of results) assert.equal(req.body.o, go + story);
   assert.deepEqual(results[2].body.ed, {emplacement: "reformuler", film: true});
-  for (const uri of [origin + "preview_solo/demain", origin + "aesh", "https://exemple.vercel.app/demain",
-                     "https://exemple.vercel.app/go" + story]) {
-    await visite(uri, "", handlers => assert.deepEqual(handlers, {}));
+  for (const uri of [origin + "preview_solo/demain", origin + "archive__01", origin + "confirmer",
+                     origin + "404", "https://exemple.vercel.app/demain", "https://exemple.vercel.app/go"]) {
+    await visite(uri + story, "", (handlers, link, essai) => {
+      assert.deepEqual(handlers, {});
+      assert.equal(link.href, slug);
+      assert.equal(essai.href, register);
+    });
   }
   console.log("Campagne Demain simulée · rappel, lecture et clic vers l’essai, sans doublons ni cookie");
-  console.log("Profils et Stories · 5 sources × 9 campagnes × 4 pages, ancre et clic vers l’essai vérifiés");
+  console.log(`Profils et Stories · 5 sources × 9 campagnes × ${urls.length} pages, ancre et clic vers l’essai vérifiés`);
   console.log("Vercel hors réseau · visite, provenance, paramètres de campagne, QR code et exclusions vérifiés");
 })().catch(err => { console.error(err); process.exitCode = 1; });

@@ -29,6 +29,8 @@ L’avion du haut de l’accueil mène à [Demain, dès l’aube…](https://doc
 
 La page `/go` reprend la feuille du film et propose six exemples. Elle utilise le gabarit court `go.html` dans ce dossier, le style `/cinema/go.css` et le script `/cinema/go.js`. Les médias propres aux exemples sont dans `/cinema/go/`. Le film et ses pistes françaises sont partagés avec `/demain`. La réponse modifiable reste locale et disparaît à la fermeture de l’exemple. La reformulation est préparée. Un compte est nécessaire pour utiliser ses propres textes.
 
+Le logo renvoie à l’accueil. Le menu reste repliable à toutes les largeurs. Les rubriques sont communes avec le menu mobile de la vitrine (`rubriques.part.html` et `NAV` dans `generer.py`). Sur `/go`, le menu propose aussi l’accueil et le plan du site. La balise `details` fonctionne sans JavaScript. Le script partagé `/media/doclia.js` permet aussi de fermer le menu avec Échap ou en cliquant en dehors.
+
 Les liens de biographie sont `https://doclia.fr/go?utm_source=instagram&utm_campaign=profil` et `https://doclia.fr/go?utm_source=tiktok&utm_campaign=profil`. Pour une Story, garder la source du réseau, remplacer `profil` par le code de l’épisode et ajouter l’ancre de l’exemple.
 
 | Exemple | Code de campagne | Ancre |
@@ -67,7 +69,9 @@ Ouvrir http://127.0.0.1:8789/preview_solo/demain sur cette machine. Le serveur �
 
 ### Mesure de la campagne
 
-Le script `/cinema/provenance.js` s’exécute uniquement sur l’accueil, `/demain`, `/eleves` et `/go` du domaine de production. Il transfère la paire `utm_source` et `utm_campaign` entre ces pages et vers l’inscription si les deux valeurs sont reconnues et présentes une seule fois. Exemple pour TikTok, `https://doclia.fr/demain?utm_source=tiktok&utm_campaign=demain`. Aucun identifiant, cookie ou stockage local. Les liens sans provenance restent directs.
+Sur `doclia.fr`, le script `/cinema/provenance.js` relaie les deux paramètres `utm_source` et `utm_campaign` entre les pages publiques, puis vers le choix du profil ou l’inscription élève, AESH ou parent. Les chemins autorisés dans `data-pages` et le plan XML proviennent de la même liste. La connexion, les fichiers, les sites externes, les pages techniques, les archives et les préversions sont exclus.
+
+Le transfert nécessite JavaScript et deux valeurs reconnues, présentes une seule fois. Les ancres internes sont conservées. Les liens déjà paramétrés restent intacts. Aucun identifiant, cookie ou stockage local. Un visiteur arrivé par `https://doclia.fr/go?utm_source=instagram&utm_campaign=profil` qui ouvre Tarifs puis choisit « Essayer Solo » arrive sur `https://doclia.app/register/eleve?utm_source=instagram&utm_campaign=profil`.
 
 Chaque événement est compté au plus une fois par affichage.
 
