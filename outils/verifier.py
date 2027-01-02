@@ -18,7 +18,9 @@ BLOCS = {
     "pied de page": re.compile(r'<footer\b.*?</footer>', re.S),
 }
 LIENS_GO = {
-    "en-tête": ["#exemples", "#depart", "/cinema/demain-9x16.mp4"],
+    "en-tête": ["#exemples", "/", "/cinema/demain-9x16.mp4", "/", "/eleves", "/demo",
+                "/familles", "/aesh", "/etablissements", "/tarifs", "/plaquettes", "/histoire",
+                "/support", "/plan", "https://doclia.app/login"],
     "pied de page": ["/", "https://doclia.app/login", "/familles#commencer",
                      "/mentions-legales", "/confidentialite", "/cinema/go/credits.txt"],
 }

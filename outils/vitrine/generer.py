@@ -326,6 +326,11 @@ def preview_solo(values, medias_demain=None):
 def render(medias_demain=None):
     files = ("doclia.css", "doclia.js", "mesure.js")
     version = sha256(b"".join((OUT / "media" / f).read_bytes() for f in files)).hexdigest()[:12]
+    # La liste des destinations possibles est exactement celle du plan XML.
+    pages = " ".join(canonical(page).removeprefix(ORIGIN) for page in TITLES)
+    script = "cinema/provenance.js"
+    tag = sha256((SITE / script).read_bytes()).hexdigest()[:12]
+    provenance = f'\n  <script src="/{script}?v={tag}" data-pages="{pages}" defer></script>'
     shared = {
         "telUrl": "tel:+33685166233", "telephone": "06 85 16 62 33",
         "mailUrl": "mailto:contact@doclia.fr", "courriel": "contact@doclia.fr",
@@ -370,10 +375,8 @@ def render(medias_demain=None):
         if page == "go":
             scripts = (SITE / "cinema" / name for name in ("go.css", "go.js"))
             values["versionGo"] = "?v=" + sha256(b"".join(p.read_bytes() for p in scripts)).hexdigest()[:12]
-        if page in ("index", "demain", "eleves", "go"):
-            script = "cinema/provenance.js"
-            tag = sha256((SITE / script).read_bytes()).hexdigest()[:12]
-            values["stylePage"] += f'\n  <script src="/{script}?v={tag}" defer></script>'
+        if page in TITLES:
+            values["stylePage"] += provenance
         yield page + ".html", render_page(values)
         if page in ("index", "eleves"):
             yield "preview_solo/" + page + ".html", preview_solo(values)

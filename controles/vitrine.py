@@ -76,6 +76,9 @@ def check_pages(page):
         check_copy(page, path)
         expect(page.locator('img:not([src]), img[src=""]')).to_have_count(0)
         if path == "/go":
+            expect(page.locator('header .brand')).to_have_attribute("href", "/")
+            expect(page.locator('header .mobile-nav summary')).to_be_visible()
+            expect(page.locator('header .mobile-nav nav')).to_be_hidden()
             expect(page.locator('header a[data-open="film"]')).to_have_count(1)
             expect(page.locator('.choices [data-open]')).to_have_count(6)
             expect(page.locator(f'a[data-try][href="{ELEVE}"]')).to_have_count(4)
@@ -87,8 +90,10 @@ def check_pages(page):
             expect(page.locator(f'footer a[href="{inscription}"]')).to_have_count(1)
             expect(page.locator('footer a[href="/plaquettes"]')).to_have_count(1)
             expect(page.locator('footer a[href="https://www.tiktok.com/@doclia.fr"]')).to_have_count(1)
-        expect(page.locator('script[src^="/cinema/provenance.js"]')).to_have_count(
-            int(path in ("/", "/eleves", "/demain", "/go")))
+        provenance = page.locator('script[src^="/cinema/provenance.js"]')
+        expect(provenance).to_have_count(int(path in PUBLIC))
+        if path in PUBLIC:
+            assert set(provenance.get_attribute("data-pages").split()) == PUBLIC, path
         expect(page.locator('.btn[href^="/essai"]')).to_have_count(0)
         expect(page.locator('script:not([src]),style,[style]')).to_have_count(0)
         ids = page.locator("[id]").evaluate_all("(els) => els.map(el => el.id)")
@@ -557,6 +562,12 @@ def check_large_text(browser):
 
 def check_no_script(browser):
     page = browser.new_page(java_script_enabled=False, reduced_motion="reduce", viewport={"width": 360, "height": 780})
+    page.goto(BASE + "/go")
+    expect(page.locator("header .watch")).to_have_attribute("href", "/cinema/demain-9x16.mp4")
+    page.locator(".mobile-nav summary").click()
+    page.locator('.mobile-nav [href="/tarifs"]').click()
+    expect(page).to_have_url(BASE + "/tarifs")
+    expect(page.locator(".plan.featured .btn")).to_have_attribute("href", ELEVE)
     page.goto(BASE)
     check_film(page, "le-scan", script=False)
     page.locator(".hero [data-presentation]").click()
